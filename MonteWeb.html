@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLite Manager</title>
+    <!-- Third-party libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --panel-bg: #2c3e50;
+            --primary: #3498db;
+            --secondary: #1abc9c;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #34495e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #2c3e50;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--light);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+        }
+
+        /* Panel styling */
+        .panel {
+            background: rgba(44, 62, 80, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .panel-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-success {
+            background: var(--secondary);
+        }
+
+        /* Projects panel */
+        .projects-list {
+            list-style: none;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .project-item {
+            padding: 12px 15px;
+            background: rgba(52, 73, 94, 0.7);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-item:hover {
+            background: rgba(52, 73, 94, 1);
+            transform: translateX(5px);
+        }
+
+        .project-item.active {
+            border-left: 4px solid var(--secondary);
+            background: rgba(52, 73, 94, 1);
+        }
+
+        /* Table styling */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(44, 62, 80, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(26, 37, 47, 0.9);
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(52, 73, 94, 0.5);
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .edit-btn:hover {
+            color: var(--primary);
+        }
+
+        .delete-btn:hover {
+            color: var(--danger);
+        }
+
+        /* Modal styling */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--panel-bg);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--light);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        .animate__animated {
+            animation-duration: 0.5s;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Projects Panel -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2 class="panel-title">Projects</h2>
+                <button id="newProjectBtn" class="btn animate__animated animate__pulse">
+                    <i class="fas fa-plus"></i> New Project
+                </button>
+            </div>
+            <ul class="projects-list" id="projectsList">
+                <!-- Dynamically populated -->
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="panel">
+            <div class="panel-header">
+                <h2 class="panel-title" id="currentProjectTitle">Select a Project</h2>
+                <div>
+                    <button id="importSqlBtn" class="btn">
+                        <i class="fas fa-file-import"></i> Import SQL
+                    </button>
+                    <button id="exportSqlBtn" class="btn btn-success">
+                        <i class="fas fa-file-export"></i> Export SQL
+                    </button>
+                    <button id="newTableBtn" class="btn">
+                        <i class="fas fa-table"></i> New Table
+                    </button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="databaseTable">
+                    <thead>
+                        <tr>
+                            <th>Table Name</th>
+                            <th>Records</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablesList">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <h2 class="panel-title">Create New Project</h2>
+            <div class="form-group">
+                <label for="projectName">Project Name</label>
+                <input type="text" id="projectName" placeholder="Enter project name">
+            </div>
+            <div class="modal-footer">
+                <button id="cancelProjectBtn" class="btn btn-danger">Cancel</button>
+                <button id="saveProjectBtn" class="btn btn-success">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="tableModal">
+        <div class="modal-content">
+            <h2 class="panel-title">Create New Table</h2>
+            <div class="form-group">
+                <label for="tableName">Table Name</label>
+                <input type="text" id="tableName" placeholder="Enter table name">
+            </div>
+            <div class="form-group">
+                <label for="columns">Columns (comma separated)</label>
+                <input type="text" id="columns" placeholder="e.g., id,name,age">
+            </div>
+            <div class="modal-footer">
+                <button id="cancelTableBtn" class="btn btn-danger">Cancel</button>
+                <button id="saveTableBtn" class="btn btn-success">Create Table</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Database and state management
+        let db;
+        let currentProjectId = null;
+        const projects = [];
+        
+        // DOM Elements
+        const projectsList = document.getElementById('projectsList');
+        const tablesList = document.getElementById('tablesList');
+        const currentProjectTitle = document.getElementById('currentProjectTitle');
+        const projectModal = document.getElementById('projectModal');
+        const tableModal = document.getElementById('tableModal');
+        
+        // Initialize IndexedDB
+        function initDB() {
+            const request = indexedDB.open('SQLiteManagerDB', 1);
+            
+            request.onupgradeneeded = function(event) {
+                db = event.target.result;
+                
+                // Create projects store
+                if (!db.objectStoreNames.contains('projects')) {
+                    const projectsStore = db.createObjectStore('projects', { keyPath: 'id', autoIncrement: true });
+                    projectsStore.createIndex('name', 'name', { unique: true });
+                }
+                
+                // Create tables store
+                if (!db.objectStoreNames.contains('tables')) {
+                    const tablesStore = db.createObjectStore('tables', { keyPath: 'id', autoIncrement: true });
+                    tablesStore.createIndex('projectId', 'projectId', { unique: false });
+                    tablesStore.createIndex('name', 'name', { unique: false });
+                }
+            };
+            
+            request.onsuccess = function(event) {
+                db = event.target.result;
+                loadProjects();
+            };
+            
+            request.onerror = function(event) {
+                console.error('Database error:', event.target.error);
+            };
+        }
+        
+        // Load projects from IndexedDB
+        function loadProjects() {
+            const transaction = db.transaction(['projects'], 'readonly');
+            const store = transaction.objectStore('projects');
+            const request = store.getAll();
+            
+            request.onsuccess = function(event) {
+                projects.length = 0;
+                projects.push(...event.target.result);
+                renderProjects();
+            };
+        }
+        
+        // Render projects list
+        function renderProjects() {
+            projectsList.innerHTML = '';
+            projects.forEach(project => {
+                const li = document.createElement('li');
+                li.className = 'project-item';
+                li.dataset.id = project.id;
+                li.innerHTML = `
+                    <span>${project.name}</span>
+                    <div>
+                        <button class="icon-btn delete-project-btn" data-id="${project.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                li.addEventListener('click', () => selectProject(project.id));
+                projectsList.appendChild(li);
+                
+                // Add delete event
+                li.querySelector('.delete-project-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    deleteProject(project.id);
+                });
+            });
+        }
+        
+        // Select a project
+        function selectProject(projectId) {
+            currentProjectId = projectId;
+            const project = projects.find(p => p.id === projectId);
+            currentProjectTitle.textContent = project.name;
+            
+            // Highlight selected project
+            document.querySelectorAll('.project-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.id == projectId);
+            });
+            
+            loadTablesForProject();
+        }
+        
+        // Load tables for selected project
+        function loadTablesForProject() {
+            if (!currentProjectId) return;
+            
+            const transaction = db.transaction(['tables'], 'readonly');
+            const store = transaction.objectStore('tables');
+            const index = store.index('projectId');
+            const request = index.getAll(currentProjectId);
+            
+            request.onsuccess = function(event) {
+                const tables = event.target.result;
+                renderTables(tables);
+            };
+        }
+        
+        // Render tables list
+        function renderTables(tables) {
+            tablesList.innerHTML = '';
+            
+            if (tables.length === 0) {
+                tablesList.innerHTML = `<tr><td colspan="4" style="text-align: center;">No tables found. Create your first table!</td></tr>`;
+                return;
+            }
+            
+            tables.forEach(table => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${table.name}</td>
+                    <td>${table.records || 0}</td>
+                    <td>${new Date(table.createdAt).toLocaleDateString()}</td>
+                    <td class="action-cell">
+                        <button class="icon-btn edit-btn" data-id="${table.id}">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="icon-btn delete-btn" data-id="${table.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tablesList.appendChild(tr);
+                
+                // Add event listeners
+                tr.querySelector('.edit-btn').addEventListener('click', () => editTable(table.id));
+                tr.querySelector('.delete-btn').addEventListener('click', () => deleteTable(table.id));
+            });
+        }
+        
+        // Create new project
+        function createProject(name) {
+            const transaction = db.transaction(['projects'], 'readwrite');
+            const store = transaction.objectStore('projects');
+            const project = { name, createdAt: new Date() };
+            
+            const request = store.add(project);
+            
+            request.onsuccess = function() {
+                loadProjects();
+                closeModal(projectModal);
+            };
+        }
+        
+        // Delete project
+        function deleteProject(id) {
+            const transaction = db.transaction(['projects', 'tables'], 'readwrite');
+            const projectsStore = transaction.objectStore('projects');
+            const tablesStore = transaction.objectStore('tables');
+            
+            // Delete project
+            projectsStore.delete(id);
+            
+            // Delete all related tables
+            const tablesIndex = tablesStore.index('projectId');
+            const request = tablesIndex.openCursor(IDBKeyRange.only(id));
+            
+            request.onsuccess = function(event) {
+                const cursor = event.target.result;
+                if (cursor) {
+                    tablesStore.delete(cursor.value.id);
+                    cursor.continue();
+                }
+            };
+            
+            transaction.oncomplete = function() {
+                if (currentProjectId === id) {
+                    currentProjectId = null;
+                    currentProjectTitle.textContent = 'Select a Project';
+                    tablesList.innerHTML = '';
+                }
+                loadProjects();
+            };
+        }
+        
+        // Create new table
+        function createTable(name, columns) {
+            if (!currentProjectId) return;
+            
+            const transaction = db.transaction(['tables'], 'readwrite');
+            const store = transaction.objectStore('tables');
+            const table = {
+                name,
+                columns: columns.split(',').map(col => col.trim()),
+                projectId: currentProjectId,
+                createdAt: new Date(),
+                records: 0
+            };
+            
+            const request = store.add(table);
+            
+            request.onsuccess = function() {
+                loadTablesForProject();
+                closeModal(tableModal);
+            };
+        }
+        
+        // Edit table
+        function editTable(id) {
+            // Implementation would open an editor modal
+            alert(`Edit table ${id} functionality would go here`);
+        }
+        
+        // Delete table
+        function deleteTable(id) {
+            const transaction = db.transaction(['tables'], 'readwrite');
+            const store = transaction.objectStore('tables');
+            store.delete(id);
+            
+            transaction.oncomplete = function() {
+                loadTablesForProject();
+            };
+        }
+        
+        // Import SQL file
+        function importSQL(file) {
+            if (!currentProjectId) {
+                alert('Please select a project first!');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                try {
+                    const sqlContent = event.target.result;
+                    // Parse SQL and convert to IndexedDB structure
+                    // This would be replaced with actual SQL parser logic
+                    const tables = parseSQL(sqlContent);
+                    
+                    const transaction = db.transaction(['tables'], 'readwrite');
+                    const store = transaction.objectStore('tables');
+                    
+                    tables.forEach(table => {
+                        table.projectId = currentProjectId;
+                        store.add(table);
+                    });
+                    
+                    transaction.oncomplete = function() {
+                        loadTablesForProject();
+                        alert(`Imported ${tables.length} tables successfully!`);
+                    };
+                } catch (error) {
+                    alert('Error parsing SQL file: ' + error.message);
+                }
+            };
+            reader.readAsText(new Blob([event.target.result]));
+        }
+        
+        // Export as MariaDB SQL file
+        function exportToSQL() {
+            if (!currentProjectId) return;
+            
+            const transaction = db.transaction(['tables'], 'readonly');
+            const store = transaction.objectStore('tables');
+            const index = store.index('projectId');
+            const request = index.getAll(currentProjectId);
+            
+            request.onsuccess = function(event) {
+                const tables = event.target.result;
+                const sqlContent = generateSQL(tables);
+                
+                // Create downloadable file
+                const blob = new Blob([sqlContent], { type: 'application/sql' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `project_${currentProjectId}_export.sql`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            };
+        }
+        
+        // Simulated SQL parser (simplified)
+        function parseSQL(sql) {
+            // In a real implementation, use a library like sql-parser
+            // This is a simplified placeholder
+            const tables = [];
+            const tableRegex = /CREATE TABLE (\w+) \((.*?)\)/gs;
+            let match;
+            
+            while ((match = tableRegex.exec(sql)) !== null) {
+                const tableName = match[1];
+                const columns = match[2].split(',').map(col => col.trim().split(/\s+/)[0]);
+                tables.push({
+                    name: tableName,
+                    columns: columns,
+                    createdAt: new Date(),
+                    records: 0
+                });
+            }
+            
+            return tables;
+        }
+        
+        // Generate SQL from tables data
+        function generateSQL(tables) {
+            let sql = '';
+            tables.forEach(table => {
+                sql += `CREATE TABLE ${table.name} (\n`;
+                sql += table.columns.map(col => `  ${col} VARCHAR(255)`).join(',\n');
+                sql += '\n);\n\n';
+            });
+            return sql;
+        }
+        
+        // Modal controls
+        function openModal(modal) {
+            modal.classList.add('active');
+        }
+        
+        function closeModal(modal) {
+            modal.classList.remove('active');
+        }
+        
+        // Event Listeners
+        document.getElementById('newProjectBtn').addEventListener('click', () => {
+            document.getElementById('projectName').value = '';
+            openModal(projectModal);
+        });
+        
+        document.getElementById('saveProjectBtn').addEventListener('click', () => {
+            const name = document.getElementById('projectName').value.trim();
+            if (name) createProject(name);
+        });
+        
+        document.getElementById('cancelProjectBtn').addEventListener('click', () => {
+            closeModal(projectModal);
+        });
+        
+        document.getElementById('newTableBtn').addEventListener('click', () => {
+            if (!currentProjectId) {
+                alert('Please select a project first!');
+                return;
+            }
+            document.getElementById('tableName').value = '';
+            document.getElementById('columns').value = '';
+            openModal(tableModal);
+        });
+        
+        document.getElementById('saveTableBtn').addEventListener('click', () => {
+            const name = document.getElementById('tableName').value.trim();
+            const columns = document.getElementById('columns').value.trim();
+            if (name && columns) createTable(name, columns);
+        });
+        
+        document.getElementById('cancelTableBtn').addEventListener('click', () => {
+            closeModal(tableModal);
+        });
+        
+        document.getElementById('importSqlBtn').addEventListener('click', () => {
+            if (!currentProjectId) {
+                alert('Please select a project first!');
+                return;
+            }
+            
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.sql';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        try {
+                            const sqlContent = event.target.result;
+                            const tables = parseSQL(sqlContent);
+                            
+                            const transaction = db.transaction(['tables'], 'readwrite');
+                            const store = transaction.objectStore('tables');
+                            
+                            tables.forEach(table => {
+                                table.projectId = currentProjectId;
+                                store.add(table);
+                            });
+                            
+                            transaction.oncomplete = function() {
+                                loadTablesForProject();
+                                alert(`Imported ${tables.length} tables successfully!`);
+                            };
+                        } catch (error) {
+                            alert('Error parsing SQL file: ' + error.message);
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            
+            input.click();
+        });
+        
+        document.getElementById('exportSqlBtn').addEventListener('click', exportToSQL);
+        
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', initDB);
+    </script>
+</body>
+</html>

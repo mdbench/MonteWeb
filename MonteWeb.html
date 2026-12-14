@@ -1,759 +1,3378 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SQLite Manager</title>
-    <!-- Third-party libraries -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <title>MonteWeb — Offline SQL Database Studio</title>
     <style>
-        :root {
-            --panel-bg: #2c3e50;
-            --primary: #3498db;
-            --secondary: #1abc9c;
-            --danger: #e74c3c;
-            --light: #ecf0f1;
-            --dark: #34495e;
+        :root,
+        [data-theme="light"] {
+            --bg-app: #edf3fa;
+            --bg-sidebar: #e1ecf8;
+            --bg-surface: #ffffff;
+            --bg-subtle: #d4e4f7;
+            --bg-input: #f7fbff;
+            --bg-hover: #cbe0f8;
+            --border: #9ec0e6;
+            --border-strong: #4a83c4;
+            --text-primary: #0a1f3d;
+            --text-secondary: #1e467a;
+            --text-muted: #4b6f9e;
+
+            --blue-deep: #0b2954;
+            --blue-royal: #1456b8;
+            --blue-cerulean: #1e78e8;
+            --blue-sky: #4ba3ff;
+            --blue-soft: rgba(20, 86, 184, 0.12);
+
+            --cream: #f7e4b2;
+            --cream-bright: #fff3cf;
+            --cream-bg: #fdf5dc;
+            --cream-border: #cfa956;
+            --cream-text: #4d390b;
+
+            --danger: #c62828;
+            --danger-soft: rgba(198, 40, 40, 0.12);
+            --success: #0f766e;
+            --success-soft: rgba(15, 118, 110, 0.12);
+            --shadow: 0 6px 20px rgba(10, 31, 61, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-app: #06101f;
+            --bg-sidebar: #0a1930;
+            --bg-surface: #0e2240;
+            --bg-subtle: #142f57;
+            --bg-input: #081529;
+            --bg-hover: #1b3e73;
+            --border: #234c87;
+            --border-strong: #3b74c4;
+            --text-primary: #f2f7ff;
+            --text-secondary: #bdd6f7;
+            --text-muted: #7ea6db;
+
+            --blue-deep: #071429;
+            --blue-royal: #2575e8;
+            --blue-cerulean: #3b93ff;
+            --blue-sky: #6bb2ff;
+            --blue-soft: rgba(59, 147, 255, 0.18);
+
+            --cream: #f6e3b0;
+            --cream-bright: #fff1c7;
+            --cream-bg: rgba(246, 227, 176, 0.15);
+            --cream-border: #e5c473;
+            --cream-text: #f8e7ba;
+
+            --danger: #f87171;
+            --danger-soft: rgba(248, 113, 113, 0.16);
+            --success: #34d399;
+            --success-soft: rgba(52, 211, 153, 0.15);
+            --shadow: 0 10px 28px rgba(2, 8, 18, 0.55);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow: hidden;
         }
 
         body {
-            background: #2c3e50;
-            min-height: 100vh;
-            padding: 20px;
-            color: var(--light);
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 20px;
-        }
-
-        /* Panel styling */
-        .panel {
-            background: rgba(44, 62, 80, 0.85);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            overflow: hidden;
-        }
-
-        .panel-header {
+            background-color: var(--bg-app);
+            color: var(--text-primary);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 20px;
+            flex-direction: column;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-        .panel-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--secondary);
+        .topbar {
+            background: var(--bg-sidebar);
+            border-bottom: 2px solid var(--border-strong);
+            padding: 10px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-shrink: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            border: 2px solid var(--cream);
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-text h1 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-pill {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--cream-bg);
+            color: var(--cream-text);
+            border: 1px solid var(--cream-border);
+            font-weight: 800;
+        }
+
+        .brand-text p {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 8px;
+            padding: 7px 13px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            font-size: 0.82rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-weight: 500;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            user-select: none;
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--blue-royal);
+            color: #ffffff;
+            border-color: var(--blue-cerulean);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--blue-cerulean);
+        }
+
+        .btn-cream {
+            background: var(--cream);
+            color: #16243b;
+            border-color: var(--cream-border);
+        }
+
+        .btn-cream:hover:not(:disabled) {
+            background: var(--cream-bright);
+        }
+
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--bg-hover);
+            border-color: var(--cream-border);
         }
 
         .btn-danger {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .btn-danger:hover:not(:disabled) {
             background: var(--danger);
+            color: #ffffff;
         }
 
-        .btn-success {
-            background: var(--secondary);
+        .btn-sm {
+            padding: 4px 9px;
+            font-size: 0.76rem;
         }
 
-        /* Projects panel */
-        .projects-list {
-            list-style: none;
-            max-height: 400px;
-            overflow-y: auto;
+        .input-control,
+        select.input-control,
+        textarea.input-control {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-size: 0.84rem;
+            outline: none;
         }
 
-        .project-item {
-            padding: 12px 15px;
-            background: rgba(52, 73, 94, 0.7);
+        .input-control:focus {
+            border-color: var(--cream-border);
+            box-shadow: 0 0 0 2px rgba(246, 227, 176, 0.22);
+        }
+
+        .progress-panel {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-strong);
             border-radius: 8px;
-            margin-bottom: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.79rem;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blue-cerulean), var(--cream));
+            transition: width 0.08s linear;
+        }
+
+        .progress-detail {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .app-shell {
+            display: grid;
+            grid-template-columns: 295px minmax(0, 1fr);
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        @media (max-width: 920px) {
+            html,
+            body {
+                height: auto;
+                overflow: auto;
+            }
+            .app-shell {
+                grid-template-columns: 1fr;
+                overflow: visible;
+            }
+        }
+
+        .sidebar {
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-strong);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar-box.grow {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .box-header {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 800;
+            color: var(--text-primary);
+            background: var(--blue-soft);
+            border-left: 3px solid var(--cream-border);
+            padding: 5px 9px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .db-list,
+        .table-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .db-list {
+            max-height: 175px;
+        }
+
+        .nav-item {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 8px 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-hover);
+            border-color: var(--blue-sky);
+        }
+
+        .nav-item.active {
+            background: var(--blue-royal);
+            color: #ffffff;
+            border-color: var(--cream);
+            box-shadow: inset 3px 0 0 var(--cream);
+        }
+
+        .nav-item.active .nav-meta {
+            color: var(--cream-bright);
+        }
+
+        .nav-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .nav-meta {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .workspace {
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100%;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .breadcrumb-strip {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .crumb-path {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .crumb-badge {
+            background: var(--cream-bg);
+            color: var(--cream-text);
+            border: 1px solid var(--cream-border);
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+        }
+
+        .pma-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border-bottom: 2px solid var(--border-strong);
+            padding: 0 4px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .pma-tab {
+            padding: 9px 16px;
+            border-radius: 8px 8px 0 0;
+            border: 1px solid var(--border);
+            border-bottom: none;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .pma-tab:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .pma-tab.active {
+            background: var(--blue-royal);
+            color: #ffffff;
+            border-color: var(--cream);
+            box-shadow: inset 0 3px 0 var(--cream);
+        }
+
+        .tab-panel {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        .tab-panel.hidden {
+            display: none !important;
+        }
+
+        .toolbar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .table-scroll {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            background: var(--bg-input);
+        }
+
+        table.sql-grid {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+        }
+
+        table.sql-grid thead th {
+            position: sticky;
+            top: 0;
+            background: var(--blue-deep);
+            color: var(--cream);
+            font-weight: 800;
+            text-align: left;
+            padding: 9px 12px;
+            border-bottom: 2px solid var(--cream-border);
+            white-space: nowrap;
+            z-index: 2;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        [data-theme="light"] table.sql-grid thead th {
+            background: #103a75;
+            color: #fff6dc;
+        }
+
+        table.sql-grid tbody td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+            white-space: nowrap;
+            max-width: 280px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        table.sql-grid tbody tr:nth-child(even) {
+            background: rgba(37, 117, 232, 0.05);
+        }
+
+        table.sql-grid tbody tr:hover {
+            background: var(--bg-hover);
+        }
+
+        .null-pill {
+            font-style: italic;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .type-pill {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: var(--cream-bg);
+            color: var(--cream-text);
+            border: 1px solid var(--cream-border);
+            font-weight: 700;
+        }
+
+        .sql-editor-box {
+            width: 100%;
+            min-height: 135px;
+            max-height: 220px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .sql-status-banner {
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            background: var(--success-soft);
+            color: var(--success);
+            border: 1px solid var(--success);
+            flex-shrink: 0;
+        }
+
+        .sql-status-banner.error {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .form-scroll {
+            overflow-y: auto;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 4px;
+        }
+
+        .field-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .field-card {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-card label {
+            font-size: 0.8rem;
+            font-weight: 800;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .project-item:hover {
-            background: rgba(52, 73, 94, 1);
-            transform: translateX(5px);
-        }
-
-        .project-item.active {
-            border-left: 4px solid var(--secondary);
-            background: rgba(52, 73, 94, 1);
-        }
-
-        /* Table styling */
-        .table-container {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: rgba(44, 62, 80, 0.8);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        th {
-            background: rgba(26, 37, 47, 0.9);
-            color: var(--secondary);
-            font-weight: 600;
-        }
-
-        tr:hover {
-            background: rgba(52, 73, 94, 0.5);
-        }
-
-        .action-cell {
-            display: flex;
-            gap: 10px;
-        }
-
-        .icon-btn {
-            background: transparent;
-            border: none;
-            color: var(--light);
-            cursor: pointer;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-        }
-
-        .icon-btn:hover {
-            transform: scale(1.2);
-        }
-
-        .edit-btn:hover {
-            color: var(--primary);
-        }
-
-        .delete-btn:hover {
-            color: var(--danger);
-        }
-
-        /* Modal styling */
-        .modal {
+        .modal-backdrop {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
+            inset: 0;
+            background: rgba(4, 11, 24, 0.82);
+            z-index: 2000;
             display: flex;
-            justify-content: center;
             align-items: center;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(3px);
         }
 
-        .modal.active {
-            opacity: 1;
-            pointer-events: all;
+        .modal-backdrop.hidden {
+            display: none !important;
         }
 
-        .modal-content {
-            background: var(--panel-bg);
-            padding: 30px;
-            border-radius: 15px;
-            width: 90%;
-            max-width: 500px;
-            transform: translateY(-20px);
-            transition: transform 0.3s ease;
-        }
-
-        .modal.active .modal-content {
-            transform: translateY(0);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .form-group input {
+        .modal-dialog {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-top: 4px solid var(--cream);
+            border-radius: 12px;
             width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background: rgba(0, 0, 0, 0.2);
-            color: var(--light);
-        }
-
-        .modal-footer {
+            max-width: 560px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
             display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
+            flex-direction: column;
+            gap: 14px;
+            max-height: 88vh;
+            overflow-y: auto;
         }
 
-        /* Animations */
-        .animate__animated {
-            animation-duration: 0.5s;
+        .col-builder-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr auto auto auto;
+            gap: 6px;
+            align-items: center;
         }
 
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .empty-state {
+            text-align: center;
+            padding: 34px 16px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
         }
 
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.1);
+        .toast-container {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 4px;
+        .toast {
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            background: var(--blue-royal);
+            color: #ffffff;
+            border: 1px solid var(--cream);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+        }
+
+        .toast.error {
+            background: var(--danger);
+            border-color: #ffffff;
+        }
+
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Projects Panel -->
-        <div class="panel">
-            <div class="panel-header">
-                <h2 class="panel-title">Projects</h2>
-                <button id="newProjectBtn" class="btn animate__animated animate__pulse">
-                    <i class="fas fa-plus"></i> New Project
-                </button>
+    <header class="topbar">
+        <div class="brand">
+            <svg class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.org/2000/svg" role="img" aria-label="MonteWeb Logo">
+                <defs>
+                    <linearGradient id="mwSky" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0b2854"/>
+                        <stop offset="55%" stop-color="#1557b8"/>
+                        <stop offset="100%" stop-color="#2884f5"/>
+                    </linearGradient>
+                    <pattern id="mwDots" width="8" height="8" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.1" fill="#6bb3ff" fill-opacity="0.35"/>
+                    </pattern>
+                </defs>
+                <rect width="120" height="120" fill="url(#mwSky)"/>
+                <rect width="120" height="120" fill="url(#mwDots)"/>
+                <g fill="none" stroke="#06142b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24,0 L24,18 L38,28"/>
+                    <path d="M46,0 L46,24"/>
+                    <path d="M74,0 L74,24"/>
+                    <path d="M96,0 L96,18 L82,28"/>
+                </g>
+                <g fill="none" stroke="#6bb3ff" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M24,0 L24,18 L38,28"/>
+                    <path d="M46,0 L46,24"/>
+                    <path d="M74,0 L74,24"/>
+                    <path d="M96,0 L96,18 L82,28"/>
+                </g>
+                <rect x="30" y="24" width="46" height="76" rx="4" fill="#1b73e8" stroke="#06142b" stroke-width="3"/>
+                <polygon points="76,24 90,31 90,94 76,100" fill="#091f42" stroke="#06142b" stroke-width="3" stroke-linejoin="round"/>
+                <rect x="35" y="31" width="36" height="10" rx="1.5" fill="#0c2c5c" stroke="#06142b" stroke-width="1.6"/>
+                <rect x="61" y="34" width="7" height="4" fill="#f7e4b2"/>
+                <rect x="35" y="45" width="36" height="10" rx="1.5" fill="#0c2c5c" stroke="#06142b" stroke-width="1.6"/>
+                <rect x="61" y="48" width="7" height="4" fill="#f7e4b2"/>
+                <rect x="35" y="59" width="36" height="10" rx="1.5" fill="#0c2c5c" stroke="#06142b" stroke-width="1.6"/>
+                <rect x="61" y="62" width="7" height="4" fill="#f7e4b2"/>
+                <rect x="35" y="73" width="36" height="10" rx="1.5" fill="#0c2c5c" stroke="#06142b" stroke-width="1.6"/>
+                <rect x="61" y="76" width="7" height="4" fill="#f7e4b2"/>
+                <polygon points="14,88 30,82 44,88 28,95" fill="#fff4d4" stroke="#06142b" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="14,88 28,95 28,109 14,102" fill="#f6e3b0" stroke="#06142b" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="44,88 28,95 28,109 44,102" fill="#2c88f7" stroke="#06142b" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="72,86 88,80 104,86 88,93" fill="#fff4d4" stroke="#06142b" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="72,86 88,93 88,108 72,101" fill="#f6e3b0" stroke="#06142b" stroke-width="2.2" stroke-linejoin="round"/>
+                <polygon points="104,86 88,93 88,108 104,101" fill="#175ec4" stroke="#06142b" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+
+            <div class="brand-text">
+                <h1>MonteWeb <span class="brand-pill">Offline SQL Admin</span></h1>
+                <p>Browser-Native Relational Database Studio &bull; .DB, .SQL, .JSON &amp; .CSV Engine</p>
             </div>
-            <ul class="projects-list" id="projectsList">
-                <!-- Dynamically populated -->
-            </ul>
         </div>
 
-        <!-- Main Content -->
-        <div class="panel">
-            <div class="panel-header">
-                <h2 class="panel-title" id="currentProjectTitle">Select a Project</h2>
-                <div>
-                    <button id="importSqlBtn" class="btn">
-                        <i class="fas fa-file-import"></i> Import SQL
-                    </button>
-                    <button id="exportSqlBtn" class="btn btn-success">
-                        <i class="fas fa-file-export"></i> Export SQL
-                    </button>
-                    <button id="newTableBtn" class="btn">
-                        <i class="fas fa-table"></i> New Table
-                    </button>
+        <div class="topbar-actions">
+            <button type="button" class="btn btn-cream" id="newDbBtn">+ New Database</button>
+            <button type="button" class="btn btn-primary" id="quickImportBtn">Import .DB / .SQL / .JSON / .CSV</button>
+            <button type="button" class="btn btn-secondary" id="quickExportBtn">Export Database (.SQL)</button>
+            <button type="button" class="btn btn-secondary" id="themeToggleBtn" aria-label="Toggle Light and Dark Theme">
+                <span id="themeIcon">&#9728;</span>
+                <span id="themeLabel">Light Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-box">
+                <div class="box-header">
+                    <span>1. Databases</span>
+                    <span id="dbCountBadge">0</span>
+                </div>
+                <div class="db-list" id="dbListContainer"></div>
+            </div>
+
+            <div class="sidebar-box grow">
+                <div class="box-header">
+                    <span>2. Tables</span>
+                    <button type="button" class="btn btn-cream btn-sm" id="sidebarNewTableBtn">+ Table</button>
+                </div>
+                <input type="text" id="sidebarTableFilter" class="input-control" placeholder="Filter tables...">
+                <div class="table-nav-list" id="tableNavContainer"></div>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <div class="breadcrumb-strip">
+                <div class="crumb-path" id="contextBreadcrumb">
+                    <span>Server: Local IndexedDB</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="renameDbBtn">Rename DB</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="deleteDbBtn">Drop DB</button>
                 </div>
             </div>
-            
-            <div class="table-container">
-                <table id="databaseTable">
+
+            <div id="ioProgressPanel" class="progress-panel hidden" role="status" aria-live="polite">
+                <div class="progress-header">
+                    <span id="ioProgressTitle">Processing Database Batch...</span>
+                    <span id="ioProgressPct">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="ioProgressFill" class="progress-fill"></div>
+                </div>
+                <div class="progress-detail">
+                    <span id="ioProgressStage">Preparing chunks...</span>
+                    <span id="ioProgressCounters">0 / 0</span>
+                </div>
+            </div>
+
+            <nav class="pma-tabs" role="tablist" aria-label="Database Operations">
+                <button type="button" class="pma-tab active" data-tab="browse">Browse</button>
+                <button type="button" class="pma-tab" data-tab="structure">Structure</button>
+                <button type="button" class="pma-tab" data-tab="sql">SQL</button>
+                <button type="button" class="pma-tab" data-tab="insert">Insert</button>
+                <button type="button" class="pma-tab" data-tab="importExport">Import / Export</button>
+                <button type="button" class="pma-tab" data-tab="operations">Operations</button>
+            </nav>
+
+            <section id="tab-browse" class="tab-panel" role="tabpanel">
+                <div class="toolbar-row">
+                    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:1;">
+                        <input type="text" id="browseSearchInput" class="input-control" style="max-width:290px;" placeholder="Filter rows in active table...">
+                        <select id="browsePageSize" class="input-control" style="width:auto;">
+                            <option value="25">25 rows / page</option>
+                            <option value="50" selected>50 rows / page</option>
+                            <option value="100">100 rows / page</option>
+                            <option value="500">500 rows / page</option>
+                        </select>
+                        <span id="browseRowStats" style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">0 rows</span>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button type="button" class="btn btn-danger btn-sm" id="deleteSelectedRowsBtn" disabled>Delete Selected</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="prevPageBtn" disabled>&larr; Prev</button>
+                        <span id="pageIndicator" style="font-size:0.8rem; font-weight:700;">Page 1 / 1</span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="nextPageBtn" disabled>Next &rarr;</button>
+                    </div>
+                </div>
+                <div class="table-scroll" id="browseGridWrapper"></div>
+            </section>
+
+            <section id="tab-structure" class="tab-panel hidden" role="tabpanel">
+                <div class="toolbar-row">
+                    <div>
+                        <strong style="font-size:0.95rem;">Table Columns &amp; Schema Definition</strong>
+                        <span id="structureSummary" style="font-size:0.8rem; color:var(--text-secondary); margin-left:8px;"></span>
+                    </div>
+                    <button type="button" class="btn btn-cream btn-sm" id="openAddColModalBtn">+ Add Column</button>
+                </div>
+                <div class="table-scroll" id="structureTableWrapper"></div>
+            </section>
+
+            <section id="tab-sql" class="tab-panel hidden" role="tabpanel">
+                <div class="toolbar-row">
+                    <strong style="font-size:0.92rem;">Run SQL Query on <span id="sqlTargetDbLabel" class="crumb-badge">database</span></strong>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm sql-snippet-btn" data-snippet="SELECT * FROM {table} LIMIT 50;">SELECT *</button>
+                        <button type="button" class="btn btn-secondary btn-sm sql-snippet-btn" data-snippet="SELECT COUNT(*) AS total_rows FROM {table};">COUNT(*)</button>
+                        <button type="button" class="btn btn-secondary btn-sm sql-snippet-btn" data-snippet="INSERT INTO {table} ({cols}) VALUES ({vals});">INSERT</button>
+                        <button type="button" class="btn btn-secondary btn-sm sql-snippet-btn" data-snippet="UPDATE {table} SET col = 'value' WHERE id = 1;">UPDATE</button>
+                        <button type="button" class="btn btn-secondary btn-sm sql-snippet-btn" data-snippet="DELETE FROM {table} WHERE id = 1;">DELETE</button>
+                    </div>
+                </div>
+                <textarea id="sqlQueryTextarea" class="sql-editor-box" spellcheck="false" placeholder="Write SQL queries here (supports SELECT, INSERT, UPDATE, DELETE, CREATE TABLE, ALTER TABLE, DROP TABLE, TRUNCATE)..."></textarea>
+                <div class="toolbar-row">
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" class="btn btn-primary" id="runSqlBtn">&#9654; Execute SQL (Ctrl+Enter)</button>
+                        <button type="button" class="btn btn-secondary" id="clearSqlBtn">Clear</button>
+                    </div>
+                    <select id="sqlHistorySelect" class="input-control" style="max-width:320px;">
+                        <option value="">Recent SQL Queries...</option>
+                    </select>
+                </div>
+                <div id="sqlStatusBanner" class="sql-status-banner hidden"></div>
+                <div class="table-scroll" id="sqlResultWrapper">
+                    <div class="empty-state">Execute a SQL statement above to inspect result sets or affected row counts.</div>
+                </div>
+            </section>
+
+            <section id="tab-insert" class="tab-panel hidden" role="tabpanel">
+                <div class="toolbar-row">
+                    <strong style="font-size:0.95rem;">Insert New Record into <span id="insertTargetTableLabel" class="crumb-badge">table</span></strong>
+                    <button type="button" class="btn btn-cream" id="submitInsertRowBtn">Insert Row</button>
+                </div>
+                <div class="form-scroll" id="insertFormContainer"></div>
+            </section>
+
+            <section id="tab-importExport" class="tab-panel hidden" role="tabpanel">
+                <div class="field-grid" style="grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); overflow-y:auto;">
+                    <div class="field-card" style="gap:10px;">
+                        <h3 style="font-size:0.98rem; color:var(--cream-text);">Chunked Import into Active Database</h3>
+                        <p style="font-size:0.81rem; color:var(--text-secondary);">Imports binary SQLite <code>.db</code> / <code>.sqlite</code> files as well as <code>.sql</code> dumps, <code>.json</code> arrays, or <code>.csv</code> files in chunks.</p>
+                        <div style="display:flex; gap:8px; align-items:center;">
+                            <label style="font-size:0.78rem; font-weight:700; white-space:nowrap;">Chunk Size:</label>
+                            <select id="importChunkSizeSelect" class="input-control" style="width:auto;">
+                                <option value="250">250 rows / chunk</option>
+                                <option value="1000" selected>1,000 rows / chunk</option>
+                                <option value="2500">2,500 rows / chunk</option>
+                                <option value="5000">5,000 rows / chunk</option>
+                            </select>
+                        </div>
+                        <input type="file" id="importFileInput" accept=".db,.sqlite,.sqlite3,.sql,.json,.csv,.txt" class="input-control">
+                        <button type="button" class="btn btn-primary" id="runFileImportBtn">Import Selected File in Chunks</button>
+                        <hr style="border:none; border-top:1px solid var(--border);">
+                        <label>Or Paste SQL Statements:</label>
+                        <textarea id="pasteSqlImportArea" class="sql-editor-box" style="min-height:110px;" placeholder="CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT);&#10;INSERT INTO users (id, name) VALUES (1, 'Ada');"></textarea>
+                        <button type="button" class="btn btn-secondary" id="runPasteSqlImportBtn">Execute Pasted SQL in Chunks</button>
+                    </div>
+
+                    <div class="field-card" style="gap:10px;">
+                        <h3 style="font-size:0.98rem; color:var(--cream-text);">Chunked Export Database or Table</h3>
+                        <p style="font-size:0.81rem; color:var(--text-secondary);">Builds large SQL, JSON, or CSV exports in chunks with live progress reporting.</p>
+                        <button type="button" class="btn btn-cream" id="exportFullSqlBtn">Download Full Database (.SQL)</button>
+                        <button type="button" class="btn btn-secondary" id="exportFullJsonBtn">Download Full Database (.JSON)</button>
+                        <hr style="border:none; border-top:1px solid var(--border);">
+                        <label>Active Table Exports:</label>
+                        <button type="button" class="btn btn-secondary" id="exportTableSqlBtn">Export Active Table (.SQL)</button>
+                        <button type="button" class="btn btn-secondary" id="exportTableCsvBtn">Export Active Table (.CSV)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-operations" class="tab-panel hidden" role="tabpanel">
+                <div class="field-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); overflow-y:auto;">
+                    <div class="field-card" style="gap:10px;">
+                        <h3 style="font-size:0.95rem;">Rename Active Table</h3>
+                        <input type="text" id="renameTableInput" class="input-control" placeholder="New table name">
+                        <button type="button" class="btn btn-primary" id="renameTableBtn">Rename Table</button>
+                    </div>
+                    <div class="field-card" style="gap:10px;">
+                        <h3 style="font-size:0.95rem;">Duplicate Active Table</h3>
+                        <input type="text" id="copyTableInput" class="input-control" placeholder="Copy table name">
+                        <button type="button" class="btn btn-cream" id="copyTableBtn">Copy Structure &amp; Data</button>
+                    </div>
+                    <div class="field-card" style="gap:10px; border-color:var(--danger);">
+                        <h3 style="font-size:0.95rem; color:var(--danger);">Danger Zone (Table)</h3>
+                        <p style="font-size:0.8rem; color:var(--text-secondary);">Empty all rows (TRUNCATE) or permanently remove the active table (DROP).</p>
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="btn btn-danger" id="truncateTableBtn">Truncate Table</button>
+                            <button type="button" class="btn btn-danger" id="dropTableBtn">Drop Table</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="createTableModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Create New Table">
+        <div class="modal-dialog">
+            <h3 style="font-size:1.05rem;">Create New Table</h3>
+            <div>
+                <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:5px;">Table Name</label>
+                <input type="text" id="newTableNameInput" class="input-control" placeholder="e.g., records">
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.84rem;">Columns</strong>
+                <button type="button" class="btn btn-secondary btn-sm" id="addBuilderColBtn">+ Add Field</button>
+            </div>
+            <div id="colBuilderList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-secondary" id="cancelCreateTableBtn">Cancel</button>
+                <button type="button" class="btn btn-cream" id="confirmCreateTableBtn">Create Table</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addColModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Add Column">
+        <div class="modal-dialog" style="max-width:420px;">
+            <h3 style="font-size:1.05rem;">Add Column to Table</h3>
+            <div>
+                <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Column Name</label>
+                <input type="text" id="addColNameInput" class="input-control" placeholder="e.g., status">
+            </div>
+            <div>
+                <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Data Type</label>
+                <select id="addColTypeInput" class="input-control">
+                    <option value="TEXT">TEXT</option>
+                    <option value="INTEGER">INTEGER</option>
+                    <option value="REAL">REAL</option>
+                    <option value="BOOLEAN">BOOLEAN</option>
+                    <option value="DATETIME">DATETIME</option>
+                    <option value="VARCHAR(255)">VARCHAR(255)</option>
+                </select>
+            </div>
+            <div>
+                <label style="font-size:0.8rem; font-weight:700; display:block; margin-bottom:4px;">Default Value (optional)</label>
+                <input type="text" id="addColDefaultInput" class="input-control" placeholder="Leave blank for NULL">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-secondary" id="cancelAddColBtn">Cancel</button>
+                <button type="button" class="btn btn-cream" id="confirmAddColBtn">Add Column</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editRowModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Edit Record">
+        <div class="modal-dialog">
+            <h3 style="font-size:1.05rem;">Edit Record</h3>
+            <div id="editRowFieldsContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="btn btn-secondary" id="cancelEditRowBtn">Cancel</button>
+                <button type="button" class="btn btn-cream" id="saveEditRowBtn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const THEME_KEY = 'monteweb_theme_v1';
+        const ACTIVE_DB_KEY = 'monteweb_active_db_v1';
+        const SQL_HISTORY_KEY = 'monteweb_sql_history_v1';
+
+        const IDB_NAME = 'MonteWebSQLStudioDB';
+        const IDB_VERSION = 1;
+        const STORE_DBS = 'databases';
+
+        const state = {
+            idb: null,
+            databases: [],
+            activeDbId: null,
+            activeTableName: null,
+            activeTab: 'browse',
+            browsePage: 1,
+            browsePageSize: 50,
+            browseSearch: '',
+            sortCol: null,
+            sortAsc: true,
+            selectedRowIndices: new Set(),
+            editingRowIndex: null,
+            sqlHistory: [],
+            isBusy: false
+        };
+
+        function applyTheme(theme) {
+            const normalized = theme === 'light' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', normalized);
+            localStorage.setItem(THEME_KEY, normalized);
+            document.getElementById('themeIcon').innerHTML = normalized === 'dark' ? '&#9728;' : '&#9790;';
+            document.getElementById('themeLabel').textContent = normalized === 'dark' ? 'Light Mode' : 'Dark Mode';
+        }
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg, isError = false) {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            el.className = 'toast' + (isError ? ' error' : '');
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3400);
+        }
+
+        function yieldToEventLoop() {
+            return new Promise(resolve => setTimeout(resolve, 0));
+        }
+
+        function setProgress(visible, { title = '', pct = 0, stage = '', counters = '' } = {}) {
+            const panel = document.getElementById('ioProgressPanel');
+            if (!visible) {
+                panel.classList.add('hidden');
+                return;
+            }
+            panel.classList.remove('hidden');
+            const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+            document.getElementById('ioProgressTitle').textContent = title;
+            document.getElementById('ioProgressPct').textContent = `${clamped}%`;
+            document.getElementById('ioProgressFill').style.width = `${clamped}%`;
+            document.getElementById('ioProgressStage').textContent = stage;
+            document.getElementById('ioProgressCounters').textContent = counters;
+        }
+
+        function setControlsBusy(busy) {
+            state.isBusy = busy;
+            const ids = [
+                'newDbBtn', 'quickImportBtn', 'quickExportBtn',
+                'runFileImportBtn', 'runPasteSqlImportBtn',
+                'exportFullSqlBtn', 'exportFullJsonBtn',
+                'exportTableSqlBtn', 'exportTableCsvBtn',
+                'runSqlBtn', 'submitInsertRowBtn'
+            ];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.disabled = busy;
+            });
+        }
+
+        function initIDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_DBS)) {
+                        db.createObjectStore(STORE_DBS, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = (e) => {
+                    state.idb = e.target.result;
+                    resolve();
+                };
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        function getAllDatabasesFromIDB() {
+            return new Promise((resolve, reject) => {
+                const tx = state.idb.transaction([STORE_DBS], 'readonly');
+                const req = tx.objectStore(STORE_DBS).getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        function saveDatabaseToIDB(dbObj) {
+            dbObj.updatedAt = Date.now();
+            return new Promise((resolve, reject) => {
+                const tx = state.idb.transaction([STORE_DBS], 'readwrite');
+                tx.objectStore(STORE_DBS).put(dbObj);
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        function deleteDatabaseFromIDB(dbId) {
+            return new Promise((resolve, reject) => {
+                const tx = state.idb.transaction([STORE_DBS], 'readwrite');
+                tx.objectStore(STORE_DBS).delete(dbId);
+                tx.oncomplete = () => resolve();
+                tx.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        function getActiveDb() {
+            return state.databases.find(d => d.id === state.activeDbId) || null;
+        }
+
+        function getActiveTable() {
+            const db = getActiveDb();
+            if (!db || !state.activeTableName) return null;
+            return db.tables[state.activeTableName] || null;
+        }
+
+        function getChunkSize() {
+            const sel = document.getElementById('importChunkSizeSelect');
+            const n = sel ? parseInt(sel.value, 10) : 1000;
+            return Number.isFinite(n) && n > 0 ? n : 1000;
+        }
+
+        function unquoteIdent(name) {
+            return String(name || '').trim().replace(/^[`"[]|[`"\]]$/g, '');
+        }
+
+        function parseSqlLiteral(token) {
+            const t = String(token || '').trim();
+            if (/^null$/i.test(t)) return null;
+            if (/^true$/i.test(t)) return true;
+            if (/^false$/i.test(t)) return false;
+            if ((t.startsWith("'") && t.endsWith("'")) || (t.startsWith('"') && t.endsWith('"'))) {
+                return t.slice(1, -1).replace(/''/g, "'");
+            }
+            if (/^-?\d+(\.\d+)?$/.test(t)) {
+                return Number(t);
+            }
+            return t;
+        }
+
+        function coerceByColumnType(val, colDef) {
+            if (val === null || val === undefined || val === '') {
+                return val === '' ? '' : null;
+            }
+            const t = (colDef?.type || 'TEXT').toUpperCase();
+            if (t.includes('INT')) {
+                const n = parseInt(val, 10);
+                return Number.isNaN(n) ? val : n;
+            }
+            if (t.includes('REAL') || t.includes('FLOAT') || t.includes('DOUBLE') || t.includes('DEC') || t.includes('NUM')) {
+                const n = parseFloat(val);
+                return Number.isNaN(n) ? val : n;
+            }
+            if (t.includes('BOOL')) {
+                if (typeof val === 'boolean') return val;
+                return /^(1|true|yes)$/i.test(String(val).trim());
+            }
+            return val;
+        }
+
+        function splitTopLevelCommas(str) {
+            const parts = [];
+            let buf = [];
+            let depth = 0;
+            let inSingle = false;
+            let inDouble = false;
+
+            for (let i = 0; i < str.length; i++) {
+                const ch = str[i];
+                const next = str[i + 1] || '';
+                if (ch === "'" && !inDouble) {
+                    if (inSingle && next === "'") {
+                        buf.push("''");
+                        i++;
+                        continue;
+                    }
+                    inSingle = !inSingle;
+                } else if (ch === '"' && !inSingle) {
+                    inDouble = !inDouble;
+                } else if (!inSingle && !inDouble) {
+                    if (ch === '(') depth++;
+                    else if (ch === ')') depth--;
+                    else if (ch === ',' && depth === 0) {
+                        parts.push(buf.join('').trim());
+                        buf.length = 0;
+                        continue;
+                    }
+                }
+                buf.push(ch);
+            }
+            const rem = buf.join('').trim();
+            if (rem) parts.push(rem);
+            return parts;
+        }
+
+        function parseCreateTableSchema(sqlText) {
+            const m = String(sqlText || '').trim().match(/^CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([`"\w]+)\s*\(([\s\S]+)\)$/i);
+            if (!m) return null;
+            const tableName = unquoteIdent(m[1]);
+            const parts = splitTopLevelCommas(m[2]);
+            const columns = [];
+            const tablePkCols = new Set();
+
+            for (const part of parts) {
+                const pkConstraint = part.match(/^(?:CONSTRAINT\s+\w+\s+)?PRIMARY\s+KEY\s*\(([^)]+)\)/i);
+                if (pkConstraint) {
+                    pkConstraint[1].split(',').forEach(c => tablePkCols.add(unquoteIdent(c)));
+                    continue;
+                }
+                if (/^(?:CONSTRAINT|FOREIGN\s+KEY|UNIQUE|KEY|INDEX|CHECK)\b/i.test(part)) {
+                    continue;
+                }
+                const tokens = part.trim().split(/\s+/);
+                const colName = unquoteIdent(tokens[0]);
+                const colType = (tokens[1] || 'TEXT').toUpperCase();
+                const isPk = /PRIMARY\s+KEY/i.test(part);
+                const isNotNull = /NOT\s+NULL/i.test(part) || isPk;
+                const defMatch = part.match(/DEFAULT\s+('[^']*'|"[^"]*"|\S+)/i);
+                const defaultVal = defMatch ? parseSqlLiteral(defMatch[1]) : null;
+                columns.push({ name: colName, type: colType, pk: isPk, notNull: isNotNull, defaultVal });
+            }
+
+            for (const col of columns) {
+                if (tablePkCols.has(col.name)) {
+                    col.pk = true;
+                    col.notNull = true;
+                }
+            }
+            return { tableName, columns };
+        }
+
+        /* ==========================================================================
+           BINARY SQLITE3 (.DB / .SQLITE) READER
+           ========================================================================== */
+        async function parseSqliteBinaryDb(arrayBuffer, onProgress) {
+            const bytes = new Uint8Array(arrayBuffer);
+            const magic = new TextDecoder().decode(bytes.subarray(0, 16));
+            if (!magic.startsWith('SQLite format 3')) {
+                throw new Error('Not a valid SQLite 3 binary database file (missing "SQLite format 3" header).');
+            }
+
+            const view = new DataView(arrayBuffer);
+            let pageSize = view.getUint16(16, false);
+            if (pageSize === 1) pageSize = 65536;
+
+            const readVarint = (buf, offset) => {
+                let val = 0;
+                let len = 0;
+                for (let i = 0; i < 9; i++) {
+                    if (offset + i >= buf.length) break;
+                    const b = buf[offset + i];
+                    len++;
+                    if (i === 8) {
+                        val = val * 256 + b;
+                        break;
+                    }
+                    val = val * 128 + (b & 0x7f);
+                    if ((b & 0x80) === 0) break;
+                }
+                return { value: val, length: len };
+            };
+
+            const readIntBE = (buf, offset, byteCount) => {
+                let neg = (buf[offset] & 0x80) !== 0;
+                let acc = 0;
+                for (let i = 0; i < byteCount; i++) {
+                    acc = acc * 256 + buf[offset + i];
+                }
+                if (neg) {
+                    acc -= Math.pow(256, byteCount);
+                }
+                return acc;
+            };
+
+            const readFloat64BE = (buf, offset) => {
+                const dv = new DataView(buf.buffer, buf.byteOffset + offset, 8);
+                return dv.getFloat64(0, false);
+            };
+
+            const decodeRecordValues = (buf, payloadOffset, payloadEnd) => {
+                if (payloadOffset >= payloadEnd) return [];
+                const hdrSizeInfo = readVarint(buf, payloadOffset);
+                const hdrEnd = Math.min(payloadEnd, payloadOffset + hdrSizeInfo.value);
+                let cursor = payloadOffset + hdrSizeInfo.length;
+                const serialTypes = [];
+
+                while (cursor < hdrEnd) {
+                    const st = readVarint(buf, cursor);
+                    serialTypes.push(st.value);
+                    cursor += st.length;
+                }
+
+                const values = [];
+                for (const st of serialTypes) {
+                    if (cursor > payloadEnd) {
+                        values.push(null);
+                        continue;
+                    }
+                    if (st === 0) {
+                        values.push(null);
+                    } else if (st === 1) {
+                        values.push(readIntBE(buf, cursor, 1));
+                        cursor += 1;
+                    } else if (st === 2) {
+                        values.push(readIntBE(buf, cursor, 2));
+                        cursor += 2;
+                    } else if (st === 3) {
+                        values.push(readIntBE(buf, cursor, 3));
+                        cursor += 3;
+                    } else if (st === 4) {
+                        values.push(readIntBE(buf, cursor, 4));
+                        cursor += 4;
+                    } else if (st === 5) {
+                        values.push(readIntBE(buf, cursor, 6));
+                        cursor += 6;
+                    } else if (st === 6) {
+                        values.push(readIntBE(buf, cursor, 8));
+                        cursor += 8;
+                    } else if (st === 7) {
+                        values.push(readFloat64BE(buf, cursor));
+                        cursor += 8;
+                    } else if (st === 8) {
+                        values.push(0);
+                    } else if (st === 9) {
+                        values.push(1);
+                    } else if (st >= 12 && st % 2 === 0) {
+                        const blobLen = (st - 12) / 2;
+                        const slice = buf.subarray(cursor, Math.min(payloadEnd, cursor + blobLen));
+                        values.push(`[BLOB ${slice.length}B]`);
+                        cursor += blobLen;
+                    } else if (st >= 13 && st % 2 === 1) {
+                        const strLen = (st - 13) / 2;
+                        const slice = buf.subarray(cursor, Math.min(payloadEnd, cursor + strLen));
+                        values.push(new TextDecoder('utf-8', { fatal: false }).decode(slice));
+                        cursor += strLen;
+                    }
+                }
+                return values;
+            };
+
+            const collectTableLeafPages = (pageNum, visited = new Set()) => {
+                if (pageNum < 1 || visited.has(pageNum)) return [];
+                visited.add(pageNum);
+                const pageStart = (pageNum - 1) * pageSize;
+                if (pageStart >= bytes.length) return [];
+                const hdrBase = pageNum === 1 ? 100 : 0;
+                const pType = bytes[pageStart + hdrBase];
+                if (pType === 13) {
+                    return [pageNum];
+                }
+                if (pType === 5) {
+                    const cellCount = view.getUint16(pageStart + hdrBase + 3, false);
+                    const cellPtrStart = pageStart + hdrBase + 8;
+                    const childPages = [];
+                    for (let i = 0; i < cellCount; i++) {
+                        const ptr = view.getUint16(cellPtrStart + i * 2, false);
+                        const absPtr = pageStart + ptr;
+                        if (absPtr + 4 <= bytes.length) {
+                            const leftChild = view.getUint32(absPtr, false);
+                            childPages.push(...collectTableLeafPages(leftChild, visited));
+                        }
+                    }
+                    const rightMost = view.getUint32(pageStart + hdrBase + 4, false);
+                    childPages.push(...collectTableLeafPages(rightMost, visited));
+                    return childPages;
+                }
+                return [];
+            };
+
+            const readRowsFromLeafPage = (pageNum) => {
+                const pageStart = (pageNum - 1) * pageSize;
+                const hdrBase = pageNum === 1 ? 100 : 0;
+                const cellCount = view.getUint16(pageStart + hdrBase + 3, false);
+                const cellPtrStart = pageStart + hdrBase + 8;
+                const rawRows = [];
+
+                for (let i = 0; i < cellCount; i++) {
+                    const ptr = view.getUint16(cellPtrStart + i * 2, false);
+                    const absPtr = pageStart + ptr;
+                    if (absPtr >= bytes.length) continue;
+
+                    const payloadLenInfo = readVarint(bytes, absPtr);
+                    const rowIdInfo = readVarint(bytes, absPtr + payloadLenInfo.length);
+                    const payloadStart = absPtr + payloadLenInfo.length + rowIdInfo.length;
+                    const payloadEnd = Math.min(bytes.length, payloadStart + payloadLenInfo.value);
+
+                    const vals = decodeRecordValues(bytes, payloadStart, payloadEnd);
+                    rawRows.push({ rowid: rowIdInfo.value, values: vals });
+                }
+                return rawRows;
+            };
+
+            const masterLeafPages = collectTableLeafPages(1);
+            const masterEntries = [];
+            for (const lp of masterLeafPages) {
+                for (const item of readRowsFromLeafPage(lp)) {
+                    const v = item.values;
+                    masterEntries.push({
+                        type: v[0],
+                        name: v[1],
+                        tbl_name: v[2],
+                        rootpage: Number(v[3]),
+                        sql: v[4]
+                    });
+                }
+            }
+
+            const userTables = masterEntries.filter(e => e.type === 'table' && e.name && !String(e.name).startsWith('sqlite_'));
+            const tables = {};
+
+            for (let tIdx = 0; tIdx < userTables.length; tIdx++) {
+                const entry = userTables[tIdx];
+                const parsedSchema = parseCreateTableSchema(entry.sql);
+                const tableName = parsedSchema?.tableName || entry.name;
+                const columns = parsedSchema?.columns || [];
+
+                const leafPages = collectTableLeafPages(entry.rootpage);
+                const extractedRows = [];
+
+                for (const lp of leafPages) {
+                    const rawList = readRowsFromLeafPage(lp);
+                    for (const rItem of rawList) {
+                        const rowObj = {};
+                        const maxCols = Math.max(columns.length, rItem.values.length);
+                        for (let cIdx = 0; cIdx < maxCols; cIdx++) {
+                            if (!columns[cIdx]) {
+                                columns.push({
+                                    name: `col_${cIdx + 1}`,
+                                    type: 'TEXT',
+                                    pk: false,
+                                    notNull: false,
+                                    defaultVal: null
+                                });
+                            }
+                            const colDef = columns[cIdx];
+                            let cellVal = rItem.values[cIdx] !== undefined ? rItem.values[cIdx] : null;
+                            if (cellVal === null && colDef.pk && colDef.type.includes('INT')) {
+                                cellVal = rItem.rowid;
+                            }
+                            rowObj[colDef.name] = cellVal;
+                        }
+                        extractedRows.push(rowObj);
+                    }
+                }
+
+                tables[tableName] = {
+                    name: tableName,
+                    columns,
+                    rows: extractedRows
+                };
+
+                if (onProgress) {
+                    onProgress(
+                        20 + (((tIdx + 1) / Math.max(1, userTables.length)) * 70),
+                        `Decoded binary table "${tableName}"...`,
+                        `${tIdx + 1} / ${userTables.length} tables`
+                    );
+                }
+                await yieldToEventLoop();
+            }
+
+            return tables;
+        }
+
+        /* ==========================================================================
+           CHUNKED STREAMING SQL STATEMENT EXTRACTOR & EXECUTION ENGINE
+           ========================================================================== */
+        async function streamExtractSqlStatements(sqlText, onProgress) {
+            const stmts = [];
+            let current = [];
+            let inSingle = false;
+            let inDouble = false;
+            let inLineComment = false;
+            let inBlockComment = false;
+
+            const totalLen = sqlText.length;
+            const scanStep = 120000;
+
+            for (let i = 0; i < totalLen; i++) {
+                const ch = sqlText[i];
+                const next = sqlText[i + 1] || '';
+
+                if (inLineComment) {
+                    if (ch === '\n') inLineComment = false;
+                    continue;
+                }
+                if (inBlockComment) {
+                    if (ch === '*' && next === '/') {
+                        inBlockComment = false;
+                        i++;
+                    }
+                    continue;
+                }
+                if (!inSingle && !inDouble) {
+                    if (ch === '-' && next === '-') {
+                        inLineComment = true;
+                        i++;
+                        continue;
+                    }
+                    if (ch === '/' && next === '*') {
+                        inBlockComment = true;
+                        i++;
+                        continue;
+                    }
+                }
+
+                if (ch === "'" && !inDouble) {
+                    if (inSingle && next === "'") {
+                        current.push("''");
+                        i++;
+                        continue;
+                    }
+                    inSingle = !inSingle;
+                } else if (ch === '"' && !inSingle) {
+                    inDouble = !inDouble;
+                }
+
+                if (ch === ';' && !inSingle && !inDouble) {
+                    const joined = current.join('').trim();
+                    if (joined) stmts.push(joined);
+                    current.length = 0;
+                } else {
+                    current.push(ch);
+                }
+
+                if (i > 0 && i % scanStep === 0) {
+                    if (onProgress) {
+                        onProgress((i / totalLen) * 35, `Scanning SQL stream (${stmts.length.toLocaleString()} statements)...`, `${(i / 1048576).toFixed(1)} / ${(totalLen / 1048576).toFixed(1)} MB`);
+                    }
+                    await yieldToEventLoop();
+                }
+            }
+
+            const tail = current.join('').trim();
+            if (tail) stmts.push(tail);
+            return stmts;
+        }
+
+        function evaluateWhereClause(row, whereStr) {
+            if (!whereStr || !whereStr.trim()) return true;
+            const orBranches = whereStr.split(/\s+OR\s+/i);
+            return orBranches.some(branch => {
+                const andClauses = branch.split(/\s+AND\s+/i);
+                return andClauses.every(cond => evaluateSingleCondition(row, cond.trim()));
+            });
+        }
+
+        function evaluateSingleCondition(row, cond) {
+            let m = cond.match(/^([`"\w.]+)\s+IS\s+NOT\s+NULL$/i);
+            if (m) {
+                const col = unquoteIdent(m[1].split('.').pop());
+                return row[col] !== null && row[col] !== undefined;
+            }
+            m = cond.match(/^([`"\w.]+)\s+IS\s+NULL$/i);
+            if (m) {
+                const col = unquoteIdent(m[1].split('.').pop());
+                return row[col] === null || row[col] === undefined;
+            }
+            m = cond.match(/^([`"\w.]+)\s+(NOT\s+LIKE|LIKE)\s+(.+)$/i);
+            if (m) {
+                const col = unquoteIdent(m[1].split('.').pop());
+                const neg = /NOT/i.test(m[2]);
+                const pattern = String(parseSqlLiteral(m[3]));
+                const regexStr = '^' + pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$';
+                const matched = new RegExp(regexStr, 'i').test(String(row[col] ?? ''));
+                return neg ? !matched : matched;
+            }
+            m = cond.match(/^([`"\w.]+)\s+IN\s*\((.+)\)$/i);
+            if (m) {
+                const col = unquoteIdent(m[1].split('.').pop());
+                const items = splitTopLevelCommas(m[2]).map(parseSqlLiteral);
+                return items.some(item => item == row[col]);
+            }
+            m = cond.match(/^([`"\w.]+)\s*(=|!=|<>|<=|>=|<|>)\s*(.+)$/);
+            if (m) {
+                const col = unquoteIdent(m[1].split('.').pop());
+                const op = m[2];
+                const rhs = parseSqlLiteral(m[3]);
+                const lhs = row[col];
+                if (op === '=') return lhs == rhs;
+                if (op === '!=' || op === '<>') return lhs != rhs;
+                if (op === '<') return Number(lhs) < Number(rhs);
+                if (op === '>') return Number(lhs) > Number(rhs);
+                if (op === '<=') return Number(lhs) <= Number(rhs);
+                if (op === '>=') return Number(lhs) >= Number(rhs);
+            }
+            return true;
+        }
+
+        function findTableCaseInsensitive(db, rawName) {
+            const clean = unquoteIdent(rawName);
+            const exact = db.tables[clean];
+            if (exact) return exact;
+            const foundKey = Object.keys(db.tables).find(k => k.toLowerCase() === clean.toLowerCase());
+            return foundKey ? db.tables[foundKey] : null;
+        }
+
+        function extractInsertTuples(valuesBlob) {
+            const tuples = [];
+            let depth = 0;
+            let startIdx = -1;
+            let inSingle = false;
+
+            for (let i = 0; i < valuesBlob.length; i++) {
+                const ch = valuesBlob[i];
+                const next = valuesBlob[i + 1] || '';
+                if (ch === "'") {
+                    if (inSingle && next === "'") { i++; continue; }
+                    inSingle = !inSingle;
+                } else if (!inSingle) {
+                    if (ch === '(') {
+                        if (depth === 0) startIdx = i + 1;
+                        depth++;
+                    } else if (ch === ')') {
+                        depth--;
+                        if (depth === 0 && startIdx !== -1) {
+                            tuples.push(valuesBlob.slice(startIdx, i));
+                            startIdx = -1;
+                        }
+                    }
+                }
+            }
+            return tuples;
+        }
+
+        async function executeSqlBatch(sqlText, { chunkSize = 1000, showProgress = false, progressLabel = 'Executing SQL' } = {}) {
+            const db = getActiveDb();
+            if (!db) throw new Error('No active database selected.');
+
+            if (showProgress) {
+                setProgress(true, {
+                    title: progressLabel,
+                    pct: 2,
+                    stage: 'Splitting SQL statements in chunks...',
+                    counters: '0 stmts'
+                });
+            }
+
+            const statements = await streamExtractSqlStatements(sqlText, showProgress ? (pct, stage, counters) => {
+                setProgress(true, { title: progressLabel, pct, stage, counters });
+            } : null);
+
+            if (statements.length === 0) {
+                if (showProgress) setProgress(false);
+                throw new Error('No SQL statements found.');
+            }
+
+            let lastSelectResult = null;
+            let affectedTotal = 0;
+            let schemaChanged = false;
+            const summaries = [];
+            const totalStmts = statements.length;
+
+            for (let sIdx = 0; sIdx < totalStmts; sIdx++) {
+                const stmt = statements[sIdx];
+
+                if (showProgress && sIdx % 10 === 0) {
+                    const pct = 35 + ((sIdx / totalStmts) * 55);
+                    setProgress(true, {
+                        title: progressLabel,
+                        pct,
+                        stage: `Running statement ${sIdx + 1} of ${totalStmts}...`,
+                        counters: `${affectedTotal.toLocaleString()} rows processed`
+                    });
+                    await yieldToEventLoop();
+                }
+
+                const parsedCreate = parseCreateTableSchema(stmt);
+                if (parsedCreate) {
+                    const { tableName, columns } = parsedCreate;
+                    if (!db.tables[tableName]) {
+                        db.tables[tableName] = { name: tableName, columns, rows: [] };
+                    } else {
+                        db.tables[tableName].columns = columns;
+                    }
+                    state.activeTableName = tableName;
+                    schemaChanged = true;
+                    summaries.push(`Created table "${tableName}"`);
+                    continue;
+                }
+
+                const dropMatch = stmt.match(/^DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?([`"\w]+)$/i);
+                if (dropMatch) {
+                    const tbl = findTableCaseInsensitive(db, dropMatch[1]);
+                    if (tbl) {
+                        delete db.tables[tbl.name];
+                        if (state.activeTableName === tbl.name) {
+                            state.activeTableName = Object.keys(db.tables)[0] || null;
+                        }
+                        schemaChanged = true;
+                        summaries.push(`Dropped table "${tbl.name}"`);
+                    }
+                    continue;
+                }
+
+                const truncMatch = stmt.match(/^TRUNCATE\s+(?:TABLE\s+)?([`"\w]+)$/i);
+                if (truncMatch) {
+                    const tbl = findTableCaseInsensitive(db, truncMatch[1]);
+                    if (!tbl) throw new Error(`Table "${unquoteIdent(truncMatch[1])}" does not exist.`);
+                    const count = tbl.rows.length;
+                    tbl.rows = [];
+                    affectedTotal += count;
+                    summaries.push(`Truncated "${tbl.name}" (${count} rows removed)`);
+                    continue;
+                }
+
+                const alterAddMatch = stmt.match(/^ALTER\s+TABLE\s+([`"\w]+)\s+ADD\s+(?:COLUMN\s+)?([`"\w]+)\s+([^\s]+)(?:\s+DEFAULT\s+(.+))?$/i);
+                if (alterAddMatch) {
+                    const tbl = findTableCaseInsensitive(db, alterAddMatch[1]);
+                    if (!tbl) throw new Error(`Table "${unquoteIdent(alterAddMatch[1])}" does not exist.`);
+                    const colName = unquoteIdent(alterAddMatch[2]);
+                    const colType = alterAddMatch[3].toUpperCase();
+                    const defVal = alterAddMatch[4] ? parseSqlLiteral(alterAddMatch[4]) : null;
+                    if (tbl.columns.some(c => c.name.toLowerCase() === colName.toLowerCase())) {
+                        throw new Error(`Column "${colName}" already exists in "${tbl.name}".`);
+                    }
+                    tbl.columns.push({ name: colName, type: colType, pk: false, notNull: false, defaultVal: defVal });
+                    for (let i = 0; i < tbl.rows.length; i++) {
+                        tbl.rows[i][colName] = defVal;
+                        if (i > 0 && i % chunkSize === 0) await yieldToEventLoop();
+                    }
+                    schemaChanged = true;
+                    summaries.push(`Added column "${colName}" to "${tbl.name}"`);
+                    continue;
+                }
+
+                const alterDropMatch = stmt.match(/^ALTER\s+TABLE\s+([`"\w]+)\s+DROP\s+(?:COLUMN\s+)?([`"\w]+)$/i);
+                if (alterDropMatch) {
+                    const tbl = findTableCaseInsensitive(db, alterDropMatch[1]);
+                    if (!tbl) throw new Error(`Table "${unquoteIdent(alterDropMatch[1])}" does not exist.`);
+                    const colName = unquoteIdent(alterDropMatch[2]);
+                    tbl.columns = tbl.columns.filter(c => c.name.toLowerCase() !== colName.toLowerCase());
+                    for (let i = 0; i < tbl.rows.length; i++) {
+                        delete tbl.rows[i][colName];
+                        if (i > 0 && i % chunkSize === 0) await yieldToEventLoop();
+                    }
+                    schemaChanged = true;
+                    summaries.push(`Dropped column "${colName}" from "${tbl.name}"`);
+                    continue;
+                }
+
+                const insertMatch = stmt.match(/^INSERT\s+(?:OR\s+\w+\s+|IGNORE\s+)?INTO\s+([`"\w]+)\s*(?:\(([^)]+)\))?\s*VALUES\s*([\s\S]+)$/i);
+                if (insertMatch) {
+                    const tbl = findTableCaseInsensitive(db, insertMatch[1]);
+                    if (!tbl) throw new Error(`Table "${unquoteIdent(insertMatch[1])}" does not exist.`);
+                    const targetCols = insertMatch[2]
+                        ? splitTopLevelCommas(insertMatch[2]).map(unquoteIdent)
+                        : tbl.columns.map(c => c.name);
+
+                    const tuples = extractInsertTuples(insertMatch[3].trim());
+                    const pkCol = tbl.columns.find(c => c.pk && c.type.includes('INT'));
+                    let nextAutoId = pkCol
+                        ? tbl.rows.reduce((max, r) => Math.max(max, Number(r[pkCol.name]) || 0), 0) + 1
+                        : 1;
+
+                    let insertedCount = 0;
+                    for (let tIdx = 0; tIdx < tuples.length; tIdx++) {
+                        const rawVals = splitTopLevelCommas(tuples[tIdx]).map(parseSqlLiteral);
+                        const newRow = {};
+                        for (const colDef of tbl.columns) {
+                            newRow[colDef.name] = colDef.defaultVal ?? null;
+                        }
+                        targetCols.forEach((colName, idx) => {
+                            const colDef = tbl.columns.find(c => c.name.toLowerCase() === colName.toLowerCase());
+                            const actualName = colDef ? colDef.name : colName;
+                            newRow[actualName] = coerceByColumnType(rawVals[idx], colDef);
+                        });
+
+                        if (pkCol && (newRow[pkCol.name] === null || newRow[pkCol.name] === undefined)) {
+                            newRow[pkCol.name] = nextAutoId++;
+                        } else if (pkCol && typeof newRow[pkCol.name] === 'number' && newRow[pkCol.name] >= nextAutoId) {
+                            nextAutoId = newRow[pkCol.name] + 1;
+                        }
+
+                        tbl.rows.push(newRow);
+                        insertedCount++;
+
+                        if (insertedCount % chunkSize === 0) {
+                            if (showProgress) {
+                                const stmtRatio = (sIdx + (tIdx / Math.max(1, tuples.length))) / totalStmts;
+                                setProgress(true, {
+                                    title: progressLabel,
+                                    pct: 35 + stmtRatio * 55,
+                                    stage: `Inserting chunk into "${tbl.name}"...`,
+                                    counters: `${(affectedTotal + insertedCount).toLocaleString()} rows inserted`
+                                });
+                            }
+                            await yieldToEventLoop();
+                        }
+                    }
+
+                    affectedTotal += insertedCount;
+                    summaries.push(`Inserted ${insertedCount.toLocaleString()} row(s) into "${tbl.name}"`);
+                    continue;
+                }
+
+                const updateMatch = stmt.match(/^UPDATE\s+([`"\w]+)\s+SET\s+([\s\S]+?)(?:\s+WHERE\s+([\s\S]+))?$/i);
+                if (updateMatch) {
+                    const tbl = findTableCaseInsensitive(db, updateMatch[1]);
+                    if (!tbl) throw new Error(`Table "${unquoteIdent(updateMatch[1])}" does not exist.`);
+                    const assignments = splitTopLevelCommas(updateMatch[2]).map(part => {
+                        const eqIdx = part.indexOf('=');
+                        const col = unquoteIdent(part.slice(0, eqIdx));
+                        const val = parseSqlLiteral(part.slice(eqIdx + 1));
+                        return { col, val };
+                    });
+                    const whereStr = updateMatch[3] || '';
+                    let updatedCount = 0;
+
+                    for (let rIdx = 0; rIdx < tbl.rows.length; rIdx++) {
+                        const row = tbl.rows[rIdx];
+                        if (evaluateWhereClause(row, whereStr)) {
+                            for (const { col, val } of assignments) {
+                                const colDef = tbl.columns.find(c => c.name.toLowerCase() === col.toLowerCase());
+                                const actualName = colDef ? colDef.name : col;
+                                row[actualName] = coerceByColumnType(val, colDef);
+                            }
+                            updatedCount++;
+                        }
+                        if (rIdx > 0 && rIdx % chunkSize === 0) await yieldToEventLoop();
+                    }
+
+                    affectedTotal += updatedCount;
+                    summaries.push(`Updated ${updatedCount.toLocaleString()} row(s) in "${tbl.name}"`);
+                    continue;
+                }
+
+                const deleteMatch = stmt.match(/^DELETE\s+FROM\s+([`"\w]+)(?:\s+WHERE\s+([\s\S]+))?$/i);
+                if (deleteMatch) {
+                    const tbl = findTableCaseInsensitive(db, deleteMatch[1]);
+                    if (!tbl) throw new Error(`Table "${unquoteIdent(deleteMatch[1])}" does not exist.`);
+                    const whereStr = deleteMatch[2] || '';
+                    const kept = [];
+                    let deletedCount = 0;
+
+                    for (let rIdx = 0; rIdx < tbl.rows.length; rIdx++) {
+                        const row = tbl.rows[rIdx];
+                        if (evaluateWhereClause(row, whereStr)) {
+                            deletedCount++;
+                        } else {
+                            kept.push(row);
+                        }
+                        if (rIdx > 0 && rIdx % chunkSize === 0) await yieldToEventLoop();
+                    }
+
+                    tbl.rows = kept;
+                    affectedTotal += deletedCount;
+                    summaries.push(`Deleted ${deletedCount.toLocaleString()} row(s) from "${tbl.name}"`);
+                    continue;
+                }
+
+                const selectMatch = stmt.match(/^SELECT\s+([\s\S]+?)\s+FROM\s+([`"\w]+)(?:\s+WHERE\s+([\s\S]+?))?(?:\s+GROUP\s+BY\s+([\s\S]+?))?(?:\s+ORDER\s+BY\s+([\s\S]+?))?(?:\s+LIMIT\s+(\d+)(?:\s+OFFSET\s+(\d+))?)?$/i);
+                if (selectMatch) {
+                    const selectExprs = splitTopLevelCommas(selectMatch[1]);
+                    const tbl = findTableCaseInsensitive(db, selectMatch[2]);
+                    if (!tbl) throw new Error(`Table "${unquoteIdent(selectMatch[2])}" does not exist.`);
+
+                    const whereStr = selectMatch[3] || '';
+                    const groupByCol = selectMatch[4] ? unquoteIdent(selectMatch[4].trim()) : null;
+                    const orderByRaw = selectMatch[5] || '';
+                    const limitNum = selectMatch[6] ? parseInt(selectMatch[6], 10) : null;
+                    const offsetNum = selectMatch[7] ? parseInt(selectMatch[7], 10) : 0;
+
+                    let filtered = tbl.rows.filter(r => evaluateWhereClause(r, whereStr));
+
+                    if (orderByRaw) {
+                        const [rawOrderCol, rawDir] = orderByRaw.trim().split(/\s+/);
+                        const orderCol = unquoteIdent(rawOrderCol);
+                        const desc = /^DESC$/i.test(rawDir || '');
+                        filtered = [...filtered].sort((a, b) => {
+                            const va = a[orderCol];
+                            const vb = b[orderCol];
+                            if (va === vb) return 0;
+                            if (va === null || va === undefined) return 1;
+                            if (vb === null || vb === undefined) return -1;
+                            if (typeof va === 'number' && typeof vb === 'number') {
+                                return desc ? vb - va : va - vb;
+                            }
+                            return desc
+                                ? String(vb).localeCompare(String(va))
+                                : String(va).localeCompare(String(vb));
+                        });
+                    }
+
+                    const hasAgg = selectExprs.some(e => /\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(e));
+                    let resultCols = [];
+                    let resultRows = [];
+
+                    if (hasAgg || groupByCol) {
+                        const groups = new Map();
+                        if (groupByCol) {
+                            for (const r of filtered) {
+                                const key = r[groupByCol] ?? 'NULL';
+                                if (!groups.has(key)) groups.set(key, []);
+                                groups.get(key).push(r);
+                            }
+                        } else {
+                            groups.set('__all__', filtered);
+                        }
+
+                        for (const [, groupRows] of groups.entries()) {
+                            const outRow = {};
+                            for (const expr of selectExprs) {
+                                const aliasMatch = expr.match(/^([\s\S]+?)\s+AS\s+([`"\w]+)$/i);
+                                const coreExpr = aliasMatch ? aliasMatch[1].trim() : expr.trim();
+                                const label = aliasMatch ? unquoteIdent(aliasMatch[2]) : coreExpr;
+
+                                const aggMatch = coreExpr.match(/^(COUNT|SUM|AVG|MIN|MAX)\s*\(\s*([`"\w*]+)\s*\)$/i);
+                                if (aggMatch) {
+                                    const fn = aggMatch[1].toUpperCase();
+                                    const target = unquoteIdent(aggMatch[2]);
+                                    if (fn === 'COUNT') {
+                                        outRow[label] = target === '*'
+                                            ? groupRows.length
+                                            : groupRows.filter(r => r[target] !== null && r[target] !== undefined).length;
+                                    } else {
+                                        const nums = groupRows.map(r => Number(r[target])).filter(n => !Number.isNaN(n));
+                                        if (fn === 'SUM') outRow[label] = nums.reduce((a, b) => a + b, 0);
+                                        if (fn === 'AVG') outRow[label] = nums.length ? Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(4)) : null;
+                                        if (fn === 'MIN') outRow[label] = nums.length ? Math.min(...nums) : null;
+                                        if (fn === 'MAX') outRow[label] = nums.length ? Math.max(...nums) : null;
+                                    }
+                                } else {
+                                    const colName = unquoteIdent(coreExpr);
+                                    outRow[label] = groupRows[0] ? groupRows[0][colName] : null;
+                                }
+                            }
+                            resultRows.push(outRow);
+                        }
+                        resultCols = resultRows.length > 0 ? Object.keys(resultRows[0]) : selectExprs.map(e => e.replace(/^.*\s+AS\s+/i, '').trim());
+                    } else {
+                        const isStar = selectExprs.length === 1 && selectExprs[0] === '*';
+                        const projCols = isStar
+                            ? tbl.columns.map(c => ({ expr: c.name, alias: c.name }))
+                            : selectExprs.map(e => {
+                                const am = e.match(/^([`"\w]+)\s+AS\s+([`"\w]+)$/i);
+                                return am
+                                    ? { expr: unquoteIdent(am[1]), alias: unquoteIdent(am[2]) }
+                                    : { expr: unquoteIdent(e), alias: unquoteIdent(e) };
+                            });
+
+                        resultCols = projCols.map(p => p.alias);
+                        const sliced = limitNum !== null
+                            ? filtered.slice(offsetNum, offsetNum + limitNum)
+                            : filtered.slice(offsetNum);
+
+                        resultRows = sliced.map(r => {
+                            const obj = {};
+                            for (const p of projCols) {
+                                obj[p.alias] = r[p.expr] ?? null;
+                            }
+                            return obj;
+                        });
+                    }
+
+                    lastSelectResult = { columns: resultCols, rows: resultRows };
+                    summaries.push(`Returned ${resultRows.length.toLocaleString()} row(s) from "${tbl.name}"`);
+                    continue;
+                }
+
+                if (/^SHOW\s+TABLES$/i.test(stmt)) {
+                    const names = Object.keys(db.tables);
+                    lastSelectResult = {
+                        columns: [`Tables_in_${db.name}`, 'Rows', 'Columns'],
+                        rows: names.map(n => ({
+                            [`Tables_in_${db.name}`]: n,
+                            Rows: db.tables[n].rows.length,
+                            Columns: db.tables[n].columns.length
+                        }))
+                    };
+                    summaries.push(`Listed ${names.length} table(s)`);
+                    continue;
+                }
+
+                throw new Error(`Unsupported or malformed SQL syntax near: "${stmt.slice(0, 64)}..."`);
+            }
+
+            if (showProgress) {
+                setProgress(true, {
+                    title: progressLabel,
+                    pct: 95,
+                    stage: 'Persisting database to IndexedDB...',
+                    counters: `${affectedTotal.toLocaleString()} rows`
+                });
+            }
+
+            await saveDatabaseToIDB(db);
+
+            if (showProgress) {
+                setProgress(true, {
+                    title: progressLabel,
+                    pct: 100,
+                    stage: 'Completed',
+                    counters: `${affectedTotal.toLocaleString()} rows`
+                });
+                setTimeout(() => setProgress(false), 1600);
+            }
+
+            return {
+                lastSelectResult,
+                affectedTotal,
+                schemaChanged,
+                summary: summaries.join(' | ')
+            };
+        }
+
+        function formatSqlValue(val) {
+            if (val === null || val === undefined) return 'NULL';
+            if (typeof val === 'number') return Number.isFinite(val) ? String(val) : 'NULL';
+            if (typeof val === 'boolean') return val ? '1' : '0';
+            return `'${String(val).replace(/'/g, "''")}'`;
+        }
+
+        async function generateSqlDumpInChunks(dbName, tableList, chunkSize = 1000) {
+            const totalRows = tableList.reduce((sum, t) => sum + (t.rows?.length || 0), 0);
+            let exportedRows = 0;
+
+            setProgress(true, {
+                title: `Exporting SQL Dump (${dbName})`,
+                pct: 1,
+                stage: 'Building schema definitions...',
+                counters: `0 / ${totalRows.toLocaleString()} rows`
+            });
+
+            const chunks = [
+                `-- MonteWeb Offline SQL Export\n-- Database: ${dbName}\n-- Exported: ${new Date().toISOString()}\n\n`
+            ];
+
+            for (const tbl of tableList) {
+                chunks.push(`DROP TABLE IF EXISTS \`${tbl.name}\`;\n`);
+                const colDefs = tbl.columns.map(c => {
+                    let def = `  \`${c.name}\` ${c.type || 'TEXT'}`;
+                    if (c.notNull) def += ' NOT NULL';
+                    if (c.pk) def += ' PRIMARY KEY';
+                    if (c.defaultVal !== null && c.defaultVal !== undefined && c.defaultVal !== '') {
+                        def += ` DEFAULT ${formatSqlValue(c.defaultVal)}`;
+                    }
+                    return def;
+                });
+                chunks.push(`CREATE TABLE \`${tbl.name}\` (\n${colDefs.join(',\n')}\n);\n`);
+
+                if (tbl.rows.length > 0) {
+                    const colNames = tbl.columns.map(c => `\`${c.name}\``).join(', ');
+                    for (let i = 0; i < tbl.rows.length; i += chunkSize) {
+                        const slice = tbl.rows.slice(i, i + chunkSize);
+                        const batchLines = slice.map(row => {
+                            const vals = tbl.columns.map(c => formatSqlValue(row[c.name])).join(', ');
+                            return `INSERT INTO \`${tbl.name}\` (${colNames}) VALUES (${vals});`;
+                        });
+                        chunks.push(batchLines.join('\n') + '\n');
+                        exportedRows += slice.length;
+
+                        const pct = totalRows > 0 ? Math.min(98, (exportedRows / totalRows) * 98) : 90;
+                        setProgress(true, {
+                            title: `Exporting SQL Dump (${dbName})`,
+                            pct,
+                            stage: `Exporting table "${tbl.name}"...`,
+                            counters: `${exportedRows.toLocaleString()} / ${totalRows.toLocaleString()} rows`
+                        });
+                        await yieldToEventLoop();
+                    }
+                }
+                chunks.push('\n');
+            }
+
+            setProgress(true, {
+                title: `Exporting SQL Dump (${dbName})`,
+                pct: 100,
+                stage: 'Preparing download...',
+                counters: `${exportedRows.toLocaleString()} / ${totalRows.toLocaleString()} rows`
+            });
+            setTimeout(() => setProgress(false), 1500);
+
+            return chunks.join('');
+        }
+
+        async function generateCsvInChunks(tbl, chunkSize = 1000) {
+            const escapeCsv = (v) => {
+                if (v === null || v === undefined) return '';
+                const s = String(v);
+                return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+            };
+            const totalRows = tbl.rows.length;
+            const parts = [tbl.columns.map(c => escapeCsv(c.name)).join(',') + '\n'];
+
+            for (let i = 0; i < totalRows; i += chunkSize) {
+                const slice = tbl.rows.slice(i, i + chunkSize);
+                const lines = slice.map(r => tbl.columns.map(c => escapeCsv(r[c.name])).join(','));
+                parts.push(lines.join('\n') + '\n');
+                const pct = totalRows > 0 ? Math.min(99, ((i + slice.length) / totalRows) * 100) : 100;
+                setProgress(true, {
+                    title: `Exporting CSV (${tbl.name})`,
+                    pct,
+                    stage: `Formatting rows for "${tbl.name}"...`,
+                    counters: `${Math.min(totalRows, i + slice.length).toLocaleString()} / ${totalRows.toLocaleString()} rows`
+                });
+                await yieldToEventLoop();
+            }
+
+            setProgress(true, {
+                title: `Exporting CSV (${tbl.name})`,
+                pct: 100,
+                stage: 'Preparing download...',
+                counters: `${totalRows.toLocaleString()} / ${totalRows.toLocaleString()} rows`
+            });
+            setTimeout(() => setProgress(false), 1500);
+
+            return parts.join('');
+        }
+
+        function parseCsvText(csvText) {
+            const rows = [];
+            let row = [];
+            let field = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < csvText.length; i++) {
+                const ch = csvText[i];
+                const next = csvText[i + 1] || '';
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') {
+                        field += '"';
+                        i++;
+                    } else if (ch === '"') {
+                        inQuotes = false;
+                    } else {
+                        field += ch;
+                    }
+                } else {
+                    if (ch === '"') {
+                        inQuotes = true;
+                    } else if (ch === ',') {
+                        row.push(field);
+                        field = '';
+                    } else if (ch === '\n' || (ch === '\r' && next === '\n')) {
+                        if (ch === '\r') i++;
+                        row.push(field);
+                        if (row.some(cell => cell.trim() !== '')) rows.push(row);
+                        row = [];
+                        field = '';
+                    } else {
+                        field += ch;
+                    }
+                }
+            }
+            if (field.length > 0 || row.length > 0) {
+                row.push(field);
+                if (row.some(cell => cell.trim() !== '')) rows.push(row);
+            }
+            return rows;
+        }
+
+        function triggerDownload(filename, content, mime = 'text/plain;charset=utf-8') {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 120);
+        }
+
+        /* ==========================================================================
+           UI RENDERING & TAB CONTROLLERS
+           ========================================================================== */
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            document.querySelectorAll('.pma-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+            });
+            renderActiveTab();
+        }
+
+        function renderSidebar() {
+            const dbContainer = document.getElementById('dbListContainer');
+            document.getElementById('dbCountBadge').textContent = String(state.databases.length);
+
+            if (state.databases.length === 0) {
+                dbContainer.innerHTML = '<div class="empty-state" style="padding:14px 6px;">No databases yet. Click "+ New Database" or import a .DB / .SQL file.</div>';
+            } else {
+                dbContainer.innerHTML = state.databases.map(db => {
+                    const isActive = db.id === state.activeDbId;
+                    const tblCount = Object.keys(db.tables || {}).length;
+                    return `
+                        <div class="nav-item ${isActive ? 'active' : ''}" data-db-id="${escapeHtml(db.id)}">
+                            <span class="nav-title">&#128451; ${escapeHtml(db.name)}</span>
+                            <span class="nav-meta">${tblCount} tbl</span>
+                        </div>
+                    `;
+                }).join('');
+
+                dbContainer.querySelectorAll('.nav-item').forEach(el => {
+                    el.addEventListener('click', () => {
+                        selectDatabase(el.dataset.dbId);
+                    });
+                });
+            }
+
+            const tblContainer = document.getElementById('tableNavContainer');
+            const activeDb = getActiveDb();
+            const filterTerm = document.getElementById('sidebarTableFilter').value.trim().toLowerCase();
+
+            if (!activeDb) {
+                tblContainer.innerHTML = '<div class="empty-state" style="padding:16px 6px;">No database active. Create one or import a .DB / .SQL file.</div>';
+                return;
+            }
+
+            const tableNames = Object.keys(activeDb.tables || {})
+                .filter(name => !filterTerm || name.toLowerCase().includes(filterTerm))
+                .sort((a, b) => a.localeCompare(b));
+
+            if (tableNames.length === 0) {
+                tblContainer.innerHTML = '<div class="empty-state" style="padding:16px 6px;">No tables in this database yet.</div>';
+                return;
+            }
+
+            tblContainer.innerHTML = tableNames.map(name => {
+                const tbl = activeDb.tables[name];
+                const isActive = name === state.activeTableName;
+                return `
+                    <div class="nav-item ${isActive ? 'active' : ''}" data-tbl-name="${escapeHtml(name)}">
+                        <span class="nav-title">&#9783; ${escapeHtml(name)}</span>
+                        <span class="nav-meta">${tbl.rows.length.toLocaleString()} rows</span>
+                    </div>
+                `;
+            }).join('');
+
+            tblContainer.querySelectorAll('.nav-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    selectTable(el.dataset.tblName);
+                });
+            });
+        }
+
+        function renderContextBreadcrumb() {
+            const db = getActiveDb();
+            const tbl = getActiveTable();
+            const bar = document.getElementById('contextBreadcrumb');
+            if (!db) {
+                bar.innerHTML = '<span>Server: Local IndexedDB (Empty)</span>';
+                document.getElementById('sqlTargetDbLabel').textContent = 'none';
+                document.getElementById('insertTargetTableLabel').textContent = 'none';
+                return;
+            }
+            let html = `<span>Server: Local IndexedDB</span> <span>&rsaquo;</span> <span class="crumb-badge">DB: ${escapeHtml(db.name)}</span>`;
+            if (tbl) {
+                html += ` <span>&rsaquo;</span> <span class="crumb-badge">Table: ${escapeHtml(tbl.name)} (${tbl.rows.length.toLocaleString()} rows)</span>`;
+            }
+            bar.innerHTML = html;
+
+            document.getElementById('sqlTargetDbLabel').textContent = db.name;
+            document.getElementById('insertTargetTableLabel').textContent = tbl ? tbl.name : 'no table';
+            document.getElementById('renameTableInput').value = tbl ? tbl.name : '';
+            document.getElementById('copyTableInput').value = tbl ? `${tbl.name}_copy` : '';
+        }
+
+        function renderActiveTab() {
+            renderContextBreadcrumb();
+            if (state.activeTab === 'browse') renderBrowseTab();
+            else if (state.activeTab === 'structure') renderStructureTab();
+            else if (state.activeTab === 'insert') renderInsertTab();
+        }
+
+        function renderBrowseTab() {
+            const wrapper = document.getElementById('browseGridWrapper');
+            const tbl = getActiveTable();
+            if (!tbl) {
+                wrapper.innerHTML = '<div class="empty-state">No table selected. Create a database/table or import a .DB / .SQL file to start.</div>';
+                document.getElementById('browseRowStats').textContent = '0 rows';
+                return;
+            }
+
+            const search = state.browseSearch.toLowerCase();
+            let indexedRows = tbl.rows.map((row, origIdx) => ({ row, origIdx }));
+
+            if (search) {
+                indexedRows = indexedRows.filter(({ row }) =>
+                    tbl.columns.some(c => String(row[c.name] ?? '').toLowerCase().includes(search))
+                );
+            }
+
+            if (state.sortCol) {
+                const col = state.sortCol;
+                const dir = state.sortAsc ? 1 : -1;
+                indexedRows.sort((a, b) => {
+                    const va = a.row[col];
+                    const vb = b.row[col];
+                    if (va === vb) return 0;
+                    if (va === null || va === undefined) return 1;
+                    if (vb === null || vb === undefined) return -1;
+                    if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
+                    return String(va).localeCompare(String(vb), undefined, { numeric: true }) * dir;
+                });
+            }
+
+            const totalRows = indexedRows.length;
+            const totalPages = Math.max(1, Math.ceil(totalRows / state.browsePageSize));
+            if (state.browsePage > totalPages) state.browsePage = totalPages;
+
+            const start = (state.browsePage - 1) * state.browsePageSize;
+            const pageItems = indexedRows.slice(start, start + state.browsePageSize);
+
+            document.getElementById('browseRowStats').textContent = `${totalRows.toLocaleString()} row(s)`;
+            document.getElementById('pageIndicator').textContent = `Page ${state.browsePage} / ${totalPages}`;
+            document.getElementById('prevPageBtn').disabled = state.browsePage <= 1;
+            document.getElementById('nextPageBtn').disabled = state.browsePage >= totalPages;
+            document.getElementById('deleteSelectedRowsBtn').disabled = state.selectedRowIndices.size === 0;
+
+            if (tbl.columns.length === 0) {
+                wrapper.innerHTML = '<div class="empty-state">This table has no columns defined. Open the Structure tab to add columns.</div>';
+                return;
+            }
+
+            const thHtml = tbl.columns.map(col => {
+                const arrow = state.sortCol === col.name ? (state.sortAsc ? ' &uarr;' : ' &darr;') : '';
+                const pkTag = col.pk ? ' &#128273;' : '';
+                return `<th data-sort-col="${escapeHtml(col.name)}">${escapeHtml(col.name)}${pkTag}${arrow}</th>`;
+            }).join('');
+
+            const rowsHtml = pageItems.length === 0
+                ? `<tr><td colspan="${tbl.columns.length + 2}"><div class="empty-state">No rows found in this table.</div></td></tr>`
+                : pageItems.map(({ row, origIdx }) => {
+                    const checked = state.selectedRowIndices.has(origIdx) ? 'checked' : '';
+                    const cells = tbl.columns.map(col => {
+                        const val = row[col.name];
+                        const display = (val === null || val === undefined)
+                            ? '<span class="null-pill">NULL</span>'
+                            : escapeHtml(val);
+                        return `<td class="editable-cell" data-row-idx="${origIdx}" data-col-name="${escapeHtml(col.name)}" title="Double-click to inline edit">${display}</td>`;
+                    }).join('');
+
+                    return `
+                        <tr>
+                            <td style="width:34px;"><input type="checkbox" class="row-select-cb" data-row-idx="${origIdx}" ${checked}></td>
+                            <td style="white-space:nowrap;">
+                                <button type="button" class="btn btn-secondary btn-sm edit-row-btn" data-row-idx="${origIdx}">Edit</button>
+                                <button type="button" class="btn btn-danger btn-sm del-row-btn" data-row-idx="${origIdx}">Del</button>
+                            </td>
+                            ${cells}
+                        </tr>
+                    `;
+                }).join('');
+
+            wrapper.innerHTML = `
+                <table class="sql-grid">
                     <thead>
                         <tr>
-                            <th>Table Name</th>
-                            <th>Records</th>
-                            <th>Created</th>
+                            <th style="width:34px; cursor:default;"><input type="checkbox" id="selectAllPageCb"></th>
+                            <th style="cursor:default;">Actions</th>
+                            ${thHtml}
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml}</tbody>
+                </table>
+            `;
+
+            wrapper.querySelectorAll('th[data-sort-col]').forEach(th => {
+                th.addEventListener('click', () => {
+                    const col = th.dataset.sortCol;
+                    if (state.sortCol === col) {
+                        state.sortAsc = !state.sortAsc;
+                    } else {
+                        state.sortCol = col;
+                        state.sortAsc = true;
+                    }
+                    renderBrowseTab();
+                });
+            });
+
+            const selectAllCb = document.getElementById('selectAllPageCb');
+            if (selectAllCb) {
+                selectAllCb.addEventListener('change', (e) => {
+                    pageItems.forEach(({ origIdx }) => {
+                        if (e.target.checked) state.selectedRowIndices.add(origIdx);
+                        else state.selectedRowIndices.delete(origIdx);
+                    });
+                    renderBrowseTab();
+                });
+            }
+
+            wrapper.querySelectorAll('.row-select-cb').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    const idx = Number(cb.dataset.rowIdx);
+                    if (cb.checked) state.selectedRowIndices.add(idx);
+                    else state.selectedRowIndices.delete(idx);
+                    document.getElementById('deleteSelectedRowsBtn').disabled = state.selectedRowIndices.size === 0;
+                });
+            });
+
+            wrapper.querySelectorAll('.edit-row-btn').forEach(btn => {
+                btn.addEventListener('click', () => openEditRowModal(Number(btn.dataset.rowIdx)));
+            });
+
+            wrapper.querySelectorAll('.del-row-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const idx = Number(btn.dataset.rowIdx);
+                    tbl.rows.splice(idx, 1);
+                    state.selectedRowIndices.clear();
+                    await saveDatabaseToIDB(getActiveDb());
+                    renderSidebar();
+                    renderBrowseTab();
+                    showToast('Deleted row.');
+                });
+            });
+
+            wrapper.querySelectorAll('.editable-cell').forEach(td => {
+                td.addEventListener('dblclick', () => {
+                    if (td.querySelector('input')) return;
+                    const rowIdx = Number(td.dataset.rowIdx);
+                    const colName = td.dataset.colName;
+                    const colDef = tbl.columns.find(c => c.name === colName);
+                    const currentVal = tbl.rows[rowIdx][colName];
+
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'input-control';
+                    input.style.padding = '3px 6px';
+                    input.value = currentVal ?? '';
+                    td.innerHTML = '';
+                    td.appendChild(input);
+                    input.focus();
+                    input.select();
+
+                    const commit = async () => {
+                        const raw = input.value;
+                        tbl.rows[rowIdx][colName] = raw === '' ? null : coerceByColumnType(raw, colDef);
+                        await saveDatabaseToIDB(getActiveDb());
+                        renderBrowseTab();
+                    };
+
+                    input.addEventListener('blur', commit);
+                    input.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') input.blur();
+                        if (e.key === 'Escape') renderBrowseTab();
+                    });
+                });
+            });
+        }
+
+        function renderStructureTab() {
+            const wrapper = document.getElementById('structureTableWrapper');
+            const tbl = getActiveTable();
+            if (!tbl) {
+                wrapper.innerHTML = '<div class="empty-state">Select a table to inspect or modify its schema.</div>';
+                document.getElementById('structureSummary').textContent = '';
+                return;
+            }
+
+            document.getElementById('structureSummary').textContent = `${tbl.columns.length} column(s) · ${tbl.rows.length.toLocaleString()} row(s)`;
+
+            wrapper.innerHTML = `
+                <table class="sql-grid">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Column Name</th>
+                            <th>Type</th>
+                            <th>Key</th>
+                            <th>Nullable</th>
+                            <th>Default</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="tablesList">
-                        <!-- Dynamically populated -->
+                    <tbody>
+                        ${tbl.columns.map((col, idx) => `
+                            <tr>
+                                <td>${idx + 1}</td>
+                                <td><strong>${escapeHtml(col.name)}</strong></td>
+                                <td><span class="type-pill">${escapeHtml(col.type || 'TEXT')}</span></td>
+                                <td>${col.pk ? '<span class="crumb-badge">PRIMARY KEY</span>' : '—'}</td>
+                                <td>${col.notNull ? 'NOT NULL' : 'YES'}</td>
+                                <td>${col.defaultVal !== null && col.defaultVal !== undefined ? escapeHtml(col.defaultVal) : '<span class="null-pill">NULL</span>'}</td>
+                                <td>
+                                    <button type="button" class="btn btn-danger btn-sm drop-col-btn" data-col-name="${escapeHtml(col.name)}">Drop</button>
+                                </td>
+                            </tr>
+                        `).join('')}
                     </tbody>
                 </table>
-            </div>
-        </div>
-    </div>
+            `;
 
-    <!-- Modals -->
-    <div class="modal" id="projectModal">
-        <div class="modal-content">
-            <h2 class="panel-title">Create New Project</h2>
-            <div class="form-group">
-                <label for="projectName">Project Name</label>
-                <input type="text" id="projectName" placeholder="Enter project name">
-            </div>
-            <div class="modal-footer">
-                <button id="cancelProjectBtn" class="btn btn-danger">Cancel</button>
-                <button id="saveProjectBtn" class="btn btn-success">Create</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="tableModal">
-        <div class="modal-content">
-            <h2 class="panel-title">Create New Table</h2>
-            <div class="form-group">
-                <label for="tableName">Table Name</label>
-                <input type="text" id="tableName" placeholder="Enter table name">
-            </div>
-            <div class="form-group">
-                <label for="columns">Columns (comma separated)</label>
-                <input type="text" id="columns" placeholder="e.g., id,name,age">
-            </div>
-            <div class="modal-footer">
-                <button id="cancelTableBtn" class="btn btn-danger">Cancel</button>
-                <button id="saveTableBtn" class="btn btn-success">Create Table</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Database and state management
-        let db;
-        let currentProjectId = null;
-        const projects = [];
-        
-        // DOM Elements
-        const projectsList = document.getElementById('projectsList');
-        const tablesList = document.getElementById('tablesList');
-        const currentProjectTitle = document.getElementById('currentProjectTitle');
-        const projectModal = document.getElementById('projectModal');
-        const tableModal = document.getElementById('tableModal');
-        
-        // Initialize IndexedDB
-        function initDB() {
-            const request = indexedDB.open('SQLiteManagerDB', 1);
-            
-            request.onupgradeneeded = function(event) {
-                db = event.target.result;
-                
-                // Create projects store
-                if (!db.objectStoreNames.contains('projects')) {
-                    const projectsStore = db.createObjectStore('projects', { keyPath: 'id', autoIncrement: true });
-                    projectsStore.createIndex('name', 'name', { unique: true });
-                }
-                
-                // Create tables store
-                if (!db.objectStoreNames.contains('tables')) {
-                    const tablesStore = db.createObjectStore('tables', { keyPath: 'id', autoIncrement: true });
-                    tablesStore.createIndex('projectId', 'projectId', { unique: false });
-                    tablesStore.createIndex('name', 'name', { unique: false });
-                }
-            };
-            
-            request.onsuccess = function(event) {
-                db = event.target.result;
-                loadProjects();
-            };
-            
-            request.onerror = function(event) {
-                console.error('Database error:', event.target.error);
-            };
+            wrapper.querySelectorAll('.drop-col-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const colName = btn.dataset.colName;
+                    if (tbl.columns.length <= 1) {
+                        showToast('Cannot drop the last remaining column.', true);
+                        return;
+                    }
+                    tbl.columns = tbl.columns.filter(c => c.name !== colName);
+                    tbl.rows.forEach(r => delete r[colName]);
+                    await saveDatabaseToIDB(getActiveDb());
+                    renderStructureTab();
+                    showToast(`Dropped column "${colName}".`);
+                });
+            });
         }
-        
-        // Load projects from IndexedDB
-        function loadProjects() {
-            const transaction = db.transaction(['projects'], 'readonly');
-            const store = transaction.objectStore('projects');
-            const request = store.getAll();
-            
-            request.onsuccess = function(event) {
-                projects.length = 0;
-                projects.push(...event.target.result);
-                renderProjects();
-            };
+
+        function renderInsertTab() {
+            const container = document.getElementById('insertFormContainer');
+            const tbl = getActiveTable();
+            if (!tbl) {
+                container.innerHTML = '<div class="empty-state">Select a table first to insert records.</div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="field-grid">
+                    ${tbl.columns.map(col => `
+                        <div class="field-card">
+                            <label>
+                                <span>${escapeHtml(col.name)} ${col.pk ? '&#128273;' : ''}</span>
+                                <span class="type-pill">${escapeHtml(col.type)}</span>
+                            </label>
+                            <input type="text" class="input-control insert-col-input" data-col-name="${escapeHtml(col.name)}"
+                                   placeholder="${col.pk && col.type.includes('INT') ? 'Auto-increment if blank' : (col.defaultVal ?? 'NULL')}">
+                        </div>
+                    `).join('')}
+                </div>
+            `;
         }
-        
-        // Render projects list
-        function renderProjects() {
-            projectsList.innerHTML = '';
-            projects.forEach(project => {
-                const li = document.createElement('li');
-                li.className = 'project-item';
-                li.dataset.id = project.id;
-                li.innerHTML = `
-                    <span>${project.name}</span>
+
+        function selectDatabase(dbId) {
+            state.activeDbId = dbId || null;
+            if (dbId) localStorage.setItem(ACTIVE_DB_KEY, dbId);
+            else localStorage.removeItem(ACTIVE_DB_KEY);
+            const db = getActiveDb();
+            const tables = db ? Object.keys(db.tables || {}) : [];
+            state.activeTableName = tables[0] || null;
+            state.browsePage = 1;
+            state.sortCol = null;
+            state.selectedRowIndices.clear();
+            renderSidebar();
+            renderActiveTab();
+        }
+
+        function selectTable(tableName) {
+            state.activeTableName = tableName;
+            state.browsePage = 1;
+            state.sortCol = null;
+            state.selectedRowIndices.clear();
+            renderSidebar();
+            renderActiveTab();
+        }
+
+        function openCreateTableModal() {
+            if (!getActiveDb()) {
+                showToast('Create or select a database first.', true);
+                return;
+            }
+            document.getElementById('newTableNameInput').value = '';
+            const list = document.getElementById('colBuilderList');
+            list.innerHTML = '';
+            addBuilderColumnRow('id', 'INTEGER', true, true);
+            document.getElementById('createTableModal').classList.remove('hidden');
+        }
+
+        function addBuilderColumnRow(name = '', type = 'TEXT', pk = false, notNull = false) {
+            const list = document.getElementById('colBuilderList');
+            const row = document.createElement('div');
+            row.className = 'col-builder-row';
+            row.innerHTML = `
+                <input type="text" class="input-control cb-name" placeholder="Column name" value="${escapeHtml(name)}">
+                <select class="input-control cb-type">
+                    <option value="INTEGER" ${type === 'INTEGER' ? 'selected' : ''}>INTEGER</option>
+                    <option value="TEXT" ${type === 'TEXT' ? 'selected' : ''}>TEXT</option>
+                    <option value="REAL" ${type === 'REAL' ? 'selected' : ''}>REAL</option>
+                    <option value="BOOLEAN" ${type === 'BOOLEAN' ? 'selected' : ''}>BOOLEAN</option>
+                    <option value="DATETIME" ${type === 'DATETIME' ? 'selected' : ''}>DATETIME</option>
+                    <option value="VARCHAR(255)" ${type === 'VARCHAR(255)' ? 'selected' : ''}>VARCHAR(255)</option>
+                </select>
+                <label style="font-size:0.75rem; display:flex; align-items:center; gap:3px;"><input type="checkbox" class="cb-pk" ${pk ? 'checked' : ''}> PK</label>
+                <label style="font-size:0.75rem; display:flex; align-items:center; gap:3px;"><input type="checkbox" class="cb-nn" ${notNull ? 'checked' : ''}> NN</label>
+                <button type="button" class="btn btn-danger btn-sm cb-del">&times;</button>
+            `;
+            row.querySelector('.cb-del').addEventListener('click', () => row.remove());
+            list.appendChild(row);
+        }
+
+        function openEditRowModal(rowIndex) {
+            const tbl = getActiveTable();
+            if (!tbl || !tbl.rows[rowIndex]) return;
+            state.editingRowIndex = rowIndex;
+            const rowObj = tbl.rows[rowIndex];
+            const container = document.getElementById('editRowFieldsContainer');
+
+            container.innerHTML = tbl.columns.map(col => {
+                const val = rowObj[col.name];
+                return `
                     <div>
-                        <button class="icon-btn delete-project-btn" data-id="${project.id}">
-                            <i class="fas fa-trash"></i>
-                        </button>
+                        <label style="font-size:0.79rem; font-weight:700; display:flex; justify-content:space-between; margin-bottom:4px;">
+                            <span>${escapeHtml(col.name)}</span>
+                            <span class="type-pill">${escapeHtml(col.type)}</span>
+                        </label>
+                        <input type="text" class="input-control edit-row-input" data-col-name="${escapeHtml(col.name)}"
+                               value="${val !== null && val !== undefined ? escapeHtml(val) : ''}" placeholder="Leave blank for NULL">
                     </div>
                 `;
-                
-                li.addEventListener('click', () => selectProject(project.id));
-                projectsList.appendChild(li);
-                
-                // Add delete event
-                li.querySelector('.delete-project-btn').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    deleteProject(project.id);
+            }).join('');
+
+            document.getElementById('editRowModal').classList.remove('hidden');
+        }
+
+        async function ensureActiveDbForImport(fileName = '') {
+            let db = getActiveDb();
+            if (db) return db;
+            const stem = (fileName || 'imported_db').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_') || 'imported_db';
+            db = {
+                id: `db_${Date.now()}`,
+                name: stem,
+                createdAt: Date.now(),
+                updatedAt: Date.now(),
+                tables: {}
+            };
+            await saveDatabaseToIDB(db);
+            state.databases.unshift(db);
+            state.activeDbId = db.id;
+            localStorage.setItem(ACTIVE_DB_KEY, db.id);
+            return db;
+        }
+
+        async function handleImportedFile(file) {
+            if (state.isBusy) return;
+            setControlsBusy(true);
+            const chunkSize = getChunkSize();
+
+            try {
+                const db = await ensureActiveDbForImport(file.name);
+                setProgress(true, {
+                    title: `Importing ${file.name}`,
+                    pct: 1,
+                    stage: 'Reading file from disk...',
+                    counters: `${(file.size / 1048576).toFixed(2)} MB`
                 });
-            });
-        }
-        
-        // Select a project
-        function selectProject(projectId) {
-            currentProjectId = projectId;
-            const project = projects.find(p => p.id === projectId);
-            currentProjectTitle.textContent = project.name;
-            
-            // Highlight selected project
-            document.querySelectorAll('.project-item').forEach(item => {
-                item.classList.toggle('active', item.dataset.id == projectId);
-            });
-            
-            loadTablesForProject();
-        }
-        
-        // Load tables for selected project
-        function loadTablesForProject() {
-            if (!currentProjectId) return;
-            
-            const transaction = db.transaction(['tables'], 'readonly');
-            const store = transaction.objectStore('tables');
-            const index = store.index('projectId');
-            const request = index.getAll(currentProjectId);
-            
-            request.onsuccess = function(event) {
-                const tables = event.target.result;
-                renderTables(tables);
-            };
-        }
-        
-        // Render tables list
-        function renderTables(tables) {
-            tablesList.innerHTML = '';
-            
-            if (tables.length === 0) {
-                tablesList.innerHTML = `<tr><td colspan="4" style="text-align: center;">No tables found. Create your first table!</td></tr>`;
-                return;
-            }
-            
-            tables.forEach(table => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${table.name}</td>
-                    <td>${table.records || 0}</td>
-                    <td>${new Date(table.createdAt).toLocaleDateString()}</td>
-                    <td class="action-cell">
-                        <button class="icon-btn edit-btn" data-id="${table.id}">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                        <button class="icon-btn delete-btn" data-id="${table.id}">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </td>
-                `;
-                
-                tablesList.appendChild(tr);
-                
-                // Add event listeners
-                tr.querySelector('.edit-btn').addEventListener('click', () => editTable(table.id));
-                tr.querySelector('.delete-btn').addEventListener('click', () => deleteTable(table.id));
-            });
-        }
-        
-        // Create new project
-        function createProject(name) {
-            const transaction = db.transaction(['projects'], 'readwrite');
-            const store = transaction.objectStore('projects');
-            const project = { name, createdAt: new Date() };
-            
-            const request = store.add(project);
-            
-            request.onsuccess = function() {
-                loadProjects();
-                closeModal(projectModal);
-            };
-        }
-        
-        // Delete project
-        function deleteProject(id) {
-            const transaction = db.transaction(['projects', 'tables'], 'readwrite');
-            const projectsStore = transaction.objectStore('projects');
-            const tablesStore = transaction.objectStore('tables');
-            
-            // Delete project
-            projectsStore.delete(id);
-            
-            // Delete all related tables
-            const tablesIndex = tablesStore.index('projectId');
-            const request = tablesIndex.openCursor(IDBKeyRange.only(id));
-            
-            request.onsuccess = function(event) {
-                const cursor = event.target.result;
-                if (cursor) {
-                    tablesStore.delete(cursor.value.id);
-                    cursor.continue();
-                }
-            };
-            
-            transaction.oncomplete = function() {
-                if (currentProjectId === id) {
-                    currentProjectId = null;
-                    currentProjectTitle.textContent = 'Select a Project';
-                    tablesList.innerHTML = '';
-                }
-                loadProjects();
-            };
-        }
-        
-        // Create new table
-        function createTable(name, columns) {
-            if (!currentProjectId) return;
-            
-            const transaction = db.transaction(['tables'], 'readwrite');
-            const store = transaction.objectStore('tables');
-            const table = {
-                name,
-                columns: columns.split(',').map(col => col.trim()),
-                projectId: currentProjectId,
-                createdAt: new Date(),
-                records: 0
-            };
-            
-            const request = store.add(table);
-            
-            request.onsuccess = function() {
-                loadTablesForProject();
-                closeModal(tableModal);
-            };
-        }
-        
-        // Edit table
-        function editTable(id) {
-            // Implementation would open an editor modal
-            alert(`Edit table ${id} functionality would go here`);
-        }
-        
-        // Delete table
-        function deleteTable(id) {
-            const transaction = db.transaction(['tables'], 'readwrite');
-            const store = transaction.objectStore('tables');
-            store.delete(id);
-            
-            transaction.oncomplete = function() {
-                loadTablesForProject();
-            };
-        }
-        
-        // Import SQL file
-        function importSQL(file) {
-            if (!currentProjectId) {
-                alert('Please select a project first!');
-                return;
-            }
-            
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                try {
-                    const sqlContent = event.target.result;
-                    // Parse SQL and convert to IndexedDB structure
-                    // This would be replaced with actual SQL parser logic
-                    const tables = parseSQL(sqlContent);
-                    
-                    const transaction = db.transaction(['tables'], 'readwrite');
-                    const store = transaction.objectStore('tables');
-                    
-                    tables.forEach(table => {
-                        table.projectId = currentProjectId;
-                        store.add(table);
+
+                const ext = file.name.split('.').pop().toLowerCase();
+                const buf = await file.arrayBuffer();
+                const headBytes = new Uint8Array(buf.slice(0, 16));
+                const headAscii = new TextDecoder().decode(headBytes);
+
+                if (ext === 'db' || ext === 'sqlite' || ext === 'sqlite3' || headAscii.startsWith('SQLite format 3')) {
+                    setProgress(true, {
+                        title: `Importing Binary SQLite (${file.name})`,
+                        pct: 12,
+                        stage: 'Parsing SQLite format 3 header & B-tree pages...',
+                        counters: `${(file.size / 1048576).toFixed(2)} MB`
                     });
-                    
-                    transaction.oncomplete = function() {
-                        loadTablesForProject();
-                        alert(`Imported ${tables.length} tables successfully!`);
-                    };
-                } catch (error) {
-                    alert('Error parsing SQL file: ' + error.message);
+                    await yieldToEventLoop();
+
+                    const decodedTables = await parseSqliteBinaryDb(buf, (pct, stage, counters) => {
+                        setProgress(true, {
+                            title: `Importing Binary SQLite (${file.name})`,
+                            pct,
+                            stage,
+                            counters
+                        });
+                    });
+
+                    const tblNames = Object.keys(decodedTables);
+                    for (const tName of tblNames) {
+                        db.tables[tName] = decodedTables[tName];
+                    }
+                    if (tblNames.length > 0) {
+                        state.activeTableName = tblNames[0];
+                    }
+
+                    await saveDatabaseToIDB(db);
+                    renderSidebar();
+                    renderActiveTab();
+
+                    const totalImportedRows = tblNames.reduce((sum, k) => sum + (decodedTables[k].rows?.length || 0), 0);
+                    setProgress(true, {
+                        title: `Importing Binary SQLite (${file.name})`,
+                        pct: 100,
+                        stage: 'Completed',
+                        counters: `${tblNames.length} tables · ${totalImportedRows.toLocaleString()} rows`
+                    });
+                    setTimeout(() => setProgress(false), 1600);
+                    showToast(`Imported ${tblNames.length} table(s) (${totalImportedRows.toLocaleString()} rows) from ${file.name}.`);
+                    return;
                 }
-            };
-            reader.readAsText(new Blob([event.target.result]));
-        }
-        
-        // Export as MariaDB SQL file
-        function exportToSQL() {
-            if (!currentProjectId) return;
-            
-            const transaction = db.transaction(['tables'], 'readonly');
-            const store = transaction.objectStore('tables');
-            const index = store.index('projectId');
-            const request = index.getAll(currentProjectId);
-            
-            request.onsuccess = function(event) {
-                const tables = event.target.result;
-                const sqlContent = generateSQL(tables);
-                
-                // Create downloadable file
-                const blob = new Blob([sqlContent], { type: 'application/sql' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `project_${currentProjectId}_export.sql`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            };
-        }
-        
-        // Simulated SQL parser (simplified)
-        function parseSQL(sql) {
-            // In a real implementation, use a library like sql-parser
-            // This is a simplified placeholder
-            const tables = [];
-            const tableRegex = /CREATE TABLE (\w+) \((.*?)\)/gs;
-            let match;
-            
-            while ((match = tableRegex.exec(sql)) !== null) {
-                const tableName = match[1];
-                const columns = match[2].split(',').map(col => col.trim().split(/\s+/)[0]);
-                tables.push({
-                    name: tableName,
-                    columns: columns,
-                    createdAt: new Date(),
-                    records: 0
-                });
-            }
-            
-            return tables;
-        }
-        
-        // Generate SQL from tables data
-        function generateSQL(tables) {
-            let sql = '';
-            tables.forEach(table => {
-                sql += `CREATE TABLE ${table.name} (\n`;
-                sql += table.columns.map(col => `  ${col} VARCHAR(255)`).join(',\n');
-                sql += '\n);\n\n';
-            });
-            return sql;
-        }
-        
-        // Modal controls
-        function openModal(modal) {
-            modal.classList.add('active');
-        }
-        
-        function closeModal(modal) {
-            modal.classList.remove('active');
-        }
-        
-        // Event Listeners
-        document.getElementById('newProjectBtn').addEventListener('click', () => {
-            document.getElementById('projectName').value = '';
-            openModal(projectModal);
-        });
-        
-        document.getElementById('saveProjectBtn').addEventListener('click', () => {
-            const name = document.getElementById('projectName').value.trim();
-            if (name) createProject(name);
-        });
-        
-        document.getElementById('cancelProjectBtn').addEventListener('click', () => {
-            closeModal(projectModal);
-        });
-        
-        document.getElementById('newTableBtn').addEventListener('click', () => {
-            if (!currentProjectId) {
-                alert('Please select a project first!');
-                return;
-            }
-            document.getElementById('tableName').value = '';
-            document.getElementById('columns').value = '';
-            openModal(tableModal);
-        });
-        
-        document.getElementById('saveTableBtn').addEventListener('click', () => {
-            const name = document.getElementById('tableName').value.trim();
-            const columns = document.getElementById('columns').value.trim();
-            if (name && columns) createTable(name, columns);
-        });
-        
-        document.getElementById('cancelTableBtn').addEventListener('click', () => {
-            closeModal(tableModal);
-        });
-        
-        document.getElementById('importSqlBtn').addEventListener('click', () => {
-            if (!currentProjectId) {
-                alert('Please select a project first!');
-                return;
-            }
-            
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = '.sql';
-            
-            input.onchange = function(e) {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        try {
-                            const sqlContent = event.target.result;
-                            const tables = parseSQL(sqlContent);
-                            
-                            const transaction = db.transaction(['tables'], 'readwrite');
-                            const store = transaction.objectStore('tables');
-                            
-                            tables.forEach(table => {
-                                table.projectId = currentProjectId;
-                                store.add(table);
-                            });
-                            
-                            transaction.oncomplete = function() {
-                                loadTablesForProject();
-                                alert(`Imported ${tables.length} tables successfully!`);
-                            };
-                        } catch (error) {
-                            alert('Error parsing SQL file: ' + error.message);
+
+                const text = new TextDecoder().decode(buf);
+
+                if (ext === 'json') {
+                    setProgress(true, {
+                        title: `Importing ${file.name}`,
+                        pct: 15,
+                        stage: 'Parsing JSON structure...',
+                        counters: `${chunkSize} rows / chunk`
+                    });
+                    await yieldToEventLoop();
+                    const parsed = JSON.parse(text);
+
+                    if (Array.isArray(parsed)) {
+                        const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_]/g, '_') || 'imported_json';
+                        const colSet = new Set();
+                        for (let i = 0; i < parsed.length; i++) {
+                            if (parsed[i] && typeof parsed[i] === 'object') {
+                                Object.keys(parsed[i]).forEach(k => colSet.add(k));
+                            }
+                            if (i > 0 && i % (chunkSize * 4) === 0) await yieldToEventLoop();
                         }
-                    };
-                    reader.readAsText(file);
+                        const columns = Array.from(colSet).map((name, idx) => ({
+                            name,
+                            type: typeof parsed[0]?.[name] === 'number' ? 'REAL' : 'TEXT',
+                            pk: idx === 0 && name.toLowerCase() === 'id',
+                            notNull: false,
+                            defaultVal: null
+                        }));
+                        const targetRows = [];
+                        for (let i = 0; i < parsed.length; i += chunkSize) {
+                            const slice = parsed.slice(i, i + chunkSize);
+                            targetRows.push(...slice);
+                            setProgress(true, {
+                                title: `Importing ${file.name}`,
+                                pct: 20 + ((i + slice.length) / Math.max(1, parsed.length)) * 70,
+                                stage: `Appending chunk into "${baseName}"...`,
+                                counters: `${Math.min(parsed.length, i + slice.length).toLocaleString()} / ${parsed.length.toLocaleString()} rows`
+                            });
+                            await yieldToEventLoop();
+                        }
+                        db.tables[baseName] = { name: baseName, columns, rows: targetRows };
+                        state.activeTableName = baseName;
+                        await saveDatabaseToIDB(db);
+                        renderSidebar();
+                        renderActiveTab();
+                        setProgress(true, {
+                            title: `Importing ${file.name}`,
+                            pct: 100,
+                            stage: 'Completed',
+                            counters: `${parsed.length.toLocaleString()} rows`
+                        });
+                        setTimeout(() => setProgress(false), 1500);
+                        showToast(`Imported ${parsed.length.toLocaleString()} rows into "${baseName}".`);
+                    } else if (parsed && typeof parsed === 'object' && parsed.tables) {
+                        const tblEntries = Object.entries(parsed.tables);
+                        for (let i = 0; i < tblEntries.length; i++) {
+                            const [tName, tDef] = tblEntries[i];
+                            db.tables[tName] = tDef;
+                            setProgress(true, {
+                                title: `Importing ${file.name}`,
+                                pct: 20 + (((i + 1) / Math.max(1, tblEntries.length)) * 70),
+                                stage: `Loaded table "${tName}"...`,
+                                counters: `${i + 1} / ${tblEntries.length} tables`
+                            });
+                            await yieldToEventLoop();
+                        }
+                        state.activeTableName = Object.keys(db.tables)[0] || null;
+                        await saveDatabaseToIDB(db);
+                        renderSidebar();
+                        renderActiveTab();
+                        setProgress(true, {
+                            title: `Importing ${file.name}`,
+                            pct: 100,
+                            stage: 'Completed',
+                            counters: `${tblEntries.length} tables`
+                        });
+                        setTimeout(() => setProgress(false), 1500);
+                        showToast(`Imported ${tblEntries.length} table(s).`);
+                    }
+                } else if (ext === 'csv') {
+                    setProgress(true, {
+                        title: `Importing ${file.name}`,
+                        pct: 15,
+                        stage: 'Parsing CSV records...',
+                        counters: `${chunkSize} rows / chunk`
+                    });
+                    await yieldToEventLoop();
+                    const matrix = parseCsvText(text);
+                    if (matrix.length < 1) throw new Error('CSV file is empty.');
+                    const headers = matrix[0].map((h, i) => h.trim().replace(/[^a-zA-Z0-9_]/g, '_') || `col_${i + 1}`);
+                    const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_]/g, '_') || 'imported_csv';
+                    const columns = headers.map((name, idx) => ({
+                        name,
+                        type: 'TEXT',
+                        pk: idx === 0 && name.toLowerCase() === 'id',
+                        notNull: false,
+                        defaultVal: null
+                    }));
+
+                    const dataLines = matrix.slice(1);
+                    const rows = [];
+                    for (let i = 0; i < dataLines.length; i += chunkSize) {
+                        const slice = dataLines.slice(i, i + chunkSize);
+                        for (const r of slice) {
+                            const obj = {};
+                            headers.forEach((h, idx) => {
+                                const raw = r[idx] ?? '';
+                                obj[h] = raw === '' ? null : (/^-?\d+(\.\d+)?$/.test(raw) ? Number(raw) : raw);
+                            });
+                            rows.push(obj);
+                        }
+                        setProgress(true, {
+                            title: `Importing ${file.name}`,
+                            pct: 20 + ((i + slice.length) / Math.max(1, dataLines.length)) * 70,
+                            stage: `Processing CSV chunk into "${baseName}"...`,
+                            counters: `${Math.min(dataLines.length, i + slice.length).toLocaleString()} / ${dataLines.length.toLocaleString()} rows`
+                        });
+                        await yieldToEventLoop();
+                    }
+
+                    db.tables[baseName] = { name: baseName, columns, rows };
+                    state.activeTableName = baseName;
+                    await saveDatabaseToIDB(db);
+                    renderSidebar();
+                    renderActiveTab();
+                    setProgress(true, {
+                        title: `Importing ${file.name}`,
+                        pct: 100,
+                        stage: 'Completed',
+                        counters: `${rows.length.toLocaleString()} rows`
+                    });
+                    setTimeout(() => setProgress(false), 1500);
+                    showToast(`Imported ${rows.length.toLocaleString()} CSV rows into "${baseName}".`);
+                } else {
+                    const res = await executeSqlBatch(text, {
+                        chunkSize,
+                        showProgress: true,
+                        progressLabel: `Importing ${file.name}`
+                    });
+                    renderSidebar();
+                    renderActiveTab();
+                    showToast(res.summary || 'SQL file imported.');
+                }
+            } catch (err) {
+                setProgress(false);
+                showToast(err.message, true);
+            } finally {
+                setControlsBusy(false);
+            }
+        }
+
+        function pushSqlHistory(query) {
+            const trimmed = query.trim();
+            if (!trimmed) return;
+            state.sqlHistory = [trimmed, ...state.sqlHistory.filter(q => q !== trimmed)].slice(0, 20);
+            localStorage.setItem(SQL_HISTORY_KEY, JSON.stringify(state.sqlHistory));
+            renderSqlHistorySelect();
+        }
+
+        function renderSqlHistorySelect() {
+            const sel = document.getElementById('sqlHistorySelect');
+            sel.innerHTML = `<option value="">Recent SQL Queries (${state.sqlHistory.length})...</option>` +
+                state.sqlHistory.map((q, idx) => `<option value="${idx}">${escapeHtml(q.slice(0, 75))}</option>`).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+            try {
+                state.sqlHistory = JSON.parse(localStorage.getItem(SQL_HISTORY_KEY) || '[]');
+            } catch {
+                state.sqlHistory = [];
+            }
+            renderSqlHistorySelect();
+
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                const cur = document.documentElement.getAttribute('data-theme');
+                applyTheme(cur === 'dark' ? 'light' : 'dark');
+            });
+
+            await initIDB();
+            const dbs = await getAllDatabasesFromIDB();
+            state.databases = dbs.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+            if (state.databases.length > 0) {
+                const savedDbId = localStorage.getItem(ACTIVE_DB_KEY);
+                const initialDb = state.databases.find(d => d.id === savedDbId) || state.databases[0];
+                selectDatabase(initialDb.id);
+            } else {
+                selectDatabase(null);
+            }
+
+            document.querySelectorAll('.pma-tab').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            document.getElementById('newDbBtn').addEventListener('click', async () => {
+                const name = prompt('Enter new database name:', '');
+                if (!name || !name.trim()) return;
+                const cleanName = name.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+                const newDb = {
+                    id: `db_${Date.now()}`,
+                    name: cleanName,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now(),
+                    tables: {}
+                };
+                await saveDatabaseToIDB(newDb);
+                state.databases.unshift(newDb);
+                selectDatabase(newDb.id);
+                showToast(`Created database "${cleanName}".`);
+            });
+
+            document.getElementById('renameDbBtn').addEventListener('click', async () => {
+                const db = getActiveDb();
+                if (!db) return;
+                const next = prompt('Rename database:', db.name);
+                if (!next || !next.trim()) return;
+                db.name = next.trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+                await saveDatabaseToIDB(db);
+                renderSidebar();
+                renderContextBreadcrumb();
+                showToast(`Renamed database to "${db.name}".`);
+            });
+
+            document.getElementById('deleteDbBtn').addEventListener('click', async () => {
+                const db = getActiveDb();
+                if (!db) return;
+                if (!confirm(`Drop database "${db.name}" and all its tables?`)) return;
+                await deleteDatabaseFromIDB(db.id);
+                state.databases = state.databases.filter(d => d.id !== db.id);
+                selectDatabase(state.databases[0]?.id || null);
+                showToast(`Dropped database "${db.name}".`);
+            });
+
+            document.getElementById('sidebarTableFilter').addEventListener('input', renderSidebar);
+            document.getElementById('sidebarNewTableBtn').addEventListener('click', openCreateTableModal);
+            document.getElementById('addBuilderColBtn').addEventListener('click', () => addBuilderColumnRow());
+            document.getElementById('cancelCreateTableBtn').addEventListener('click', () => {
+                document.getElementById('createTableModal').classList.add('hidden');
+            });
+
+            document.getElementById('confirmCreateTableBtn').addEventListener('click', async () => {
+                const db = getActiveDb();
+                if (!db) return;
+                const tableName = document.getElementById('newTableNameInput').value.trim().replace(/[^a-zA-Z0-9_]/g, '_');
+                if (!tableName) {
+                    showToast('Enter a valid table name.', true);
+                    return;
+                }
+                const colRows = document.querySelectorAll('#colBuilderList .col-builder-row');
+                const columns = [];
+                colRows.forEach(r => {
+                    const cname = r.querySelector('.cb-name').value.trim().replace(/[^a-zA-Z0-9_]/g, '_');
+                    if (cname) {
+                        columns.push({
+                            name: cname,
+                            type: r.querySelector('.cb-type').value,
+                            pk: r.querySelector('.cb-pk').checked,
+                            notNull: r.querySelector('.cb-nn').checked,
+                            defaultVal: null
+                        });
+                    }
+                });
+                if (columns.length === 0) {
+                    showToast('Define at least one column.', true);
+                    return;
+                }
+                db.tables[tableName] = { name: tableName, columns, rows: [] };
+                await saveDatabaseToIDB(db);
+                document.getElementById('createTableModal').classList.add('hidden');
+                selectTable(tableName);
+                showToast(`Created table "${tableName}".`);
+            });
+
+            document.getElementById('browseSearchInput').addEventListener('input', (e) => {
+                state.browseSearch = e.target.value;
+                state.browsePage = 1;
+                renderBrowseTab();
+            });
+            document.getElementById('browsePageSize').addEventListener('change', (e) => {
+                state.browsePageSize = Number(e.target.value);
+                state.browsePage = 1;
+                renderBrowseTab();
+            });
+            document.getElementById('prevPageBtn').addEventListener('click', () => {
+                if (state.browsePage > 1) {
+                    state.browsePage--;
+                    renderBrowseTab();
+                }
+            });
+            document.getElementById('nextPageBtn').addEventListener('click', () => {
+                state.browsePage++;
+                renderBrowseTab();
+            });
+            document.getElementById('deleteSelectedRowsBtn').addEventListener('click', async () => {
+                const tbl = getActiveTable();
+                if (!tbl || state.selectedRowIndices.size === 0) return;
+                tbl.rows = tbl.rows.filter((_, idx) => !state.selectedRowIndices.has(idx));
+                const count = state.selectedRowIndices.size;
+                state.selectedRowIndices.clear();
+                await saveDatabaseToIDB(getActiveDb());
+                renderSidebar();
+                renderBrowseTab();
+                showToast(`Deleted ${count} selected row(s).`);
+            });
+
+            document.getElementById('cancelEditRowBtn').addEventListener('click', () => {
+                document.getElementById('editRowModal').classList.add('hidden');
+            });
+            document.getElementById('saveEditRowBtn').addEventListener('click', async () => {
+                const tbl = getActiveTable();
+                if (!tbl || state.editingRowIndex === null) return;
+                const targetRow = tbl.rows[state.editingRowIndex];
+                document.querySelectorAll('#editRowFieldsContainer .edit-row-input').forEach(inp => {
+                    const colName = inp.dataset.colName;
+                    const colDef = tbl.columns.find(c => c.name === colName);
+                    targetRow[colName] = inp.value === '' ? null : coerceByColumnType(inp.value, colDef);
+                });
+                await saveDatabaseToIDB(getActiveDb());
+                document.getElementById('editRowModal').classList.add('hidden');
+                renderBrowseTab();
+                showToast('Record updated.');
+            });
+
+            document.getElementById('openAddColModalBtn').addEventListener('click', () => {
+                if (!getActiveTable()) return;
+                document.getElementById('addColNameInput').value = '';
+                document.getElementById('addColDefaultInput').value = '';
+                document.getElementById('addColModal').classList.remove('hidden');
+            });
+            document.getElementById('cancelAddColBtn').addEventListener('click', () => {
+                document.getElementById('addColModal').classList.add('hidden');
+            });
+            document.getElementById('confirmAddColBtn').addEventListener('click', async () => {
+                const tbl = getActiveTable();
+                if (!tbl) return;
+                const colName = document.getElementById('addColNameInput').value.trim().replace(/[^a-zA-Z0-9_]/g, '_');
+                const colType = document.getElementById('addColTypeInput').value;
+                const rawDef = document.getElementById('addColDefaultInput').value;
+                if (!colName) return;
+                const defVal = rawDef === '' ? null : coerceByColumnType(rawDef, { type: colType });
+                tbl.columns.push({ name: colName, type: colType, pk: false, notNull: false, defaultVal: defVal });
+                tbl.rows.forEach(r => { r[colName] = defVal; });
+                await saveDatabaseToIDB(getActiveDb());
+                document.getElementById('addColModal').classList.add('hidden');
+                renderStructureTab();
+                showToast(`Added column "${colName}".`);
+            });
+
+            const runSqlFromEditor = async () => {
+                if (state.isBusy) return;
+                const query = document.getElementById('sqlQueryTextarea').value;
+                const banner = document.getElementById('sqlStatusBanner');
+                const resWrap = document.getElementById('sqlResultWrapper');
+                setControlsBusy(true);
+                try {
+                    const useProgress = query.length > 25000;
+                    const res = await executeSqlBatch(query, {
+                        chunkSize: getChunkSize(),
+                        showProgress: useProgress,
+                        progressLabel: 'Executing SQL Console Batch'
+                    });
+                    pushSqlHistory(query);
+                    banner.classList.remove('hidden', 'error');
+                    banner.textContent = res.summary || 'Query executed successfully.';
+                    renderSidebar();
+
+                    if (res.lastSelectResult) {
+                        const { columns, rows } = res.lastSelectResult;
+                        resWrap.innerHTML = `
+                            <table class="sql-grid">
+                                <thead><tr>${columns.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead>
+                                <tbody>
+                                    ${rows.length === 0
+                                        ? `<tr><td colspan="${columns.length}"><div class="empty-state">0 rows returned.</div></td></tr>`
+                                        : rows.map(r => `<tr>${columns.map(c => `<td>${r[c] === null || r[c] === undefined ? '<span class="null-pill">NULL</span>' : escapeHtml(r[c])}</td>`).join('')}</tr>`).join('')}
+                                </tbody>
+                            </table>
+                        `;
+                    } else {
+                        resWrap.innerHTML = `<div class="empty-state"><strong>Execution Complete</strong><span>${escapeHtml(res.summary)}</span></div>`;
+                    }
+                } catch (err) {
+                    setProgress(false);
+                    banner.classList.remove('hidden');
+                    banner.classList.add('error');
+                    banner.textContent = `SQL Error: ${err.message}`;
+                } finally {
+                    setControlsBusy(false);
                 }
             };
-            
-            input.click();
+
+            document.getElementById('runSqlBtn').addEventListener('click', runSqlFromEditor);
+            document.getElementById('sqlQueryTextarea').addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    runSqlFromEditor();
+                }
+            });
+            document.getElementById('clearSqlBtn').addEventListener('click', () => {
+                document.getElementById('sqlQueryTextarea').value = '';
+                document.getElementById('sqlStatusBanner').classList.add('hidden');
+            });
+            document.getElementById('sqlHistorySelect').addEventListener('change', (e) => {
+                if (e.target.value === '') return;
+                document.getElementById('sqlQueryTextarea').value = state.sqlHistory[Number(e.target.value)] || '';
+            });
+            document.querySelectorAll('.sql-snippet-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tbl = getActiveTable();
+                    const tName = tbl ? tbl.name : 'table_name';
+                    const cols = tbl ? tbl.columns.map(c => c.name).join(', ') : 'col1, col2';
+                    const vals = tbl ? tbl.columns.map(c => c.type.includes('INT') ? '1' : "'value'").join(', ') : "1, 'value'";
+                    document.getElementById('sqlQueryTextarea').value = btn.dataset.snippet
+                        .replace('{table}', tName)
+                        .replace('{cols}', cols)
+                        .replace('{vals}', vals);
+                });
+            });
+
+            document.getElementById('submitInsertRowBtn').addEventListener('click', async () => {
+                const tbl = getActiveTable();
+                const db = getActiveDb();
+                if (!tbl || !db) return;
+
+                const newRow = {};
+                document.querySelectorAll('#insertFormContainer .insert-col-input').forEach(inp => {
+                    const colName = inp.dataset.colName;
+                    const colDef = tbl.columns.find(c => c.name === colName);
+                    newRow[colName] = inp.value === '' ? (colDef.defaultVal ?? null) : coerceByColumnType(inp.value, colDef);
+                });
+
+                const pkCol = tbl.columns.find(c => c.pk && c.type.includes('INT'));
+                if (pkCol && (newRow[pkCol.name] === null || newRow[pkCol.name] === undefined)) {
+                    const maxId = tbl.rows.reduce((max, r) => Math.max(max, Number(r[pkCol.name]) || 0), 0);
+                    newRow[pkCol.name] = maxId + 1;
+                }
+
+                tbl.rows.push(newRow);
+                await saveDatabaseToIDB(db);
+                renderSidebar();
+                renderInsertTab();
+                showToast(`Inserted new row into "${tbl.name}".`);
+            });
+
+            document.getElementById('quickImportBtn').addEventListener('click', () => {
+                const inp = document.createElement('input');
+                inp.type = 'file';
+                inp.accept = '.db,.sqlite,.sqlite3,.sql,.json,.csv,.txt';
+                inp.onchange = async (e) => {
+                    if (e.target.files[0]) await handleImportedFile(e.target.files[0]);
+                };
+                inp.click();
+            });
+
+            document.getElementById('runFileImportBtn').addEventListener('click', async () => {
+                const file = document.getElementById('importFileInput').files[0];
+                if (!file) {
+                    showToast('Choose a file first.', true);
+                    return;
+                }
+                await handleImportedFile(file);
+            });
+
+            document.getElementById('runPasteSqlImportBtn').addEventListener('click', async () => {
+                if (state.isBusy) return;
+                const sql = document.getElementById('pasteSqlImportArea').value;
+                setControlsBusy(true);
+                try {
+                    await ensureActiveDbForImport('pasted_sql');
+                    const res = await executeSqlBatch(sql, {
+                        chunkSize: getChunkSize(),
+                        showProgress: true,
+                        progressLabel: 'Importing Pasted SQL'
+                    });
+                    renderSidebar();
+                    renderActiveTab();
+                    showToast(res.summary || 'SQL executed.');
+                } catch (err) {
+                    setProgress(false);
+                    showToast(err.message, true);
+                } finally {
+                    setControlsBusy(false);
+                }
+            });
+
+            const exportFullDatabaseSql = async () => {
+                if (state.isBusy) return;
+                const db = getActiveDb();
+                if (!db) return;
+                setControlsBusy(true);
+                try {
+                    const dump = await generateSqlDumpInChunks(db.name, Object.values(db.tables), getChunkSize());
+                    triggerDownload(`${db.name}.sql`, dump, 'application/sql');
+                    showToast(`Exported ${db.name}.sql`);
+                } finally {
+                    setControlsBusy(false);
+                }
+            };
+
+            document.getElementById('quickExportBtn').addEventListener('click', exportFullDatabaseSql);
+            document.getElementById('exportFullSqlBtn').addEventListener('click', exportFullDatabaseSql);
+
+            document.getElementById('exportFullJsonBtn').addEventListener('click', async () => {
+                if (state.isBusy) return;
+                const db = getActiveDb();
+                if (!db) return;
+                setControlsBusy(true);
+                try {
+                    setProgress(true, {
+                        title: `Exporting JSON (${db.name})`,
+                        pct: 45,
+                        stage: 'Serializing database structure...',
+                        counters: `${Object.keys(db.tables).length} tables`
+                    });
+                    await yieldToEventLoop();
+                    const jsonStr = JSON.stringify(db, null, 2);
+                    setProgress(true, {
+                        title: `Exporting JSON (${db.name})`,
+                        pct: 100,
+                        stage: 'Preparing download...',
+                        counters: `${(jsonStr.length / 1048576).toFixed(2)} MB`
+                    });
+                    triggerDownload(`${db.name}.json`, jsonStr, 'application/json');
+                    setTimeout(() => setProgress(false), 1500);
+                    showToast(`Exported ${db.name}.json`);
+                } finally {
+                    setControlsBusy(false);
+                }
+            });
+
+            document.getElementById('exportTableSqlBtn').addEventListener('click', async () => {
+                if (state.isBusy) return;
+                const db = getActiveDb();
+                const tbl = getActiveTable();
+                if (!db || !tbl) return;
+                setControlsBusy(true);
+                try {
+                    const dump = await generateSqlDumpInChunks(db.name, [tbl], getChunkSize());
+                    triggerDownload(`${tbl.name}.sql`, dump, 'application/sql');
+                    showToast(`Exported ${tbl.name}.sql`);
+                } finally {
+                    setControlsBusy(false);
+                }
+            });
+
+            document.getElementById('exportTableCsvBtn').addEventListener('click', async () => {
+                if (state.isBusy) return;
+                const tbl = getActiveTable();
+                if (!tbl) return;
+                setControlsBusy(true);
+                try {
+                    const csv = await generateCsvInChunks(tbl, getChunkSize());
+                    triggerDownload(`${tbl.name}.csv`, csv, 'text/csv');
+                    showToast(`Exported ${tbl.name}.csv`);
+                } finally {
+                    setControlsBusy(false);
+                }
+            });
+
+            document.getElementById('renameTableBtn').addEventListener('click', async () => {
+                const db = getActiveDb();
+                const tbl = getActiveTable();
+                if (!db || !tbl) return;
+                const nextName = document.getElementById('renameTableInput').value.trim().replace(/[^a-zA-Z0-9_]/g, '_');
+                if (!nextName || nextName === tbl.name) return;
+                delete db.tables[tbl.name];
+                tbl.name = nextName;
+                db.tables[nextName] = tbl;
+                await saveDatabaseToIDB(db);
+                selectTable(nextName);
+                showToast(`Renamed table to "${nextName}".`);
+            });
+
+            document.getElementById('copyTableBtn').addEventListener('click', async () => {
+                const db = getActiveDb();
+                const tbl = getActiveTable();
+                if (!db || !tbl) return;
+                const copyName = document.getElementById('copyTableInput').value.trim().replace(/[^a-zA-Z0-9_]/g, '_');
+                if (!copyName || db.tables[copyName]) {
+                    showToast('Provide a unique destination table name.', true);
+                    return;
+                }
+                db.tables[copyName] = JSON.parse(JSON.stringify({ ...tbl, name: copyName }));
+                await saveDatabaseToIDB(db);
+                selectTable(copyName);
+                showToast(`Duplicated table to "${copyName}".`);
+            });
+
+            document.getElementById('truncateTableBtn').addEventListener('click', async () => {
+                const db = getActiveDb();
+                const tbl = getActiveTable();
+                if (!db || !tbl) return;
+                if (!confirm(`Truncate all ${tbl.rows.length.toLocaleString()} rows in "${tbl.name}"?`)) return;
+                tbl.rows = [];
+                await saveDatabaseToIDB(db);
+                renderSidebar();
+                renderActiveTab();
+                showToast(`Truncated "${tbl.name}".`);
+            });
+
+            document.getElementById('dropTableBtn').addEventListener('click', async () => {
+                const db = getActiveDb();
+                const tbl = getActiveTable();
+                if (!db || !tbl) return;
+                if (!confirm(`Permanently drop table "${tbl.name}"?`)) return;
+                const droppedName = tbl.name;
+                delete db.tables[droppedName];
+                await saveDatabaseToIDB(db);
+                selectTable(Object.keys(db.tables)[0] || null);
+                showToast(`Dropped table "${droppedName}".`);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    document.getElementById('createTableModal').classList.add('hidden');
+                    document.getElementById('addColModal').classList.add('hidden');
+                    document.getElementById('editRowModal').classList.add('hidden');
+                }
+            });
         });
-        
-        document.getElementById('exportSqlBtn').addEventListener('click', exportToSQL);
-        
-        // Initialize on load
-        window.addEventListener('DOMContentLoaded', initDB);
     </script>
 </body>
 </html>

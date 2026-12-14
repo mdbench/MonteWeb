@@ -1,0 +1,1432 @@
+id,node_name,status,latency_ms,is_active,recorded_at,notes
+1,alpha-node,degraded,95.64,1,2026-12-01 00:05:00,"Contains comma, quote 'single', and newline
+line2"
+2,alpha-node,active,34.17,1,2026-12-01 00:10:00,Synced via local peer mesh
+3,alpha-node,active,63.52,1,2026-12-01 00:15:00,"Contains comma, quote 'single', and newline
+line2"
+4,alpha-node,standby,35.56,1,2026-12-01 00:20:00,Synced via local peer mesh
+5,delta-node,degraded,63.16,0,2026-12-01 00:25:00,Nominal telemetry check
+6,beta-node,maintenance,113.28,1,2026-12-01 00:30:00,High latency spike observed
+7,beta-node,degraded,42.24,1,2026-12-01 00:35:00,Nominal telemetry check
+8,alpha-node,degraded,14.9,1,2026-12-01 00:40:00,High latency spike observed
+9,alpha-node,maintenance,90.37,1,2026-12-01 00:45:00,Synced via local peer mesh
+10,delta-node,active,19.64,0,2026-12-01 00:50:00,Synced via local peer mesh
+11,gamma-node,standby,44.5,1,2026-12-01 00:55:00,Nominal telemetry check
+12,beta-node,degraded,7.97,1,2026-12-01 01:00:00,Nominal telemetry check
+13,alpha-node,maintenance,127.53,1,2026-12-01 01:05:00,High latency spike observed
+14,gamma-node,standby,68.17,1,2026-12-01 01:10:00,High latency spike observed
+15,gamma-node,active,53.67,0,2026-12-01 01:15:00,Synced via local peer mesh
+16,beta-node,standby,94.99,1,2026-12-01 01:20:00,
+17,beta-node,degraded,57.25,1,2026-12-01 01:25:00,Nominal telemetry check
+18,alpha-node,degraded,35.03,1,2026-12-01 01:30:00,
+19,gamma-node,active,,1,2026-12-01 01:35:00,"Contains comma, quote 'single', and newline
+line2"
+20,gamma-node,standby,136.07,0,2026-12-01 01:40:00,
+21,delta-node,standby,59.63,1,2026-12-01 01:45:00,High latency spike observed
+22,gamma-node,maintenance,21.82,1,2026-12-01 01:50:00,Synced via local peer mesh
+23,beta-node,standby,60.19,1,2026-12-01 01:55:00,Synced via local peer mesh
+24,alpha-node,active,74.09,1,2026-12-01 02:00:00,"Contains comma, quote 'single', and newline
+line2"
+25,delta-node,active,93.87,0,2026-12-01 02:05:00,
+26,delta-node,degraded,57.57,1,2026-12-01 02:10:00,Synced via local peer mesh
+27,alpha-node,active,128.34,1,2026-12-01 02:15:00,Synced via local peer mesh
+28,gamma-node,active,112.1,1,2026-12-01 02:20:00,High latency spike observed
+29,delta-node,active,65.41,1,2026-12-01 02:25:00,High latency spike observed
+30,beta-node,active,144.75,0,2026-12-01 02:30:00,High latency spike observed
+31,beta-node,standby,125.51,1,2026-12-01 02:35:00,High latency spike observed
+32,alpha-node,degraded,113.82,1,2026-12-01 02:40:00,
+33,gamma-node,degraded,4.08,1,2026-12-01 02:45:00,"Contains comma, quote 'single', and newline
+line2"
+34,alpha-node,active,9.76,1,2026-12-01 02:50:00,
+35,beta-node,standby,121.73,0,2026-12-01 02:55:00,
+36,beta-node,degraded,141.05,1,2026-12-01 03:00:00,Synced via local peer mesh
+37,delta-node,standby,130.06,1,2026-12-01 03:05:00,Synced via local peer mesh
+38,beta-node,degraded,,1,2026-12-01 03:10:00,
+39,gamma-node,maintenance,148.18,1,2026-12-01 03:15:00,Synced via local peer mesh
+40,beta-node,standby,67.88,0,2026-12-01 03:20:00,Nominal telemetry check
+41,beta-node,standby,51.14,1,2026-12-01 03:25:00,Nominal telemetry check
+42,alpha-node,standby,11.69,1,2026-12-01 03:30:00,Nominal telemetry check
+43,gamma-node,active,134.93,1,2026-12-01 03:35:00,Synced via local peer mesh
+44,delta-node,standby,36.35,1,2026-12-01 03:40:00,Synced via local peer mesh
+45,delta-node,standby,20.74,0,2026-12-01 03:45:00,
+46,beta-node,active,120.47,1,2026-12-01 03:50:00,Nominal telemetry check
+47,gamma-node,maintenance,98.53,1,2026-12-01 03:55:00,
+48,alpha-node,active,70.18,1,2026-12-01 04:00:00,Nominal telemetry check
+49,gamma-node,active,60.67,1,2026-12-01 04:05:00,"Contains comma, quote 'single', and newline
+line2"
+50,delta-node,standby,29.5,0,2026-12-01 04:10:00,
+51,delta-node,standby,28.3,1,2026-12-01 04:15:00,Nominal telemetry check
+52,alpha-node,active,66.65,1,2026-12-01 04:20:00,Synced via local peer mesh
+53,alpha-node,standby,124.68,1,2026-12-01 04:25:00,"Contains comma, quote 'single', and newline
+line2"
+54,delta-node,standby,61.23,1,2026-12-01 04:30:00,
+55,beta-node,maintenance,134.49,0,2026-12-01 04:35:00,Nominal telemetry check
+56,gamma-node,maintenance,146.73,1,2026-12-01 04:40:00,High latency spike observed
+57,delta-node,maintenance,,1,2026-12-01 04:45:00,"Contains comma, quote 'single', and newline
+line2"
+58,beta-node,active,29.25,1,2026-12-01 04:50:00,Synced via local peer mesh
+59,alpha-node,degraded,109.87,1,2026-12-01 04:55:00,Nominal telemetry check
+60,delta-node,standby,8.61,0,2026-12-01 05:00:00,Nominal telemetry check
+61,alpha-node,standby,143.11,1,2026-12-01 05:05:00,Nominal telemetry check
+62,beta-node,maintenance,89.09,1,2026-12-01 05:10:00,Nominal telemetry check
+63,beta-node,active,140.27,1,2026-12-01 05:15:00,Synced via local peer mesh
+64,gamma-node,degraded,13.31,1,2026-12-01 05:20:00,"Contains comma, quote 'single', and newline
+line2"
+65,gamma-node,standby,100.12,0,2026-12-01 05:25:00,High latency spike observed
+66,gamma-node,maintenance,59.66,1,2026-12-01 05:30:00,High latency spike observed
+67,alpha-node,active,138.42,1,2026-12-01 05:35:00,
+68,alpha-node,active,92.95,1,2026-12-01 05:40:00,Synced via local peer mesh
+69,gamma-node,standby,32.68,1,2026-12-01 05:45:00,High latency spike observed
+70,beta-node,degraded,131.3,0,2026-12-01 05:50:00,High latency spike observed
+71,gamma-node,active,24.5,1,2026-12-01 05:55:00,Synced via local peer mesh
+72,alpha-node,standby,45.42,1,2026-12-01 06:00:00,High latency spike observed
+73,alpha-node,standby,18.25,1,2026-12-01 06:05:00,High latency spike observed
+74,beta-node,degraded,42.82,1,2026-12-01 06:10:00,"Contains comma, quote 'single', and newline
+line2"
+75,gamma-node,maintenance,102.74,0,2026-12-01 06:15:00,High latency spike observed
+76,alpha-node,active,,1,2026-12-01 06:20:00,
+77,alpha-node,active,123.69,1,2026-12-01 06:25:00,High latency spike observed
+78,gamma-node,standby,115.09,1,2026-12-01 06:30:00,
+79,delta-node,active,82.68,1,2026-12-01 06:35:00,Nominal telemetry check
+80,beta-node,active,12.31,0,2026-12-01 06:40:00,High latency spike observed
+81,beta-node,maintenance,87.24,1,2026-12-01 06:45:00,"Contains comma, quote 'single', and newline
+line2"
+82,gamma-node,active,7.38,1,2026-12-01 06:50:00,High latency spike observed
+83,beta-node,active,32.23,1,2026-12-01 06:55:00,High latency spike observed
+84,delta-node,standby,116.42,1,2026-12-01 07:00:00,"Contains comma, quote 'single', and newline
+line2"
+85,beta-node,maintenance,128.9,0,2026-12-01 07:05:00,Nominal telemetry check
+86,gamma-node,maintenance,27.69,1,2026-12-01 07:10:00,"Contains comma, quote 'single', and newline
+line2"
+87,alpha-node,maintenance,40.61,1,2026-12-01 07:15:00,Nominal telemetry check
+88,beta-node,standby,128.01,1,2026-12-01 07:20:00,
+89,beta-node,standby,52.84,1,2026-12-01 07:25:00,Nominal telemetry check
+90,delta-node,degraded,98.69,0,2026-12-01 07:30:00,High latency spike observed
+91,gamma-node,degraded,128.86,1,2026-12-01 07:35:00,Synced via local peer mesh
+92,gamma-node,active,60.23,1,2026-12-01 07:40:00,Nominal telemetry check
+93,gamma-node,standby,130.74,1,2026-12-01 07:45:00,Synced via local peer mesh
+94,gamma-node,active,143.37,1,2026-12-01 07:50:00,Nominal telemetry check
+95,delta-node,degraded,,0,2026-12-01 07:55:00,High latency spike observed
+96,alpha-node,maintenance,65.66,1,2026-12-01 08:00:00,Synced via local peer mesh
+97,alpha-node,maintenance,29.27,1,2026-12-01 08:05:00,Nominal telemetry check
+98,beta-node,degraded,77.99,1,2026-12-01 08:10:00,
+99,gamma-node,degraded,11.54,1,2026-12-01 08:15:00,Nominal telemetry check
+100,gamma-node,degraded,107.51,0,2026-12-01 08:20:00,
+101,gamma-node,standby,49.38,1,2026-12-01 08:25:00,"Contains comma, quote 'single', and newline
+line2"
+102,delta-node,standby,63.3,1,2026-12-01 08:30:00,Synced via local peer mesh
+103,delta-node,active,85.26,1,2026-12-01 08:35:00,High latency spike observed
+104,delta-node,degraded,43.58,1,2026-12-01 08:40:00,
+105,beta-node,maintenance,66.45,0,2026-12-01 08:45:00,"Contains comma, quote 'single', and newline
+line2"
+106,gamma-node,degraded,98.51,1,2026-12-01 08:50:00,Nominal telemetry check
+107,beta-node,degraded,122.08,1,2026-12-01 08:55:00,"Contains comma, quote 'single', and newline
+line2"
+108,beta-node,active,120.33,1,2026-12-01 09:00:00,Nominal telemetry check
+109,delta-node,active,37.36,1,2026-12-01 09:05:00,
+110,beta-node,maintenance,62.41,0,2026-12-01 09:10:00,
+111,beta-node,active,60.23,1,2026-12-01 09:15:00,Nominal telemetry check
+112,beta-node,standby,116.17,1,2026-12-01 09:20:00,Synced via local peer mesh
+113,beta-node,active,69.81,1,2026-12-01 09:25:00,
+114,beta-node,maintenance,,1,2026-12-01 09:30:00,Synced via local peer mesh
+115,gamma-node,maintenance,147.11,0,2026-12-01 09:35:00,Synced via local peer mesh
+116,delta-node,maintenance,121.58,1,2026-12-01 09:40:00,"Contains comma, quote 'single', and newline
+line2"
+117,delta-node,maintenance,111.04,1,2026-12-01 09:45:00,High latency spike observed
+118,gamma-node,maintenance,112.24,1,2026-12-01 09:50:00,"Contains comma, quote 'single', and newline
+line2"
+119,alpha-node,degraded,41.76,1,2026-12-01 09:55:00,"Contains comma, quote 'single', and newline
+line2"
+120,gamma-node,active,41.33,0,2026-12-01 10:00:00,"Contains comma, quote 'single', and newline
+line2"
+121,delta-node,standby,23.48,1,2026-12-01 10:05:00,"Contains comma, quote 'single', and newline
+line2"
+122,delta-node,degraded,10.69,1,2026-12-01 10:10:00,Synced via local peer mesh
+123,alpha-node,standby,70.02,1,2026-12-01 10:15:00,
+124,alpha-node,maintenance,58.73,1,2026-12-01 10:20:00,
+125,gamma-node,degraded,2.07,0,2026-12-01 10:25:00,
+126,delta-node,standby,127.25,1,2026-12-01 10:30:00,
+127,delta-node,maintenance,33.61,1,2026-12-01 10:35:00,Nominal telemetry check
+128,delta-node,standby,58.63,1,2026-12-01 10:40:00,
+129,alpha-node,maintenance,137.02,1,2026-12-01 10:45:00,Synced via local peer mesh
+130,alpha-node,active,84.56,0,2026-12-01 10:50:00,
+131,delta-node,standby,21.24,1,2026-12-01 10:55:00,Nominal telemetry check
+132,gamma-node,standby,39.63,1,2026-12-01 11:00:00,
+133,gamma-node,degraded,,1,2026-12-01 11:05:00,
+134,delta-node,degraded,42.3,1,2026-12-01 11:10:00,Nominal telemetry check
+135,alpha-node,degraded,70.66,0,2026-12-01 11:15:00,"Contains comma, quote 'single', and newline
+line2"
+136,alpha-node,active,97.23,1,2026-12-01 11:20:00,"Contains comma, quote 'single', and newline
+line2"
+137,alpha-node,standby,30.65,1,2026-12-01 11:25:00,"Contains comma, quote 'single', and newline
+line2"
+138,alpha-node,standby,19.84,1,2026-12-01 11:30:00,
+139,gamma-node,standby,104.51,1,2026-12-01 11:35:00,Synced via local peer mesh
+140,alpha-node,standby,90.89,0,2026-12-01 11:40:00,High latency spike observed
+141,alpha-node,degraded,17.17,1,2026-12-01 11:45:00,Synced via local peer mesh
+142,delta-node,maintenance,101.24,1,2026-12-01 11:50:00,"Contains comma, quote 'single', and newline
+line2"
+143,beta-node,active,12.42,1,2026-12-01 11:55:00,High latency spike observed
+144,alpha-node,active,126.79,1,2026-12-01 12:00:00,High latency spike observed
+145,gamma-node,active,79.89,0,2026-12-01 12:05:00,Synced via local peer mesh
+146,alpha-node,maintenance,96.84,1,2026-12-01 12:10:00,
+147,gamma-node,maintenance,16.79,1,2026-12-01 12:15:00,"Contains comma, quote 'single', and newline
+line2"
+148,gamma-node,maintenance,65.52,1,2026-12-01 12:20:00,
+149,gamma-node,degraded,65.53,1,2026-12-01 12:25:00,"Contains comma, quote 'single', and newline
+line2"
+150,alpha-node,degraded,123.9,0,2026-12-01 12:30:00,
+151,delta-node,maintenance,37.22,1,2026-12-01 12:35:00,High latency spike observed
+152,alpha-node,maintenance,,1,2026-12-01 12:40:00,High latency spike observed
+153,beta-node,degraded,28.06,1,2026-12-01 12:45:00,High latency spike observed
+154,gamma-node,active,51.47,1,2026-12-01 12:50:00,Synced via local peer mesh
+155,alpha-node,standby,141.23,0,2026-12-01 12:55:00,
+156,beta-node,maintenance,73.36,1,2026-12-01 13:00:00,
+157,alpha-node,active,67.4,1,2026-12-01 13:05:00,High latency spike observed
+158,beta-node,degraded,33.93,1,2026-12-01 13:10:00,Synced via local peer mesh
+159,gamma-node,maintenance,55.7,1,2026-12-01 13:15:00,Synced via local peer mesh
+160,delta-node,degraded,50.06,0,2026-12-01 13:20:00,High latency spike observed
+161,alpha-node,standby,38.33,1,2026-12-01 13:25:00,High latency spike observed
+162,beta-node,standby,18.86,1,2026-12-01 13:30:00,"Contains comma, quote 'single', and newline
+line2"
+163,gamma-node,degraded,110.29,1,2026-12-01 13:35:00,Nominal telemetry check
+164,gamma-node,standby,124.18,1,2026-12-01 13:40:00,High latency spike observed
+165,alpha-node,standby,27.7,0,2026-12-01 13:45:00,High latency spike observed
+166,alpha-node,degraded,7.92,1,2026-12-01 13:50:00,"Contains comma, quote 'single', and newline
+line2"
+167,delta-node,active,95.41,1,2026-12-01 13:55:00,Nominal telemetry check
+168,delta-node,maintenance,85.99,1,2026-12-01 14:00:00,
+169,alpha-node,degraded,51.52,1,2026-12-01 14:05:00,
+170,alpha-node,maintenance,18.05,0,2026-12-01 14:10:00,
+171,alpha-node,active,,1,2026-12-01 14:15:00,"Contains comma, quote 'single', and newline
+line2"
+172,gamma-node,active,23.24,1,2026-12-01 14:20:00,"Contains comma, quote 'single', and newline
+line2"
+173,delta-node,standby,18.7,1,2026-12-01 14:25:00,Synced via local peer mesh
+174,delta-node,degraded,57.38,1,2026-12-01 14:30:00,Synced via local peer mesh
+175,gamma-node,active,147.43,0,2026-12-01 14:35:00,Synced via local peer mesh
+176,alpha-node,standby,143.01,1,2026-12-01 14:40:00,"Contains comma, quote 'single', and newline
+line2"
+177,alpha-node,standby,40.29,1,2026-12-01 14:45:00,"Contains comma, quote 'single', and newline
+line2"
+178,alpha-node,standby,26.87,1,2026-12-01 14:50:00,Nominal telemetry check
+179,delta-node,degraded,61.54,1,2026-12-01 14:55:00,Nominal telemetry check
+180,gamma-node,maintenance,35.39,0,2026-12-01 15:00:00,Nominal telemetry check
+181,gamma-node,standby,102.73,1,2026-12-01 15:05:00,
+182,beta-node,standby,18.15,1,2026-12-01 15:10:00,High latency spike observed
+183,alpha-node,active,123.29,1,2026-12-01 15:15:00,"Contains comma, quote 'single', and newline
+line2"
+184,gamma-node,maintenance,118.27,1,2026-12-01 15:20:00,Nominal telemetry check
+185,gamma-node,maintenance,70.43,0,2026-12-01 15:25:00,High latency spike observed
+186,delta-node,maintenance,75.12,1,2026-12-01 15:30:00,Nominal telemetry check
+187,delta-node,degraded,89.53,1,2026-12-01 15:35:00,Synced via local peer mesh
+188,alpha-node,standby,38.18,1,2026-12-01 15:40:00,Synced via local peer mesh
+189,alpha-node,degraded,87.92,1,2026-12-01 15:45:00,Synced via local peer mesh
+190,alpha-node,standby,,0,2026-12-01 15:50:00,
+191,delta-node,degraded,77.85,1,2026-12-01 15:55:00,"Contains comma, quote 'single', and newline
+line2"
+192,delta-node,maintenance,148.45,1,2026-12-01 16:00:00,Nominal telemetry check
+193,delta-node,degraded,70.62,1,2026-12-01 16:05:00,High latency spike observed
+194,beta-node,degraded,100.18,1,2026-12-01 16:10:00,
+195,gamma-node,maintenance,103.66,0,2026-12-01 16:15:00,Synced via local peer mesh
+196,alpha-node,degraded,6.62,1,2026-12-01 16:20:00,High latency spike observed
+197,delta-node,active,48.95,1,2026-12-01 16:25:00,Synced via local peer mesh
+198,alpha-node,standby,69.43,1,2026-12-01 16:30:00,Synced via local peer mesh
+199,delta-node,maintenance,54.63,1,2026-12-01 16:35:00,Nominal telemetry check
+200,beta-node,degraded,31.27,0,2026-12-01 16:40:00,
+201,delta-node,active,131.3,1,2026-12-01 16:45:00,Nominal telemetry check
+202,beta-node,standby,144.93,1,2026-12-01 16:50:00,High latency spike observed
+203,delta-node,active,82.56,1,2026-12-01 16:55:00,"Contains comma, quote 'single', and newline
+line2"
+204,alpha-node,maintenance,147.76,1,2026-12-01 17:00:00,Nominal telemetry check
+205,beta-node,maintenance,96.87,0,2026-12-01 17:05:00,High latency spike observed
+206,gamma-node,maintenance,76.36,1,2026-12-01 17:10:00,
+207,beta-node,maintenance,145.98,1,2026-12-01 17:15:00,Synced via local peer mesh
+208,beta-node,standby,22.56,1,2026-12-01 17:20:00,Nominal telemetry check
+209,gamma-node,maintenance,,1,2026-12-01 17:25:00,High latency spike observed
+210,gamma-node,active,139.19,0,2026-12-01 17:30:00,High latency spike observed
+211,delta-node,standby,108.44,1,2026-12-01 17:35:00,
+212,gamma-node,degraded,80.75,1,2026-12-01 17:40:00,Synced via local peer mesh
+213,delta-node,maintenance,113.88,1,2026-12-01 17:45:00,High latency spike observed
+214,beta-node,maintenance,129.64,1,2026-12-01 17:50:00,"Contains comma, quote 'single', and newline
+line2"
+215,delta-node,active,127.63,0,2026-12-01 17:55:00,High latency spike observed
+216,delta-node,maintenance,111.19,1,2026-12-01 18:00:00,"Contains comma, quote 'single', and newline
+line2"
+217,alpha-node,standby,74.36,1,2026-12-01 18:05:00,Synced via local peer mesh
+218,gamma-node,active,143.78,1,2026-12-01 18:10:00,
+219,delta-node,active,15.93,1,2026-12-01 18:15:00,"Contains comma, quote 'single', and newline
+line2"
+220,beta-node,active,61.75,0,2026-12-01 18:20:00,
+221,gamma-node,degraded,116.63,1,2026-12-01 18:25:00,Synced via local peer mesh
+222,alpha-node,degraded,103.51,1,2026-12-01 18:30:00,Synced via local peer mesh
+223,gamma-node,maintenance,57.33,1,2026-12-01 18:35:00,Synced via local peer mesh
+224,alpha-node,standby,6.5,1,2026-12-01 18:40:00,High latency spike observed
+225,alpha-node,maintenance,148.52,0,2026-12-01 18:45:00,Nominal telemetry check
+226,alpha-node,maintenance,113.51,1,2026-12-01 18:50:00,"Contains comma, quote 'single', and newline
+line2"
+227,alpha-node,active,103.7,1,2026-12-01 18:55:00,High latency spike observed
+228,alpha-node,degraded,,1,2026-12-01 19:00:00,High latency spike observed
+229,beta-node,standby,56.56,1,2026-12-01 19:05:00,Synced via local peer mesh
+230,beta-node,standby,62.06,0,2026-12-01 19:10:00,"Contains comma, quote 'single', and newline
+line2"
+231,delta-node,standby,12.86,1,2026-12-01 19:15:00,
+232,beta-node,standby,136.02,1,2026-12-01 19:20:00,
+233,delta-node,degraded,95.42,1,2026-12-01 19:25:00,Nominal telemetry check
+234,delta-node,degraded,133.97,1,2026-12-01 19:30:00,Synced via local peer mesh
+235,delta-node,degraded,24.53,0,2026-12-01 19:35:00,Synced via local peer mesh
+236,delta-node,degraded,45.39,1,2026-12-01 19:40:00,
+237,beta-node,maintenance,126.05,1,2026-12-01 19:45:00,
+238,delta-node,degraded,16.95,1,2026-12-01 19:50:00,Synced via local peer mesh
+239,gamma-node,active,44.9,1,2026-12-01 19:55:00,
+240,alpha-node,maintenance,41.74,0,2026-12-01 20:00:00,High latency spike observed
+241,beta-node,degraded,115.78,1,2026-12-01 20:05:00,"Contains comma, quote 'single', and newline
+line2"
+242,gamma-node,standby,95.23,1,2026-12-01 20:10:00,Nominal telemetry check
+243,alpha-node,degraded,134.63,1,2026-12-01 20:15:00,
+244,gamma-node,standby,6.13,1,2026-12-01 20:20:00,Nominal telemetry check
+245,gamma-node,maintenance,135.55,0,2026-12-01 20:25:00,"Contains comma, quote 'single', and newline
+line2"
+246,gamma-node,degraded,30.86,1,2026-12-01 20:30:00,"Contains comma, quote 'single', and newline
+line2"
+247,gamma-node,maintenance,,1,2026-12-01 20:35:00,High latency spike observed
+248,gamma-node,active,111.47,1,2026-12-01 20:40:00,
+249,beta-node,standby,143.42,1,2026-12-01 20:45:00,
+250,gamma-node,active,144.07,0,2026-12-01 20:50:00,
+251,alpha-node,maintenance,3.26,1,2026-12-01 20:55:00,High latency spike observed
+252,gamma-node,maintenance,100.58,1,2026-12-01 21:00:00,High latency spike observed
+253,beta-node,maintenance,17.2,1,2026-12-01 21:05:00,Nominal telemetry check
+254,gamma-node,standby,92.71,1,2026-12-01 21:10:00,Nominal telemetry check
+255,delta-node,degraded,95.05,0,2026-12-01 21:15:00,
+256,alpha-node,active,18.43,1,2026-12-01 21:20:00,High latency spike observed
+257,alpha-node,active,148.3,1,2026-12-01 21:25:00,"Contains comma, quote 'single', and newline
+line2"
+258,beta-node,maintenance,132.25,1,2026-12-01 21:30:00,
+259,delta-node,standby,56.0,1,2026-12-01 21:35:00,
+260,delta-node,maintenance,97.93,0,2026-12-01 21:40:00,High latency spike observed
+261,gamma-node,standby,6.03,1,2026-12-01 21:45:00,
+262,beta-node,degraded,66.88,1,2026-12-01 21:50:00,Nominal telemetry check
+263,gamma-node,degraded,146.08,1,2026-12-01 21:55:00,Nominal telemetry check
+264,beta-node,active,60.01,1,2026-12-01 22:00:00,
+265,beta-node,active,14.74,0,2026-12-01 22:05:00,Nominal telemetry check
+266,gamma-node,standby,,1,2026-12-01 22:10:00,"Contains comma, quote 'single', and newline
+line2"
+267,beta-node,active,117.44,1,2026-12-01 22:15:00,Synced via local peer mesh
+268,beta-node,standby,31.8,1,2026-12-01 22:20:00,High latency spike observed
+269,alpha-node,degraded,115.57,1,2026-12-01 22:25:00,"Contains comma, quote 'single', and newline
+line2"
+270,gamma-node,standby,147.06,0,2026-12-01 22:30:00,Nominal telemetry check
+271,alpha-node,standby,98.84,1,2026-12-01 22:35:00,Nominal telemetry check
+272,beta-node,degraded,54.11,1,2026-12-01 22:40:00,Nominal telemetry check
+273,alpha-node,standby,26.94,1,2026-12-01 22:45:00,
+274,alpha-node,maintenance,78.9,1,2026-12-01 22:50:00,
+275,alpha-node,maintenance,116.11,0,2026-12-01 22:55:00,Synced via local peer mesh
+276,alpha-node,degraded,33.92,1,2026-12-01 23:00:00,
+277,alpha-node,active,96.22,1,2026-12-01 23:05:00,
+278,delta-node,active,126.35,1,2026-12-01 23:10:00,
+279,delta-node,active,106.42,1,2026-12-01 23:15:00,Nominal telemetry check
+280,beta-node,active,48.78,0,2026-12-01 23:20:00,"Contains comma, quote 'single', and newline
+line2"
+281,gamma-node,maintenance,41.82,1,2026-12-01 23:25:00,Synced via local peer mesh
+282,delta-node,maintenance,79.56,1,2026-12-01 23:30:00,Nominal telemetry check
+283,alpha-node,standby,118.34,1,2026-12-01 23:35:00,
+284,beta-node,maintenance,67.89,1,2026-12-01 23:40:00,High latency spike observed
+285,delta-node,maintenance,,0,2026-12-01 23:45:00,
+286,gamma-node,maintenance,108.96,1,2026-12-01 23:50:00,High latency spike observed
+287,gamma-node,standby,99.44,1,2026-12-01 23:55:00,
+288,alpha-node,active,11.12,1,2026-12-02 00:00:00,
+289,gamma-node,standby,15.46,1,2026-12-02 00:05:00,Synced via local peer mesh
+290,gamma-node,active,10.06,0,2026-12-02 00:10:00,
+291,delta-node,active,53.43,1,2026-12-02 00:15:00,High latency spike observed
+292,gamma-node,active,89.88,1,2026-12-02 00:20:00,Synced via local peer mesh
+293,beta-node,maintenance,76.14,1,2026-12-02 00:25:00,"Contains comma, quote 'single', and newline
+line2"
+294,gamma-node,degraded,126.34,1,2026-12-02 00:30:00,Nominal telemetry check
+295,beta-node,maintenance,113.84,0,2026-12-02 00:35:00,Synced via local peer mesh
+296,alpha-node,degraded,145.14,1,2026-12-02 00:40:00,Nominal telemetry check
+297,gamma-node,degraded,27.85,1,2026-12-02 00:45:00,High latency spike observed
+298,beta-node,maintenance,2.1,1,2026-12-02 00:50:00,Nominal telemetry check
+299,alpha-node,active,22.15,1,2026-12-02 00:55:00,Synced via local peer mesh
+300,delta-node,maintenance,32.98,0,2026-12-02 01:00:00,High latency spike observed
+301,gamma-node,degraded,24.45,1,2026-12-02 01:05:00,Synced via local peer mesh
+302,alpha-node,standby,89.26,1,2026-12-02 01:10:00,"Contains comma, quote 'single', and newline
+line2"
+303,alpha-node,active,112.63,1,2026-12-02 01:15:00,High latency spike observed
+304,delta-node,maintenance,,1,2026-12-02 01:20:00,
+305,delta-node,degraded,90.87,0,2026-12-02 01:25:00,"Contains comma, quote 'single', and newline
+line2"
+306,alpha-node,degraded,112.71,1,2026-12-02 01:30:00,
+307,delta-node,degraded,17.58,1,2026-12-02 01:35:00,Nominal telemetry check
+308,alpha-node,active,33.77,1,2026-12-02 01:40:00,"Contains comma, quote 'single', and newline
+line2"
+309,beta-node,standby,45.72,1,2026-12-02 01:45:00,High latency spike observed
+310,alpha-node,active,43.95,0,2026-12-02 01:50:00,
+311,beta-node,standby,111.53,1,2026-12-02 01:55:00,
+312,beta-node,degraded,79.86,1,2026-12-02 02:00:00,Nominal telemetry check
+313,alpha-node,maintenance,59.85,1,2026-12-02 02:05:00,Nominal telemetry check
+314,alpha-node,degraded,69.11,1,2026-12-02 02:10:00,Synced via local peer mesh
+315,delta-node,maintenance,64.61,0,2026-12-02 02:15:00,High latency spike observed
+316,alpha-node,degraded,18.21,1,2026-12-02 02:20:00,"Contains comma, quote 'single', and newline
+line2"
+317,delta-node,degraded,119.56,1,2026-12-02 02:25:00,Nominal telemetry check
+318,alpha-node,standby,65.7,1,2026-12-02 02:30:00,
+319,alpha-node,maintenance,88.18,1,2026-12-02 02:35:00,High latency spike observed
+320,beta-node,degraded,111.36,0,2026-12-02 02:40:00,"Contains comma, quote 'single', and newline
+line2"
+321,alpha-node,standby,12.48,1,2026-12-02 02:45:00,High latency spike observed
+322,beta-node,standby,53.06,1,2026-12-02 02:50:00,Nominal telemetry check
+323,beta-node,degraded,,1,2026-12-02 02:55:00,"Contains comma, quote 'single', and newline
+line2"
+324,beta-node,active,26.83,1,2026-12-02 03:00:00,"Contains comma, quote 'single', and newline
+line2"
+325,delta-node,maintenance,141.71,0,2026-12-02 03:05:00,Synced via local peer mesh
+326,delta-node,degraded,113.43,1,2026-12-02 03:10:00,High latency spike observed
+327,alpha-node,maintenance,23.5,1,2026-12-02 03:15:00,
+328,gamma-node,active,94.46,1,2026-12-02 03:20:00,High latency spike observed
+329,gamma-node,maintenance,76.13,1,2026-12-02 03:25:00,
+330,gamma-node,degraded,6.75,0,2026-12-02 03:30:00,Nominal telemetry check
+331,alpha-node,maintenance,96.42,1,2026-12-02 03:35:00,
+332,alpha-node,maintenance,86.91,1,2026-12-02 03:40:00,Synced via local peer mesh
+333,gamma-node,maintenance,97.48,1,2026-12-02 03:45:00,Synced via local peer mesh
+334,alpha-node,maintenance,23.48,1,2026-12-02 03:50:00,Nominal telemetry check
+335,gamma-node,active,120.98,0,2026-12-02 03:55:00,Synced via local peer mesh
+336,alpha-node,standby,96.63,1,2026-12-02 04:00:00,
+337,beta-node,degraded,147.57,1,2026-12-02 04:05:00,High latency spike observed
+338,delta-node,maintenance,136.78,1,2026-12-02 04:10:00,High latency spike observed
+339,alpha-node,degraded,101.47,1,2026-12-02 04:15:00,Nominal telemetry check
+340,delta-node,degraded,49.9,0,2026-12-02 04:20:00,High latency spike observed
+341,beta-node,degraded,108.1,1,2026-12-02 04:25:00,Nominal telemetry check
+342,beta-node,degraded,,1,2026-12-02 04:30:00,High latency spike observed
+343,delta-node,standby,144.13,1,2026-12-02 04:35:00,Synced via local peer mesh
+344,alpha-node,degraded,105.89,1,2026-12-02 04:40:00,Synced via local peer mesh
+345,gamma-node,standby,56.84,0,2026-12-02 04:45:00,Synced via local peer mesh
+346,delta-node,degraded,15.0,1,2026-12-02 04:50:00,Nominal telemetry check
+347,beta-node,standby,54.76,1,2026-12-02 04:55:00,High latency spike observed
+348,delta-node,standby,141.17,1,2026-12-02 05:00:00,"Contains comma, quote 'single', and newline
+line2"
+349,beta-node,active,148.9,1,2026-12-02 05:05:00,High latency spike observed
+350,alpha-node,active,125.92,0,2026-12-02 05:10:00,High latency spike observed
+351,beta-node,maintenance,130.64,1,2026-12-02 05:15:00,"Contains comma, quote 'single', and newline
+line2"
+352,beta-node,maintenance,25.16,1,2026-12-02 05:20:00,Nominal telemetry check
+353,beta-node,maintenance,61.88,1,2026-12-02 05:25:00,Synced via local peer mesh
+354,delta-node,standby,43.28,1,2026-12-02 05:30:00,Synced via local peer mesh
+355,delta-node,standby,36.53,0,2026-12-02 05:35:00,High latency spike observed
+356,delta-node,maintenance,101.39,1,2026-12-02 05:40:00,High latency spike observed
+357,delta-node,standby,116.13,1,2026-12-02 05:45:00,"Contains comma, quote 'single', and newline
+line2"
+358,beta-node,degraded,119.55,1,2026-12-02 05:50:00,Nominal telemetry check
+359,gamma-node,active,95.9,1,2026-12-02 05:55:00,Synced via local peer mesh
+360,gamma-node,active,126.92,0,2026-12-02 06:00:00,"Contains comma, quote 'single', and newline
+line2"
+361,gamma-node,maintenance,,1,2026-12-02 06:05:00,Synced via local peer mesh
+362,delta-node,active,22.96,1,2026-12-02 06:10:00,"Contains comma, quote 'single', and newline
+line2"
+363,gamma-node,active,121.83,1,2026-12-02 06:15:00,
+364,gamma-node,standby,9.07,1,2026-12-02 06:20:00,
+365,gamma-node,standby,148.09,0,2026-12-02 06:25:00,Nominal telemetry check
+366,alpha-node,degraded,48.27,1,2026-12-02 06:30:00,"Contains comma, quote 'single', and newline
+line2"
+367,gamma-node,maintenance,21.52,1,2026-12-02 06:35:00,"Contains comma, quote 'single', and newline
+line2"
+368,delta-node,maintenance,113.28,1,2026-12-02 06:40:00,Synced via local peer mesh
+369,alpha-node,active,1.98,1,2026-12-02 06:45:00,High latency spike observed
+370,beta-node,maintenance,33.05,0,2026-12-02 06:50:00,Nominal telemetry check
+371,beta-node,degraded,115.84,1,2026-12-02 06:55:00,Nominal telemetry check
+372,delta-node,maintenance,8.25,1,2026-12-02 07:00:00,Nominal telemetry check
+373,delta-node,active,17.57,1,2026-12-02 07:05:00,Synced via local peer mesh
+374,beta-node,degraded,86.13,1,2026-12-02 07:10:00,
+375,gamma-node,standby,1.43,0,2026-12-02 07:15:00,Synced via local peer mesh
+376,alpha-node,degraded,62.73,1,2026-12-02 07:20:00,Nominal telemetry check
+377,alpha-node,maintenance,142.02,1,2026-12-02 07:25:00,
+378,delta-node,degraded,7.63,1,2026-12-02 07:30:00,High latency spike observed
+379,gamma-node,active,111.58,1,2026-12-02 07:35:00,High latency spike observed
+380,beta-node,active,,0,2026-12-02 07:40:00,Synced via local peer mesh
+381,gamma-node,standby,109.79,1,2026-12-02 07:45:00,Nominal telemetry check
+382,gamma-node,standby,53.23,1,2026-12-02 07:50:00,
+383,delta-node,standby,146.07,1,2026-12-02 07:55:00,"Contains comma, quote 'single', and newline
+line2"
+384,delta-node,active,10.52,1,2026-12-02 08:00:00,High latency spike observed
+385,beta-node,active,30.97,0,2026-12-02 08:05:00,High latency spike observed
+386,delta-node,maintenance,139.06,1,2026-12-02 08:10:00,High latency spike observed
+387,beta-node,degraded,6.61,1,2026-12-02 08:15:00,High latency spike observed
+388,alpha-node,degraded,128.54,1,2026-12-02 08:20:00,High latency spike observed
+389,gamma-node,maintenance,19.58,1,2026-12-02 08:25:00,
+390,delta-node,degraded,110.99,0,2026-12-02 08:30:00,"Contains comma, quote 'single', and newline
+line2"
+391,delta-node,degraded,74.49,1,2026-12-02 08:35:00,Synced via local peer mesh
+392,alpha-node,maintenance,40.59,1,2026-12-02 08:40:00,Nominal telemetry check
+393,beta-node,degraded,64.8,1,2026-12-02 08:45:00,High latency spike observed
+394,gamma-node,degraded,16.35,1,2026-12-02 08:50:00,High latency spike observed
+395,delta-node,standby,67.06,0,2026-12-02 08:55:00,
+396,alpha-node,degraded,53.12,1,2026-12-02 09:00:00,Synced via local peer mesh
+397,gamma-node,active,148.63,1,2026-12-02 09:05:00,Nominal telemetry check
+398,delta-node,degraded,100.33,1,2026-12-02 09:10:00,Synced via local peer mesh
+399,beta-node,active,,1,2026-12-02 09:15:00,"Contains comma, quote 'single', and newline
+line2"
+400,delta-node,active,126.55,0,2026-12-02 09:20:00,"Contains comma, quote 'single', and newline
+line2"
+401,gamma-node,degraded,11.13,1,2026-12-02 09:25:00,
+402,alpha-node,standby,141.44,1,2026-12-02 09:30:00,
+403,gamma-node,maintenance,141.34,1,2026-12-02 09:35:00,Nominal telemetry check
+404,gamma-node,maintenance,85.97,1,2026-12-02 09:40:00,High latency spike observed
+405,beta-node,active,97.14,0,2026-12-02 09:45:00,Nominal telemetry check
+406,delta-node,maintenance,109.86,1,2026-12-02 09:50:00,Synced via local peer mesh
+407,gamma-node,maintenance,18.59,1,2026-12-02 09:55:00,"Contains comma, quote 'single', and newline
+line2"
+408,gamma-node,maintenance,148.36,1,2026-12-02 10:00:00,"Contains comma, quote 'single', and newline
+line2"
+409,alpha-node,maintenance,19.31,1,2026-12-02 10:05:00,"Contains comma, quote 'single', and newline
+line2"
+410,delta-node,active,133.93,0,2026-12-02 10:10:00,High latency spike observed
+411,alpha-node,degraded,99.84,1,2026-12-02 10:15:00,High latency spike observed
+412,beta-node,degraded,126.95,1,2026-12-02 10:20:00,Synced via local peer mesh
+413,beta-node,standby,34.32,1,2026-12-02 10:25:00,"Contains comma, quote 'single', and newline
+line2"
+414,alpha-node,degraded,117.94,1,2026-12-02 10:30:00,Synced via local peer mesh
+415,delta-node,standby,85.73,0,2026-12-02 10:35:00,Synced via local peer mesh
+416,alpha-node,degraded,131.8,1,2026-12-02 10:40:00,
+417,delta-node,maintenance,148.84,1,2026-12-02 10:45:00,
+418,alpha-node,standby,,1,2026-12-02 10:50:00,High latency spike observed
+419,delta-node,maintenance,96.07,1,2026-12-02 10:55:00,Synced via local peer mesh
+420,beta-node,standby,52.08,0,2026-12-02 11:00:00,
+421,alpha-node,active,75.47,1,2026-12-02 11:05:00,Synced via local peer mesh
+422,beta-node,standby,23.8,1,2026-12-02 11:10:00,High latency spike observed
+423,beta-node,degraded,139.26,1,2026-12-02 11:15:00,Synced via local peer mesh
+424,alpha-node,degraded,133.38,1,2026-12-02 11:20:00,"Contains comma, quote 'single', and newline
+line2"
+425,gamma-node,standby,95.0,0,2026-12-02 11:25:00,High latency spike observed
+426,alpha-node,standby,91.95,1,2026-12-02 11:30:00,Synced via local peer mesh
+427,beta-node,standby,140.28,1,2026-12-02 11:35:00,Synced via local peer mesh
+428,gamma-node,active,107.64,1,2026-12-02 11:40:00,Nominal telemetry check
+429,gamma-node,standby,13.2,1,2026-12-02 11:45:00,Synced via local peer mesh
+430,alpha-node,maintenance,62.73,0,2026-12-02 11:50:00,Synced via local peer mesh
+431,gamma-node,maintenance,43.98,1,2026-12-02 11:55:00,"Contains comma, quote 'single', and newline
+line2"
+432,delta-node,degraded,120.05,1,2026-12-02 12:00:00,
+433,alpha-node,standby,11.98,1,2026-12-02 12:05:00,
+434,delta-node,standby,62.59,1,2026-12-02 12:10:00,High latency spike observed
+435,gamma-node,degraded,90.8,0,2026-12-02 12:15:00,High latency spike observed
+436,beta-node,degraded,145.26,1,2026-12-02 12:20:00,Synced via local peer mesh
+437,alpha-node,degraded,,1,2026-12-02 12:25:00,"Contains comma, quote 'single', and newline
+line2"
+438,gamma-node,maintenance,70.1,1,2026-12-02 12:30:00,"Contains comma, quote 'single', and newline
+line2"
+439,alpha-node,degraded,22.01,1,2026-12-02 12:35:00,
+440,delta-node,standby,128.84,0,2026-12-02 12:40:00,"Contains comma, quote 'single', and newline
+line2"
+441,gamma-node,standby,121.35,1,2026-12-02 12:45:00,"Contains comma, quote 'single', and newline
+line2"
+442,delta-node,maintenance,74.79,1,2026-12-02 12:50:00,High latency spike observed
+443,alpha-node,maintenance,74.66,1,2026-12-02 12:55:00,Synced via local peer mesh
+444,beta-node,standby,68.73,1,2026-12-02 13:00:00,Synced via local peer mesh
+445,alpha-node,degraded,53.32,0,2026-12-02 13:05:00,
+446,delta-node,degraded,89.45,1,2026-12-02 13:10:00,Synced via local peer mesh
+447,alpha-node,maintenance,2.41,1,2026-12-02 13:15:00,"Contains comma, quote 'single', and newline
+line2"
+448,gamma-node,maintenance,131.54,1,2026-12-02 13:20:00,High latency spike observed
+449,alpha-node,standby,7.88,1,2026-12-02 13:25:00,High latency spike observed
+450,alpha-node,maintenance,82.91,0,2026-12-02 13:30:00,Synced via local peer mesh
+451,gamma-node,active,67.72,1,2026-12-02 13:35:00,"Contains comma, quote 'single', and newline
+line2"
+452,delta-node,degraded,145.22,1,2026-12-02 13:40:00,High latency spike observed
+453,gamma-node,standby,83.59,1,2026-12-02 13:45:00,"Contains comma, quote 'single', and newline
+line2"
+454,delta-node,active,90.18,1,2026-12-02 13:50:00,Nominal telemetry check
+455,gamma-node,maintenance,6.95,0,2026-12-02 13:55:00,Synced via local peer mesh
+456,delta-node,standby,,1,2026-12-02 14:00:00,Synced via local peer mesh
+457,beta-node,degraded,133.12,1,2026-12-02 14:05:00,Synced via local peer mesh
+458,delta-node,degraded,48.25,1,2026-12-02 14:10:00,Synced via local peer mesh
+459,delta-node,degraded,50.88,1,2026-12-02 14:15:00,
+460,gamma-node,degraded,121.69,0,2026-12-02 14:20:00,Nominal telemetry check
+461,gamma-node,active,145.93,1,2026-12-02 14:25:00,Synced via local peer mesh
+462,beta-node,active,71.3,1,2026-12-02 14:30:00,Synced via local peer mesh
+463,delta-node,standby,72.16,1,2026-12-02 14:35:00,"Contains comma, quote 'single', and newline
+line2"
+464,alpha-node,standby,5.86,1,2026-12-02 14:40:00,Nominal telemetry check
+465,delta-node,standby,66.34,0,2026-12-02 14:45:00,
+466,delta-node,maintenance,103.19,1,2026-12-02 14:50:00,Nominal telemetry check
+467,beta-node,degraded,105.44,1,2026-12-02 14:55:00,
+468,gamma-node,standby,78.81,1,2026-12-02 15:00:00,
+469,gamma-node,degraded,135.92,1,2026-12-02 15:05:00,High latency spike observed
+470,beta-node,standby,91.31,0,2026-12-02 15:10:00,High latency spike observed
+471,beta-node,degraded,83.63,1,2026-12-02 15:15:00,High latency spike observed
+472,delta-node,degraded,105.31,1,2026-12-02 15:20:00,
+473,gamma-node,degraded,52.72,1,2026-12-02 15:25:00,Nominal telemetry check
+474,delta-node,maintenance,85.9,1,2026-12-02 15:30:00,High latency spike observed
+475,beta-node,degraded,,0,2026-12-02 15:35:00,Nominal telemetry check
+476,alpha-node,degraded,43.68,1,2026-12-02 15:40:00,
+477,delta-node,standby,98.09,1,2026-12-02 15:45:00,"Contains comma, quote 'single', and newline
+line2"
+478,gamma-node,degraded,123.49,1,2026-12-02 15:50:00,"Contains comma, quote 'single', and newline
+line2"
+479,beta-node,standby,17.33,1,2026-12-02 15:55:00,Nominal telemetry check
+480,beta-node,standby,100.13,0,2026-12-02 16:00:00,Nominal telemetry check
+481,gamma-node,maintenance,16.0,1,2026-12-02 16:05:00,Nominal telemetry check
+482,beta-node,active,101.81,1,2026-12-02 16:10:00,Synced via local peer mesh
+483,beta-node,maintenance,145.64,1,2026-12-02 16:15:00,
+484,beta-node,degraded,71.72,1,2026-12-02 16:20:00,High latency spike observed
+485,alpha-node,active,43.36,0,2026-12-02 16:25:00,Synced via local peer mesh
+486,alpha-node,standby,35.5,1,2026-12-02 16:30:00,
+487,beta-node,active,131.51,1,2026-12-02 16:35:00,
+488,beta-node,degraded,117.58,1,2026-12-02 16:40:00,Nominal telemetry check
+489,alpha-node,degraded,2.57,1,2026-12-02 16:45:00,High latency spike observed
+490,delta-node,standby,68.31,0,2026-12-02 16:50:00,Synced via local peer mesh
+491,beta-node,active,70.33,1,2026-12-02 16:55:00,High latency spike observed
+492,delta-node,degraded,25.2,1,2026-12-02 17:00:00,"Contains comma, quote 'single', and newline
+line2"
+493,gamma-node,degraded,3.28,1,2026-12-02 17:05:00,Synced via local peer mesh
+494,beta-node,standby,,1,2026-12-02 17:10:00,Synced via local peer mesh
+495,delta-node,maintenance,127.65,0,2026-12-02 17:15:00,Synced via local peer mesh
+496,delta-node,active,49.63,1,2026-12-02 17:20:00,"Contains comma, quote 'single', and newline
+line2"
+497,delta-node,degraded,146.19,1,2026-12-02 17:25:00,"Contains comma, quote 'single', and newline
+line2"
+498,delta-node,standby,2.21,1,2026-12-02 17:30:00,
+499,gamma-node,degraded,112.53,1,2026-12-02 17:35:00,Synced via local peer mesh
+500,alpha-node,degraded,107.97,0,2026-12-02 17:40:00,High latency spike observed
+501,alpha-node,active,103.52,1,2026-12-02 17:45:00,
+502,delta-node,degraded,46.52,1,2026-12-02 17:50:00,Nominal telemetry check
+503,gamma-node,degraded,95.54,1,2026-12-02 17:55:00,Synced via local peer mesh
+504,beta-node,maintenance,33.82,1,2026-12-02 18:00:00,"Contains comma, quote 'single', and newline
+line2"
+505,gamma-node,maintenance,68.4,0,2026-12-02 18:05:00,Synced via local peer mesh
+506,beta-node,standby,136.02,1,2026-12-02 18:10:00,Synced via local peer mesh
+507,alpha-node,maintenance,130.16,1,2026-12-02 18:15:00,Synced via local peer mesh
+508,alpha-node,active,105.15,1,2026-12-02 18:20:00,Nominal telemetry check
+509,beta-node,standby,123.61,1,2026-12-02 18:25:00,"Contains comma, quote 'single', and newline
+line2"
+510,delta-node,active,49.66,0,2026-12-02 18:30:00,"Contains comma, quote 'single', and newline
+line2"
+511,delta-node,active,107.09,1,2026-12-02 18:35:00,Synced via local peer mesh
+512,alpha-node,maintenance,67.0,1,2026-12-02 18:40:00,"Contains comma, quote 'single', and newline
+line2"
+513,delta-node,maintenance,,1,2026-12-02 18:45:00,Synced via local peer mesh
+514,delta-node,degraded,9.73,1,2026-12-02 18:50:00,Nominal telemetry check
+515,alpha-node,standby,59.68,0,2026-12-02 18:55:00,Synced via local peer mesh
+516,delta-node,degraded,11.99,1,2026-12-02 19:00:00,Nominal telemetry check
+517,alpha-node,active,81.13,1,2026-12-02 19:05:00,
+518,delta-node,standby,5.89,1,2026-12-02 19:10:00,"Contains comma, quote 'single', and newline
+line2"
+519,delta-node,degraded,114.31,1,2026-12-02 19:15:00,
+520,delta-node,maintenance,67.45,0,2026-12-02 19:20:00,Nominal telemetry check
+521,beta-node,degraded,102.04,1,2026-12-02 19:25:00,Nominal telemetry check
+522,delta-node,standby,27.56,1,2026-12-02 19:30:00,"Contains comma, quote 'single', and newline
+line2"
+523,alpha-node,degraded,124.5,1,2026-12-02 19:35:00,
+524,delta-node,maintenance,100.68,1,2026-12-02 19:40:00,"Contains comma, quote 'single', and newline
+line2"
+525,gamma-node,standby,37.76,0,2026-12-02 19:45:00,High latency spike observed
+526,alpha-node,active,29.04,1,2026-12-02 19:50:00,
+527,alpha-node,standby,92.02,1,2026-12-02 19:55:00,"Contains comma, quote 'single', and newline
+line2"
+528,alpha-node,maintenance,11.14,1,2026-12-02 20:00:00,Synced via local peer mesh
+529,alpha-node,standby,100.46,1,2026-12-02 20:05:00,Nominal telemetry check
+530,beta-node,standby,60.61,0,2026-12-02 20:10:00,Nominal telemetry check
+531,gamma-node,standby,21.9,1,2026-12-02 20:15:00,Synced via local peer mesh
+532,gamma-node,degraded,,1,2026-12-02 20:20:00,"Contains comma, quote 'single', and newline
+line2"
+533,beta-node,standby,45.77,1,2026-12-02 20:25:00,
+534,alpha-node,standby,45.58,1,2026-12-02 20:30:00,
+535,alpha-node,degraded,83.3,0,2026-12-02 20:35:00,
+536,gamma-node,maintenance,117.26,1,2026-12-02 20:40:00,
+537,delta-node,standby,23.24,1,2026-12-02 20:45:00,Synced via local peer mesh
+538,beta-node,degraded,71.14,1,2026-12-02 20:50:00,"Contains comma, quote 'single', and newline
+line2"
+539,alpha-node,maintenance,120.21,1,2026-12-02 20:55:00,
+540,beta-node,maintenance,83.51,0,2026-12-02 21:00:00,"Contains comma, quote 'single', and newline
+line2"
+541,gamma-node,active,38.86,1,2026-12-02 21:05:00,
+542,alpha-node,standby,126.32,1,2026-12-02 21:10:00,Nominal telemetry check
+543,alpha-node,active,40.85,1,2026-12-02 21:15:00,"Contains comma, quote 'single', and newline
+line2"
+544,beta-node,maintenance,120.05,1,2026-12-02 21:20:00,"Contains comma, quote 'single', and newline
+line2"
+545,gamma-node,degraded,129.62,0,2026-12-02 21:25:00,Nominal telemetry check
+546,beta-node,active,32.48,1,2026-12-02 21:30:00,
+547,beta-node,maintenance,136.26,1,2026-12-02 21:35:00,"Contains comma, quote 'single', and newline
+line2"
+548,gamma-node,maintenance,82.74,1,2026-12-02 21:40:00,
+549,gamma-node,degraded,80.02,1,2026-12-02 21:45:00,High latency spike observed
+550,delta-node,maintenance,54.32,0,2026-12-02 21:50:00,Nominal telemetry check
+551,delta-node,degraded,,1,2026-12-02 21:55:00,"Contains comma, quote 'single', and newline
+line2"
+552,delta-node,active,55.95,1,2026-12-02 22:00:00,Synced via local peer mesh
+553,beta-node,active,128.83,1,2026-12-02 22:05:00,High latency spike observed
+554,delta-node,degraded,82.92,1,2026-12-02 22:10:00,"Contains comma, quote 'single', and newline
+line2"
+555,beta-node,maintenance,30.18,0,2026-12-02 22:15:00,Synced via local peer mesh
+556,delta-node,degraded,124.29,1,2026-12-02 22:20:00,High latency spike observed
+557,delta-node,maintenance,113.95,1,2026-12-02 22:25:00,
+558,gamma-node,standby,26.05,1,2026-12-02 22:30:00,"Contains comma, quote 'single', and newline
+line2"
+559,delta-node,standby,107.59,1,2026-12-02 22:35:00,Synced via local peer mesh
+560,alpha-node,active,147.47,0,2026-12-02 22:40:00,Nominal telemetry check
+561,alpha-node,active,140.8,1,2026-12-02 22:45:00,
+562,beta-node,active,21.51,1,2026-12-02 22:50:00,"Contains comma, quote 'single', and newline
+line2"
+563,delta-node,degraded,2.55,1,2026-12-02 22:55:00,Nominal telemetry check
+564,delta-node,maintenance,92.45,1,2026-12-02 23:00:00,Nominal telemetry check
+565,delta-node,active,2.18,0,2026-12-02 23:05:00,Nominal telemetry check
+566,gamma-node,degraded,79.39,1,2026-12-02 23:10:00,Nominal telemetry check
+567,delta-node,standby,75.38,1,2026-12-02 23:15:00,Nominal telemetry check
+568,beta-node,standby,136.8,1,2026-12-02 23:20:00,"Contains comma, quote 'single', and newline
+line2"
+569,gamma-node,degraded,92.74,1,2026-12-02 23:25:00,High latency spike observed
+570,delta-node,active,,0,2026-12-02 23:30:00,High latency spike observed
+571,delta-node,standby,142.89,1,2026-12-02 23:35:00,"Contains comma, quote 'single', and newline
+line2"
+572,alpha-node,active,45.51,1,2026-12-02 23:40:00,Nominal telemetry check
+573,delta-node,maintenance,61.06,1,2026-12-02 23:45:00,Nominal telemetry check
+574,beta-node,active,95.25,1,2026-12-02 23:50:00,
+575,gamma-node,active,126.06,0,2026-12-02 23:55:00,Synced via local peer mesh
+576,beta-node,standby,136.96,1,2026-12-03 00:00:00,Synced via local peer mesh
+577,alpha-node,active,71.43,1,2026-12-03 00:05:00,High latency spike observed
+578,alpha-node,standby,134.03,1,2026-12-03 00:10:00,High latency spike observed
+579,beta-node,standby,3.51,1,2026-12-03 00:15:00,
+580,gamma-node,standby,138.39,0,2026-12-03 00:20:00,Synced via local peer mesh
+581,delta-node,degraded,36.72,1,2026-12-03 00:25:00,
+582,beta-node,active,112.8,1,2026-12-03 00:30:00,Synced via local peer mesh
+583,gamma-node,active,111.3,1,2026-12-03 00:35:00,Nominal telemetry check
+584,alpha-node,degraded,65.76,1,2026-12-03 00:40:00,Synced via local peer mesh
+585,delta-node,degraded,114.78,0,2026-12-03 00:45:00,Nominal telemetry check
+586,delta-node,maintenance,94.86,1,2026-12-03 00:50:00,"Contains comma, quote 'single', and newline
+line2"
+587,delta-node,maintenance,53.75,1,2026-12-03 00:55:00,"Contains comma, quote 'single', and newline
+line2"
+588,delta-node,active,101.59,1,2026-12-03 01:00:00,Synced via local peer mesh
+589,gamma-node,standby,,1,2026-12-03 01:05:00,Nominal telemetry check
+590,beta-node,maintenance,13.32,0,2026-12-03 01:10:00,"Contains comma, quote 'single', and newline
+line2"
+591,gamma-node,degraded,110.45,1,2026-12-03 01:15:00,Nominal telemetry check
+592,gamma-node,maintenance,14.72,1,2026-12-03 01:20:00,High latency spike observed
+593,alpha-node,standby,113.65,1,2026-12-03 01:25:00,Nominal telemetry check
+594,delta-node,maintenance,28.88,1,2026-12-03 01:30:00,Nominal telemetry check
+595,gamma-node,active,5.08,0,2026-12-03 01:35:00,Synced via local peer mesh
+596,gamma-node,maintenance,89.53,1,2026-12-03 01:40:00,Nominal telemetry check
+597,delta-node,active,44.31,1,2026-12-03 01:45:00,Synced via local peer mesh
+598,beta-node,standby,134.9,1,2026-12-03 01:50:00,
+599,gamma-node,degraded,26.24,1,2026-12-03 01:55:00,High latency spike observed
+600,alpha-node,standby,74.03,0,2026-12-03 02:00:00,
+601,gamma-node,maintenance,41.96,1,2026-12-03 02:05:00,Nominal telemetry check
+602,beta-node,maintenance,54.54,1,2026-12-03 02:10:00,Synced via local peer mesh
+603,delta-node,active,92.28,1,2026-12-03 02:15:00,"Contains comma, quote 'single', and newline
+line2"
+604,delta-node,degraded,46.2,1,2026-12-03 02:20:00,Synced via local peer mesh
+605,gamma-node,maintenance,57.31,0,2026-12-03 02:25:00,High latency spike observed
+606,beta-node,degraded,64.8,1,2026-12-03 02:30:00,High latency spike observed
+607,beta-node,maintenance,90.29,1,2026-12-03 02:35:00,High latency spike observed
+608,beta-node,maintenance,,1,2026-12-03 02:40:00,High latency spike observed
+609,delta-node,standby,44.25,1,2026-12-03 02:45:00,High latency spike observed
+610,delta-node,degraded,56.74,0,2026-12-03 02:50:00,Nominal telemetry check
+611,beta-node,standby,138.87,1,2026-12-03 02:55:00,Synced via local peer mesh
+612,delta-node,standby,5.18,1,2026-12-03 03:00:00,
+613,alpha-node,maintenance,119.02,1,2026-12-03 03:05:00,
+614,gamma-node,standby,21.76,1,2026-12-03 03:10:00,High latency spike observed
+615,delta-node,maintenance,98.48,0,2026-12-03 03:15:00,Nominal telemetry check
+616,delta-node,maintenance,67.53,1,2026-12-03 03:20:00,Synced via local peer mesh
+617,delta-node,active,76.03,1,2026-12-03 03:25:00,High latency spike observed
+618,alpha-node,active,104.83,1,2026-12-03 03:30:00,"Contains comma, quote 'single', and newline
+line2"
+619,gamma-node,standby,98.33,1,2026-12-03 03:35:00,Synced via local peer mesh
+620,delta-node,degraded,7.74,0,2026-12-03 03:40:00,
+621,alpha-node,degraded,16.85,1,2026-12-03 03:45:00,"Contains comma, quote 'single', and newline
+line2"
+622,beta-node,maintenance,76.63,1,2026-12-03 03:50:00,High latency spike observed
+623,beta-node,degraded,58.97,1,2026-12-03 03:55:00,Nominal telemetry check
+624,gamma-node,maintenance,72.51,1,2026-12-03 04:00:00,Nominal telemetry check
+625,beta-node,degraded,18.34,0,2026-12-03 04:05:00,High latency spike observed
+626,beta-node,maintenance,51.87,1,2026-12-03 04:10:00,High latency spike observed
+627,delta-node,active,,1,2026-12-03 04:15:00,
+628,delta-node,degraded,107.84,1,2026-12-03 04:20:00,Nominal telemetry check
+629,alpha-node,active,45.55,1,2026-12-03 04:25:00,High latency spike observed
+630,beta-node,standby,96.91,0,2026-12-03 04:30:00,Synced via local peer mesh
+631,beta-node,degraded,26.97,1,2026-12-03 04:35:00,Synced via local peer mesh
+632,delta-node,standby,64.17,1,2026-12-03 04:40:00,
+633,beta-node,maintenance,94.22,1,2026-12-03 04:45:00,
+634,beta-node,maintenance,5.51,1,2026-12-03 04:50:00,Synced via local peer mesh
+635,alpha-node,standby,64.64,0,2026-12-03 04:55:00,"Contains comma, quote 'single', and newline
+line2"
+636,alpha-node,active,42.31,1,2026-12-03 05:00:00,Synced via local peer mesh
+637,gamma-node,standby,28.81,1,2026-12-03 05:05:00,
+638,delta-node,degraded,18.03,1,2026-12-03 05:10:00,Synced via local peer mesh
+639,delta-node,active,58.6,1,2026-12-03 05:15:00,High latency spike observed
+640,delta-node,standby,53.19,0,2026-12-03 05:20:00,High latency spike observed
+641,alpha-node,standby,136.89,1,2026-12-03 05:25:00,High latency spike observed
+642,gamma-node,active,18.61,1,2026-12-03 05:30:00,"Contains comma, quote 'single', and newline
+line2"
+643,beta-node,maintenance,56.34,1,2026-12-03 05:35:00,
+644,delta-node,maintenance,89.29,1,2026-12-03 05:40:00,"Contains comma, quote 'single', and newline
+line2"
+645,beta-node,standby,73.08,0,2026-12-03 05:45:00,
+646,gamma-node,standby,,1,2026-12-03 05:50:00,"Contains comma, quote 'single', and newline
+line2"
+647,delta-node,active,47.66,1,2026-12-03 05:55:00,High latency spike observed
+648,delta-node,standby,141.79,1,2026-12-03 06:00:00,"Contains comma, quote 'single', and newline
+line2"
+649,delta-node,maintenance,121.61,1,2026-12-03 06:05:00,
+650,delta-node,maintenance,62.59,0,2026-12-03 06:10:00,"Contains comma, quote 'single', and newline
+line2"
+651,alpha-node,standby,13.41,1,2026-12-03 06:15:00,High latency spike observed
+652,beta-node,degraded,6.03,1,2026-12-03 06:20:00,"Contains comma, quote 'single', and newline
+line2"
+653,delta-node,active,116.52,1,2026-12-03 06:25:00,Synced via local peer mesh
+654,gamma-node,active,18.07,1,2026-12-03 06:30:00,
+655,delta-node,active,81.9,0,2026-12-03 06:35:00,"Contains comma, quote 'single', and newline
+line2"
+656,alpha-node,maintenance,45.17,1,2026-12-03 06:40:00,High latency spike observed
+657,alpha-node,maintenance,52.68,1,2026-12-03 06:45:00,Nominal telemetry check
+658,beta-node,standby,115.76,1,2026-12-03 06:50:00,Synced via local peer mesh
+659,delta-node,standby,102.99,1,2026-12-03 06:55:00,Synced via local peer mesh
+660,beta-node,standby,21.77,0,2026-12-03 07:00:00,Nominal telemetry check
+661,gamma-node,standby,85.4,1,2026-12-03 07:05:00,High latency spike observed
+662,gamma-node,degraded,145.8,1,2026-12-03 07:10:00,Synced via local peer mesh
+663,alpha-node,standby,40.69,1,2026-12-03 07:15:00,
+664,gamma-node,standby,136.9,1,2026-12-03 07:20:00,"Contains comma, quote 'single', and newline
+line2"
+665,beta-node,standby,,0,2026-12-03 07:25:00,High latency spike observed
+666,delta-node,maintenance,123.57,1,2026-12-03 07:30:00,"Contains comma, quote 'single', and newline
+line2"
+667,gamma-node,maintenance,86.49,1,2026-12-03 07:35:00,
+668,alpha-node,maintenance,67.96,1,2026-12-03 07:40:00,Synced via local peer mesh
+669,gamma-node,maintenance,111.95,1,2026-12-03 07:45:00,
+670,alpha-node,active,49.54,0,2026-12-03 07:50:00,
+671,gamma-node,active,94.97,1,2026-12-03 07:55:00,Synced via local peer mesh
+672,delta-node,standby,59.94,1,2026-12-03 08:00:00,
+673,gamma-node,degraded,40.86,1,2026-12-03 08:05:00,Synced via local peer mesh
+674,delta-node,degraded,86.56,1,2026-12-03 08:10:00,Nominal telemetry check
+675,delta-node,active,7.99,0,2026-12-03 08:15:00,Nominal telemetry check
+676,beta-node,maintenance,138.48,1,2026-12-03 08:20:00,
+677,delta-node,standby,1.3,1,2026-12-03 08:25:00,"Contains comma, quote 'single', and newline
+line2"
+678,gamma-node,standby,131.49,1,2026-12-03 08:30:00,High latency spike observed
+679,gamma-node,degraded,14.99,1,2026-12-03 08:35:00,Nominal telemetry check
+680,beta-node,active,56.12,0,2026-12-03 08:40:00,
+681,beta-node,maintenance,93.6,1,2026-12-03 08:45:00,Nominal telemetry check
+682,alpha-node,standby,105.14,1,2026-12-03 08:50:00,
+683,beta-node,maintenance,12.71,1,2026-12-03 08:55:00,Nominal telemetry check
+684,alpha-node,degraded,,1,2026-12-03 09:00:00,Nominal telemetry check
+685,delta-node,standby,147.15,0,2026-12-03 09:05:00,
+686,delta-node,active,11.66,1,2026-12-03 09:10:00,Nominal telemetry check
+687,gamma-node,degraded,16.44,1,2026-12-03 09:15:00,"Contains comma, quote 'single', and newline
+line2"
+688,beta-node,standby,57.73,1,2026-12-03 09:20:00,Nominal telemetry check
+689,alpha-node,standby,79.56,1,2026-12-03 09:25:00,
+690,beta-node,standby,53.07,0,2026-12-03 09:30:00,
+691,delta-node,standby,92.19,1,2026-12-03 09:35:00,Nominal telemetry check
+692,beta-node,active,133.63,1,2026-12-03 09:40:00,Synced via local peer mesh
+693,gamma-node,maintenance,109.02,1,2026-12-03 09:45:00,High latency spike observed
+694,beta-node,degraded,118.04,1,2026-12-03 09:50:00,Nominal telemetry check
+695,gamma-node,active,37.85,0,2026-12-03 09:55:00,High latency spike observed
+696,beta-node,maintenance,31.54,1,2026-12-03 10:00:00,High latency spike observed
+697,beta-node,maintenance,96.64,1,2026-12-03 10:05:00,
+698,delta-node,active,17.85,1,2026-12-03 10:10:00,Synced via local peer mesh
+699,alpha-node,degraded,132.46,1,2026-12-03 10:15:00,High latency spike observed
+700,delta-node,degraded,20.69,0,2026-12-03 10:20:00,Synced via local peer mesh
+701,delta-node,active,102.07,1,2026-12-03 10:25:00,Nominal telemetry check
+702,alpha-node,degraded,87.95,1,2026-12-03 10:30:00,"Contains comma, quote 'single', and newline
+line2"
+703,alpha-node,active,,1,2026-12-03 10:35:00,
+704,delta-node,maintenance,76.03,1,2026-12-03 10:40:00,
+705,beta-node,degraded,13.37,0,2026-12-03 10:45:00,Nominal telemetry check
+706,beta-node,standby,46.97,1,2026-12-03 10:50:00,Synced via local peer mesh
+707,alpha-node,degraded,49.46,1,2026-12-03 10:55:00,
+708,beta-node,active,109.01,1,2026-12-03 11:00:00,"Contains comma, quote 'single', and newline
+line2"
+709,delta-node,active,13.93,1,2026-12-03 11:05:00,
+710,alpha-node,degraded,91.64,0,2026-12-03 11:10:00,"Contains comma, quote 'single', and newline
+line2"
+711,beta-node,active,18.84,1,2026-12-03 11:15:00,"Contains comma, quote 'single', and newline
+line2"
+712,gamma-node,degraded,74.52,1,2026-12-03 11:20:00,"Contains comma, quote 'single', and newline
+line2"
+713,gamma-node,active,56.13,1,2026-12-03 11:25:00,Nominal telemetry check
+714,delta-node,degraded,50.68,1,2026-12-03 11:30:00,Synced via local peer mesh
+715,alpha-node,maintenance,10.63,0,2026-12-03 11:35:00,
+716,alpha-node,maintenance,76.64,1,2026-12-03 11:40:00,Synced via local peer mesh
+717,beta-node,degraded,25.85,1,2026-12-03 11:45:00,Nominal telemetry check
+718,alpha-node,standby,133.28,1,2026-12-03 11:50:00,Synced via local peer mesh
+719,alpha-node,standby,1.58,1,2026-12-03 11:55:00,Nominal telemetry check
+720,delta-node,standby,70.88,0,2026-12-03 12:00:00,"Contains comma, quote 'single', and newline
+line2"
+721,alpha-node,maintenance,138.73,1,2026-12-03 12:05:00,"Contains comma, quote 'single', and newline
+line2"
+722,gamma-node,standby,,1,2026-12-03 12:10:00,
+723,gamma-node,degraded,136.47,1,2026-12-03 12:15:00,Nominal telemetry check
+724,alpha-node,active,85.62,1,2026-12-03 12:20:00,"Contains comma, quote 'single', and newline
+line2"
+725,alpha-node,maintenance,34.16,0,2026-12-03 12:25:00,Nominal telemetry check
+726,gamma-node,degraded,130.73,1,2026-12-03 12:30:00,High latency spike observed
+727,delta-node,active,13.96,1,2026-12-03 12:35:00,High latency spike observed
+728,gamma-node,standby,30.84,1,2026-12-03 12:40:00,
+729,delta-node,standby,55.59,1,2026-12-03 12:45:00,Synced via local peer mesh
+730,beta-node,standby,113.52,0,2026-12-03 12:50:00,Nominal telemetry check
+731,alpha-node,standby,138.92,1,2026-12-03 12:55:00,Synced via local peer mesh
+732,alpha-node,degraded,52.37,1,2026-12-03 13:00:00,Nominal telemetry check
+733,delta-node,degraded,113.29,1,2026-12-03 13:05:00,Nominal telemetry check
+734,beta-node,maintenance,31.51,1,2026-12-03 13:10:00,
+735,beta-node,degraded,143.17,0,2026-12-03 13:15:00,Nominal telemetry check
+736,beta-node,maintenance,7.68,1,2026-12-03 13:20:00,High latency spike observed
+737,alpha-node,active,68.91,1,2026-12-03 13:25:00,Synced via local peer mesh
+738,delta-node,active,20.92,1,2026-12-03 13:30:00,Synced via local peer mesh
+739,delta-node,standby,85.07,1,2026-12-03 13:35:00,"Contains comma, quote 'single', and newline
+line2"
+740,gamma-node,maintenance,44.28,0,2026-12-03 13:40:00,High latency spike observed
+741,gamma-node,maintenance,,1,2026-12-03 13:45:00,High latency spike observed
+742,beta-node,standby,35.7,1,2026-12-03 13:50:00,Synced via local peer mesh
+743,alpha-node,standby,17.3,1,2026-12-03 13:55:00,
+744,delta-node,active,70.04,1,2026-12-03 14:00:00,Synced via local peer mesh
+745,beta-node,maintenance,54.12,0,2026-12-03 14:05:00,High latency spike observed
+746,alpha-node,active,69.64,1,2026-12-03 14:10:00,"Contains comma, quote 'single', and newline
+line2"
+747,gamma-node,active,120.48,1,2026-12-03 14:15:00,"Contains comma, quote 'single', and newline
+line2"
+748,gamma-node,standby,124.67,1,2026-12-03 14:20:00,Nominal telemetry check
+749,gamma-node,maintenance,106.24,1,2026-12-03 14:25:00,Synced via local peer mesh
+750,gamma-node,degraded,8.43,0,2026-12-03 14:30:00,"Contains comma, quote 'single', and newline
+line2"
+751,delta-node,maintenance,5.79,1,2026-12-03 14:35:00,Synced via local peer mesh
+752,beta-node,active,111.69,1,2026-12-03 14:40:00,
+753,beta-node,active,16.25,1,2026-12-03 14:45:00,Nominal telemetry check
+754,beta-node,standby,10.31,1,2026-12-03 14:50:00,"Contains comma, quote 'single', and newline
+line2"
+755,gamma-node,active,122.86,0,2026-12-03 14:55:00,Synced via local peer mesh
+756,alpha-node,active,87.77,1,2026-12-03 15:00:00,Nominal telemetry check
+757,delta-node,standby,30.41,1,2026-12-03 15:05:00,Nominal telemetry check
+758,gamma-node,active,134.88,1,2026-12-03 15:10:00,Nominal telemetry check
+759,alpha-node,standby,140.37,1,2026-12-03 15:15:00,Synced via local peer mesh
+760,delta-node,maintenance,,0,2026-12-03 15:20:00,
+761,delta-node,standby,5.55,1,2026-12-03 15:25:00,High latency spike observed
+762,beta-node,degraded,32.91,1,2026-12-03 15:30:00,High latency spike observed
+763,beta-node,active,67.08,1,2026-12-03 15:35:00,Synced via local peer mesh
+764,beta-node,degraded,92.65,1,2026-12-03 15:40:00,
+765,delta-node,active,62.05,0,2026-12-03 15:45:00,Nominal telemetry check
+766,beta-node,maintenance,42.52,1,2026-12-03 15:50:00,"Contains comma, quote 'single', and newline
+line2"
+767,beta-node,active,96.12,1,2026-12-03 15:55:00,
+768,gamma-node,maintenance,116.69,1,2026-12-03 16:00:00,Synced via local peer mesh
+769,gamma-node,degraded,116.62,1,2026-12-03 16:05:00,
+770,alpha-node,degraded,41.14,0,2026-12-03 16:10:00,Synced via local peer mesh
+771,gamma-node,active,33.55,1,2026-12-03 16:15:00,
+772,beta-node,standby,79.4,1,2026-12-03 16:20:00,Nominal telemetry check
+773,beta-node,degraded,37.81,1,2026-12-03 16:25:00,Synced via local peer mesh
+774,alpha-node,standby,121.77,1,2026-12-03 16:30:00,Synced via local peer mesh
+775,delta-node,degraded,126.23,0,2026-12-03 16:35:00,"Contains comma, quote 'single', and newline
+line2"
+776,gamma-node,degraded,27.21,1,2026-12-03 16:40:00,Synced via local peer mesh
+777,gamma-node,standby,5.37,1,2026-12-03 16:45:00,Synced via local peer mesh
+778,delta-node,degraded,141.27,1,2026-12-03 16:50:00,"Contains comma, quote 'single', and newline
+line2"
+779,delta-node,active,,1,2026-12-03 16:55:00,Nominal telemetry check
+780,beta-node,active,9.5,0,2026-12-03 17:00:00,Synced via local peer mesh
+781,gamma-node,standby,71.8,1,2026-12-03 17:05:00,"Contains comma, quote 'single', and newline
+line2"
+782,beta-node,degraded,51.53,1,2026-12-03 17:10:00,Nominal telemetry check
+783,beta-node,active,4.44,1,2026-12-03 17:15:00,Synced via local peer mesh
+784,alpha-node,degraded,128.32,1,2026-12-03 17:20:00,
+785,gamma-node,degraded,87.75,0,2026-12-03 17:25:00,High latency spike observed
+786,beta-node,maintenance,21.35,1,2026-12-03 17:30:00,
+787,beta-node,degraded,97.08,1,2026-12-03 17:35:00,"Contains comma, quote 'single', and newline
+line2"
+788,beta-node,maintenance,99.5,1,2026-12-03 17:40:00,High latency spike observed
+789,gamma-node,standby,109.61,1,2026-12-03 17:45:00,"Contains comma, quote 'single', and newline
+line2"
+790,delta-node,active,108.85,0,2026-12-03 17:50:00,"Contains comma, quote 'single', and newline
+line2"
+791,beta-node,active,90.17,1,2026-12-03 17:55:00,
+792,alpha-node,standby,21.97,1,2026-12-03 18:00:00,High latency spike observed
+793,beta-node,active,146.3,1,2026-12-03 18:05:00,High latency spike observed
+794,gamma-node,standby,67.17,1,2026-12-03 18:10:00,"Contains comma, quote 'single', and newline
+line2"
+795,gamma-node,degraded,103.58,0,2026-12-03 18:15:00,Nominal telemetry check
+796,alpha-node,maintenance,107.61,1,2026-12-03 18:20:00,
+797,beta-node,maintenance,109.4,1,2026-12-03 18:25:00,
+798,delta-node,degraded,,1,2026-12-03 18:30:00,Synced via local peer mesh
+799,delta-node,standby,56.64,1,2026-12-03 18:35:00,"Contains comma, quote 'single', and newline
+line2"
+800,alpha-node,degraded,67.86,0,2026-12-03 18:40:00,Nominal telemetry check
+801,alpha-node,active,48.27,1,2026-12-03 18:45:00,High latency spike observed
+802,delta-node,standby,26.32,1,2026-12-03 18:50:00,Nominal telemetry check
+803,alpha-node,degraded,82.0,1,2026-12-03 18:55:00,Synced via local peer mesh
+804,delta-node,active,146.73,1,2026-12-03 19:00:00,
+805,beta-node,maintenance,140.4,0,2026-12-03 19:05:00,"Contains comma, quote 'single', and newline
+line2"
+806,gamma-node,standby,9.11,1,2026-12-03 19:10:00,"Contains comma, quote 'single', and newline
+line2"
+807,gamma-node,degraded,61.65,1,2026-12-03 19:15:00,High latency spike observed
+808,alpha-node,maintenance,36.29,1,2026-12-03 19:20:00,Synced via local peer mesh
+809,delta-node,standby,82.39,1,2026-12-03 19:25:00,Nominal telemetry check
+810,delta-node,active,54.49,0,2026-12-03 19:30:00,High latency spike observed
+811,delta-node,standby,122.89,1,2026-12-03 19:35:00,Nominal telemetry check
+812,beta-node,degraded,5.0,1,2026-12-03 19:40:00,Nominal telemetry check
+813,alpha-node,degraded,71.15,1,2026-12-03 19:45:00,
+814,gamma-node,active,70.76,1,2026-12-03 19:50:00,Synced via local peer mesh
+815,gamma-node,maintenance,58.44,0,2026-12-03 19:55:00,High latency spike observed
+816,alpha-node,degraded,28.76,1,2026-12-03 20:00:00,
+817,delta-node,degraded,,1,2026-12-03 20:05:00,"Contains comma, quote 'single', and newline
+line2"
+818,alpha-node,standby,124.84,1,2026-12-03 20:10:00,Nominal telemetry check
+819,gamma-node,maintenance,13.86,1,2026-12-03 20:15:00,Synced via local peer mesh
+820,alpha-node,maintenance,34.8,0,2026-12-03 20:20:00,Synced via local peer mesh
+821,delta-node,standby,63.03,1,2026-12-03 20:25:00,
+822,delta-node,active,45.34,1,2026-12-03 20:30:00,Synced via local peer mesh
+823,beta-node,active,85.57,1,2026-12-03 20:35:00,
+824,beta-node,standby,26.73,1,2026-12-03 20:40:00,"Contains comma, quote 'single', and newline
+line2"
+825,delta-node,active,19.84,0,2026-12-03 20:45:00,
+826,beta-node,degraded,31.02,1,2026-12-03 20:50:00,High latency spike observed
+827,alpha-node,active,135.73,1,2026-12-03 20:55:00,
+828,gamma-node,degraded,83.37,1,2026-12-03 21:00:00,Synced via local peer mesh
+829,alpha-node,maintenance,68.87,1,2026-12-03 21:05:00,Nominal telemetry check
+830,beta-node,active,62.41,0,2026-12-03 21:10:00,Nominal telemetry check
+831,alpha-node,degraded,84.31,1,2026-12-03 21:15:00,Synced via local peer mesh
+832,delta-node,degraded,131.2,1,2026-12-03 21:20:00,
+833,delta-node,active,97.91,1,2026-12-03 21:25:00,"Contains comma, quote 'single', and newline
+line2"
+834,beta-node,maintenance,41.88,1,2026-12-03 21:30:00,Nominal telemetry check
+835,gamma-node,standby,59.66,0,2026-12-03 21:35:00,Nominal telemetry check
+836,delta-node,degraded,,1,2026-12-03 21:40:00,High latency spike observed
+837,gamma-node,degraded,4.19,1,2026-12-03 21:45:00,High latency spike observed
+838,alpha-node,standby,125.69,1,2026-12-03 21:50:00,"Contains comma, quote 'single', and newline
+line2"
+839,delta-node,degraded,45.58,1,2026-12-03 21:55:00,High latency spike observed
+840,alpha-node,standby,108.84,0,2026-12-03 22:00:00,
+841,delta-node,maintenance,32.42,1,2026-12-03 22:05:00,Synced via local peer mesh
+842,alpha-node,standby,129.28,1,2026-12-03 22:10:00,Nominal telemetry check
+843,delta-node,standby,47.15,1,2026-12-03 22:15:00,Synced via local peer mesh
+844,alpha-node,standby,131.08,1,2026-12-03 22:20:00,"Contains comma, quote 'single', and newline
+line2"
+845,beta-node,active,130.46,0,2026-12-03 22:25:00,"Contains comma, quote 'single', and newline
+line2"
+846,alpha-node,degraded,6.08,1,2026-12-03 22:30:00,"Contains comma, quote 'single', and newline
+line2"
+847,delta-node,maintenance,41.67,1,2026-12-03 22:35:00,Nominal telemetry check
+848,beta-node,degraded,101.81,1,2026-12-03 22:40:00,
+849,beta-node,maintenance,88.94,1,2026-12-03 22:45:00,Synced via local peer mesh
+850,gamma-node,standby,82.63,0,2026-12-03 22:50:00,High latency spike observed
+851,alpha-node,degraded,111.82,1,2026-12-03 22:55:00,Nominal telemetry check
+852,beta-node,standby,58.3,1,2026-12-03 23:00:00,"Contains comma, quote 'single', and newline
+line2"
+853,beta-node,degraded,96.82,1,2026-12-03 23:05:00,
+854,alpha-node,maintenance,77.01,1,2026-12-03 23:10:00,"Contains comma, quote 'single', and newline
+line2"
+855,beta-node,active,,0,2026-12-03 23:15:00,"Contains comma, quote 'single', and newline
+line2"
+856,gamma-node,degraded,38.48,1,2026-12-03 23:20:00,
+857,gamma-node,maintenance,133.46,1,2026-12-03 23:25:00,High latency spike observed
+858,gamma-node,maintenance,33.43,1,2026-12-03 23:30:00,Synced via local peer mesh
+859,gamma-node,degraded,16.31,1,2026-12-03 23:35:00,High latency spike observed
+860,delta-node,active,102.29,0,2026-12-03 23:40:00,High latency spike observed
+861,gamma-node,degraded,147.18,1,2026-12-03 23:45:00,High latency spike observed
+862,gamma-node,standby,98.11,1,2026-12-03 23:50:00,"Contains comma, quote 'single', and newline
+line2"
+863,beta-node,active,77.6,1,2026-12-03 23:55:00,Synced via local peer mesh
+864,gamma-node,standby,60.89,1,2026-12-04 00:00:00,Nominal telemetry check
+865,gamma-node,degraded,98.0,0,2026-12-04 00:05:00,
+866,alpha-node,standby,60.96,1,2026-12-04 00:10:00,High latency spike observed
+867,beta-node,maintenance,108.51,1,2026-12-04 00:15:00,High latency spike observed
+868,beta-node,standby,76.13,1,2026-12-04 00:20:00,High latency spike observed
+869,beta-node,degraded,15.62,1,2026-12-04 00:25:00,Synced via local peer mesh
+870,beta-node,degraded,113.88,0,2026-12-04 00:30:00,Nominal telemetry check
+871,beta-node,degraded,34.03,1,2026-12-04 00:35:00,
+872,gamma-node,degraded,117.6,1,2026-12-04 00:40:00,High latency spike observed
+873,delta-node,active,87.69,1,2026-12-04 00:45:00,
+874,alpha-node,active,,1,2026-12-04 00:50:00,
+875,alpha-node,maintenance,132.57,0,2026-12-04 00:55:00,Synced via local peer mesh
+876,alpha-node,standby,45.27,1,2026-12-04 01:00:00,"Contains comma, quote 'single', and newline
+line2"
+877,gamma-node,maintenance,147.77,1,2026-12-04 01:05:00,Synced via local peer mesh
+878,delta-node,standby,133.07,1,2026-12-04 01:10:00,High latency spike observed
+879,beta-node,active,128.58,1,2026-12-04 01:15:00,
+880,beta-node,degraded,50.33,0,2026-12-04 01:20:00,Nominal telemetry check
+881,gamma-node,standby,1.9,1,2026-12-04 01:25:00,"Contains comma, quote 'single', and newline
+line2"
+882,beta-node,maintenance,86.32,1,2026-12-04 01:30:00,Nominal telemetry check
+883,delta-node,maintenance,20.31,1,2026-12-04 01:35:00,
+884,delta-node,maintenance,64.57,1,2026-12-04 01:40:00,Nominal telemetry check
+885,beta-node,degraded,6.77,0,2026-12-04 01:45:00,Nominal telemetry check
+886,beta-node,active,132.95,1,2026-12-04 01:50:00,Nominal telemetry check
+887,beta-node,standby,93.76,1,2026-12-04 01:55:00,High latency spike observed
+888,alpha-node,maintenance,47.3,1,2026-12-04 02:00:00,Synced via local peer mesh
+889,beta-node,active,88.15,1,2026-12-04 02:05:00,Nominal telemetry check
+890,gamma-node,maintenance,45.24,0,2026-12-04 02:10:00,Synced via local peer mesh
+891,gamma-node,maintenance,89.28,1,2026-12-04 02:15:00,"Contains comma, quote 'single', and newline
+line2"
+892,delta-node,degraded,51.82,1,2026-12-04 02:20:00,"Contains comma, quote 'single', and newline
+line2"
+893,beta-node,maintenance,,1,2026-12-04 02:25:00,Nominal telemetry check
+894,beta-node,standby,34.94,1,2026-12-04 02:30:00,Nominal telemetry check
+895,beta-node,active,88.3,0,2026-12-04 02:35:00,High latency spike observed
+896,alpha-node,maintenance,106.23,1,2026-12-04 02:40:00,High latency spike observed
+897,alpha-node,active,115.11,1,2026-12-04 02:45:00,Nominal telemetry check
+898,alpha-node,active,97.73,1,2026-12-04 02:50:00,Nominal telemetry check
+899,delta-node,active,62.76,1,2026-12-04 02:55:00,Synced via local peer mesh
+900,beta-node,standby,38.53,0,2026-12-04 03:00:00,Nominal telemetry check
+901,alpha-node,degraded,45.67,1,2026-12-04 03:05:00,Synced via local peer mesh
+902,beta-node,maintenance,90.65,1,2026-12-04 03:10:00,Nominal telemetry check
+903,alpha-node,degraded,76.76,1,2026-12-04 03:15:00,Nominal telemetry check
+904,delta-node,standby,117.11,1,2026-12-04 03:20:00,Synced via local peer mesh
+905,gamma-node,standby,30.7,0,2026-12-04 03:25:00,High latency spike observed
+906,gamma-node,standby,105.1,1,2026-12-04 03:30:00,Nominal telemetry check
+907,beta-node,maintenance,82.16,1,2026-12-04 03:35:00,High latency spike observed
+908,alpha-node,active,35.84,1,2026-12-04 03:40:00,Nominal telemetry check
+909,delta-node,standby,124.56,1,2026-12-04 03:45:00,Nominal telemetry check
+910,alpha-node,active,116.34,0,2026-12-04 03:50:00,High latency spike observed
+911,delta-node,degraded,96.37,1,2026-12-04 03:55:00,High latency spike observed
+912,delta-node,active,,1,2026-12-04 04:00:00,Nominal telemetry check
+913,alpha-node,degraded,121.31,1,2026-12-04 04:05:00,High latency spike observed
+914,gamma-node,maintenance,119.6,1,2026-12-04 04:10:00,Nominal telemetry check
+915,alpha-node,active,15.23,0,2026-12-04 04:15:00,"Contains comma, quote 'single', and newline
+line2"
+916,beta-node,degraded,99.18,1,2026-12-04 04:20:00,High latency spike observed
+917,gamma-node,active,133.32,1,2026-12-04 04:25:00,High latency spike observed
+918,beta-node,active,121.57,1,2026-12-04 04:30:00,
+919,delta-node,degraded,60.32,1,2026-12-04 04:35:00,
+920,delta-node,maintenance,103.1,0,2026-12-04 04:40:00,"Contains comma, quote 'single', and newline
+line2"
+921,alpha-node,standby,17.9,1,2026-12-04 04:45:00,Nominal telemetry check
+922,delta-node,maintenance,62.65,1,2026-12-04 04:50:00,"Contains comma, quote 'single', and newline
+line2"
+923,gamma-node,active,91.49,1,2026-12-04 04:55:00,"Contains comma, quote 'single', and newline
+line2"
+924,delta-node,active,72.55,1,2026-12-04 05:00:00,
+925,alpha-node,degraded,66.29,0,2026-12-04 05:05:00,High latency spike observed
+926,beta-node,degraded,3.03,1,2026-12-04 05:10:00,Synced via local peer mesh
+927,alpha-node,maintenance,78.46,1,2026-12-04 05:15:00,"Contains comma, quote 'single', and newline
+line2"
+928,delta-node,standby,72.38,1,2026-12-04 05:20:00,Synced via local peer mesh
+929,alpha-node,active,132.96,1,2026-12-04 05:25:00,"Contains comma, quote 'single', and newline
+line2"
+930,delta-node,maintenance,75.87,0,2026-12-04 05:30:00,"Contains comma, quote 'single', and newline
+line2"
+931,alpha-node,maintenance,,1,2026-12-04 05:35:00,High latency spike observed
+932,gamma-node,active,36.78,1,2026-12-04 05:40:00,Synced via local peer mesh
+933,delta-node,maintenance,34.09,1,2026-12-04 05:45:00,"Contains comma, quote 'single', and newline
+line2"
+934,delta-node,maintenance,12.84,1,2026-12-04 05:50:00,Nominal telemetry check
+935,delta-node,degraded,127.72,0,2026-12-04 05:55:00,Nominal telemetry check
+936,alpha-node,active,146.05,1,2026-12-04 06:00:00,
+937,alpha-node,active,62.1,1,2026-12-04 06:05:00,Synced via local peer mesh
+938,gamma-node,standby,143.46,1,2026-12-04 06:10:00,
+939,gamma-node,active,141.57,1,2026-12-04 06:15:00,"Contains comma, quote 'single', and newline
+line2"
+940,gamma-node,maintenance,125.91,0,2026-12-04 06:20:00,High latency spike observed
+941,alpha-node,active,106.94,1,2026-12-04 06:25:00,"Contains comma, quote 'single', and newline
+line2"
+942,gamma-node,degraded,1.52,1,2026-12-04 06:30:00,Synced via local peer mesh
+943,alpha-node,active,78.3,1,2026-12-04 06:35:00,"Contains comma, quote 'single', and newline
+line2"
+944,delta-node,active,73.93,1,2026-12-04 06:40:00,High latency spike observed
+945,beta-node,active,91.42,0,2026-12-04 06:45:00,
+946,beta-node,degraded,33.04,1,2026-12-04 06:50:00,Nominal telemetry check
+947,alpha-node,active,113.03,1,2026-12-04 06:55:00,
+948,beta-node,maintenance,68.76,1,2026-12-04 07:00:00,Nominal telemetry check
+949,alpha-node,maintenance,79.53,1,2026-12-04 07:05:00,Synced via local peer mesh
+950,delta-node,standby,,0,2026-12-04 07:10:00,Synced via local peer mesh
+951,beta-node,active,26.85,1,2026-12-04 07:15:00,
+952,gamma-node,maintenance,98.32,1,2026-12-04 07:20:00,
+953,beta-node,degraded,145.87,1,2026-12-04 07:25:00,
+954,gamma-node,maintenance,143.52,1,2026-12-04 07:30:00,"Contains comma, quote 'single', and newline
+line2"
+955,gamma-node,degraded,21.61,0,2026-12-04 07:35:00,Synced via local peer mesh
+956,beta-node,standby,94.63,1,2026-12-04 07:40:00,Synced via local peer mesh
+957,gamma-node,standby,106.71,1,2026-12-04 07:45:00,"Contains comma, quote 'single', and newline
+line2"
+958,gamma-node,active,75.63,1,2026-12-04 07:50:00,High latency spike observed
+959,delta-node,degraded,84.25,1,2026-12-04 07:55:00,
+960,alpha-node,active,120.59,0,2026-12-04 08:00:00,
+961,alpha-node,standby,22.66,1,2026-12-04 08:05:00,High latency spike observed
+962,beta-node,degraded,112.0,1,2026-12-04 08:10:00,High latency spike observed
+963,alpha-node,degraded,22.83,1,2026-12-04 08:15:00,"Contains comma, quote 'single', and newline
+line2"
+964,alpha-node,degraded,112.51,1,2026-12-04 08:20:00,
+965,beta-node,maintenance,16.34,0,2026-12-04 08:25:00,"Contains comma, quote 'single', and newline
+line2"
+966,gamma-node,active,76.66,1,2026-12-04 08:30:00,
+967,gamma-node,active,58.44,1,2026-12-04 08:35:00,Nominal telemetry check
+968,beta-node,maintenance,111.04,1,2026-12-04 08:40:00,"Contains comma, quote 'single', and newline
+line2"
+969,gamma-node,standby,,1,2026-12-04 08:45:00,"Contains comma, quote 'single', and newline
+line2"
+970,beta-node,active,44.65,0,2026-12-04 08:50:00,"Contains comma, quote 'single', and newline
+line2"
+971,alpha-node,maintenance,143.36,1,2026-12-04 08:55:00,Nominal telemetry check
+972,gamma-node,standby,64.49,1,2026-12-04 09:00:00,"Contains comma, quote 'single', and newline
+line2"
+973,gamma-node,active,87.45,1,2026-12-04 09:05:00,High latency spike observed
+974,beta-node,active,70.08,1,2026-12-04 09:10:00,"Contains comma, quote 'single', and newline
+line2"
+975,alpha-node,degraded,138.36,0,2026-12-04 09:15:00,
+976,gamma-node,active,117.87,1,2026-12-04 09:20:00,High latency spike observed
+977,beta-node,active,78.8,1,2026-12-04 09:25:00,Synced via local peer mesh
+978,delta-node,active,24.74,1,2026-12-04 09:30:00,High latency spike observed
+979,beta-node,degraded,33.87,1,2026-12-04 09:35:00,High latency spike observed
+980,beta-node,maintenance,54.49,0,2026-12-04 09:40:00,Synced via local peer mesh
+981,alpha-node,active,122.86,1,2026-12-04 09:45:00,High latency spike observed
+982,beta-node,active,67.03,1,2026-12-04 09:50:00,High latency spike observed
+983,alpha-node,maintenance,57.53,1,2026-12-04 09:55:00,High latency spike observed
+984,gamma-node,active,80.99,1,2026-12-04 10:00:00,Synced via local peer mesh
+985,gamma-node,maintenance,122.63,0,2026-12-04 10:05:00,
+986,beta-node,degraded,7.68,1,2026-12-04 10:10:00,Synced via local peer mesh
+987,alpha-node,standby,13.36,1,2026-12-04 10:15:00,Synced via local peer mesh
+988,alpha-node,active,,1,2026-12-04 10:20:00,"Contains comma, quote 'single', and newline
+line2"
+989,beta-node,maintenance,100.21,1,2026-12-04 10:25:00,Nominal telemetry check
+990,delta-node,active,31.56,0,2026-12-04 10:30:00,"Contains comma, quote 'single', and newline
+line2"
+991,gamma-node,active,4.71,1,2026-12-04 10:35:00,Nominal telemetry check
+992,beta-node,degraded,12.02,1,2026-12-04 10:40:00,Synced via local peer mesh
+993,beta-node,degraded,11.6,1,2026-12-04 10:45:00,
+994,delta-node,maintenance,58.51,1,2026-12-04 10:50:00,High latency spike observed
+995,alpha-node,active,3.69,0,2026-12-04 10:55:00,Synced via local peer mesh
+996,alpha-node,active,10.54,1,2026-12-04 11:00:00,High latency spike observed
+997,alpha-node,degraded,138.27,1,2026-12-04 11:05:00,High latency spike observed
+998,gamma-node,maintenance,90.79,1,2026-12-04 11:10:00,
+999,alpha-node,maintenance,59.56,1,2026-12-04 11:15:00,"Contains comma, quote 'single', and newline
+line2"
+1000,beta-node,maintenance,79.99,0,2026-12-04 11:20:00,Synced via local peer mesh
+1001,beta-node,degraded,44.77,1,2026-12-04 11:25:00,High latency spike observed
+1002,alpha-node,standby,142.61,1,2026-12-04 11:30:00,Nominal telemetry check
+1003,delta-node,active,7.37,1,2026-12-04 11:35:00,High latency spike observed
+1004,gamma-node,standby,32.22,1,2026-12-04 11:40:00,
+1005,beta-node,standby,134.96,0,2026-12-04 11:45:00,"Contains comma, quote 'single', and newline
+line2"
+1006,gamma-node,standby,33.81,1,2026-12-04 11:50:00,Nominal telemetry check
+1007,beta-node,active,,1,2026-12-04 11:55:00,Synced via local peer mesh
+1008,alpha-node,degraded,69.33,1,2026-12-04 12:00:00,Nominal telemetry check
+1009,beta-node,maintenance,38.23,1,2026-12-04 12:05:00,High latency spike observed
+1010,beta-node,active,53.95,0,2026-12-04 12:10:00,High latency spike observed
+1011,beta-node,degraded,92.7,1,2026-12-04 12:15:00,
+1012,gamma-node,standby,67.76,1,2026-12-04 12:20:00,Synced via local peer mesh
+1013,gamma-node,maintenance,84.93,1,2026-12-04 12:25:00,"Contains comma, quote 'single', and newline
+line2"
+1014,beta-node,standby,1.91,1,2026-12-04 12:30:00,
+1015,gamma-node,standby,42.07,0,2026-12-04 12:35:00,High latency spike observed
+1016,delta-node,maintenance,130.86,1,2026-12-04 12:40:00,High latency spike observed
+1017,delta-node,active,115.63,1,2026-12-04 12:45:00,"Contains comma, quote 'single', and newline
+line2"
+1018,alpha-node,degraded,96.55,1,2026-12-04 12:50:00,"Contains comma, quote 'single', and newline
+line2"
+1019,beta-node,degraded,132.84,1,2026-12-04 12:55:00,Nominal telemetry check
+1020,alpha-node,active,108.64,0,2026-12-04 13:00:00,Synced via local peer mesh
+1021,beta-node,active,86.7,1,2026-12-04 13:05:00,Synced via local peer mesh
+1022,delta-node,standby,39.69,1,2026-12-04 13:10:00,High latency spike observed
+1023,gamma-node,standby,59.17,1,2026-12-04 13:15:00,
+1024,alpha-node,maintenance,75.22,1,2026-12-04 13:20:00,High latency spike observed
+1025,beta-node,standby,75.37,0,2026-12-04 13:25:00,Synced via local peer mesh
+1026,beta-node,maintenance,,1,2026-12-04 13:30:00,"Contains comma, quote 'single', and newline
+line2"
+1027,beta-node,maintenance,27.66,1,2026-12-04 13:35:00,High latency spike observed
+1028,delta-node,standby,7.17,1,2026-12-04 13:40:00,Nominal telemetry check
+1029,beta-node,active,40.25,1,2026-12-04 13:45:00,"Contains comma, quote 'single', and newline
+line2"
+1030,gamma-node,maintenance,77.69,0,2026-12-04 13:50:00,
+1031,alpha-node,active,136.77,1,2026-12-04 13:55:00,High latency spike observed
+1032,gamma-node,degraded,16.45,1,2026-12-04 14:00:00,Synced via local peer mesh
+1033,beta-node,maintenance,81.6,1,2026-12-04 14:05:00,
+1034,alpha-node,degraded,55.15,1,2026-12-04 14:10:00,
+1035,beta-node,maintenance,144.86,0,2026-12-04 14:15:00,High latency spike observed
+1036,gamma-node,maintenance,121.91,1,2026-12-04 14:20:00,
+1037,alpha-node,standby,132.24,1,2026-12-04 14:25:00,
+1038,alpha-node,degraded,25.66,1,2026-12-04 14:30:00,"Contains comma, quote 'single', and newline
+line2"
+1039,beta-node,degraded,23.39,1,2026-12-04 14:35:00,Synced via local peer mesh
+1040,alpha-node,standby,107.15,0,2026-12-04 14:40:00,
+1041,alpha-node,maintenance,121.01,1,2026-12-04 14:45:00,
+1042,beta-node,maintenance,71.95,1,2026-12-04 14:50:00,Nominal telemetry check
+1043,beta-node,standby,37.19,1,2026-12-04 14:55:00,"Contains comma, quote 'single', and newline
+line2"
+1044,alpha-node,standby,94.18,1,2026-12-04 15:00:00,Nominal telemetry check
+1045,beta-node,degraded,,0,2026-12-04 15:05:00,"Contains comma, quote 'single', and newline
+line2"
+1046,delta-node,active,77.51,1,2026-12-04 15:10:00,High latency spike observed
+1047,beta-node,maintenance,141.11,1,2026-12-04 15:15:00,Synced via local peer mesh
+1048,delta-node,standby,147.83,1,2026-12-04 15:20:00,"Contains comma, quote 'single', and newline
+line2"
+1049,beta-node,standby,123.84,1,2026-12-04 15:25:00,Synced via local peer mesh
+1050,gamma-node,standby,98.63,0,2026-12-04 15:30:00,High latency spike observed
+1051,alpha-node,standby,137.43,1,2026-12-04 15:35:00,
+1052,alpha-node,active,58.13,1,2026-12-04 15:40:00,"Contains comma, quote 'single', and newline
+line2"
+1053,delta-node,standby,78.4,1,2026-12-04 15:45:00,Synced via local peer mesh
+1054,delta-node,active,15.42,1,2026-12-04 15:50:00,Synced via local peer mesh
+1055,alpha-node,active,75.54,0,2026-12-04 15:55:00,
+1056,alpha-node,maintenance,98.59,1,2026-12-04 16:00:00,Synced via local peer mesh
+1057,alpha-node,maintenance,63.34,1,2026-12-04 16:05:00,"Contains comma, quote 'single', and newline
+line2"
+1058,delta-node,maintenance,139.8,1,2026-12-04 16:10:00,High latency spike observed
+1059,alpha-node,maintenance,88.2,1,2026-12-04 16:15:00,"Contains comma, quote 'single', and newline
+line2"
+1060,beta-node,active,38.79,0,2026-12-04 16:20:00,High latency spike observed
+1061,delta-node,degraded,89.57,1,2026-12-04 16:25:00,"Contains comma, quote 'single', and newline
+line2"
+1062,alpha-node,active,2.01,1,2026-12-04 16:30:00,Synced via local peer mesh
+1063,beta-node,degraded,2.26,1,2026-12-04 16:35:00,
+1064,gamma-node,active,,1,2026-12-04 16:40:00,"Contains comma, quote 'single', and newline
+line2"
+1065,gamma-node,degraded,64.13,0,2026-12-04 16:45:00,Synced via local peer mesh
+1066,gamma-node,degraded,63.76,1,2026-12-04 16:50:00,
+1067,delta-node,maintenance,112.71,1,2026-12-04 16:55:00,"Contains comma, quote 'single', and newline
+line2"
+1068,delta-node,degraded,55.88,1,2026-12-04 17:00:00,High latency spike observed
+1069,delta-node,standby,86.52,1,2026-12-04 17:05:00,Nominal telemetry check
+1070,delta-node,standby,111.65,0,2026-12-04 17:10:00,Nominal telemetry check
+1071,delta-node,degraded,32.88,1,2026-12-04 17:15:00,Synced via local peer mesh
+1072,alpha-node,standby,91.89,1,2026-12-04 17:20:00,
+1073,alpha-node,active,143.67,1,2026-12-04 17:25:00,"Contains comma, quote 'single', and newline
+line2"
+1074,delta-node,active,70.87,1,2026-12-04 17:30:00,Nominal telemetry check
+1075,gamma-node,active,40.06,0,2026-12-04 17:35:00,Synced via local peer mesh
+1076,delta-node,maintenance,6.78,1,2026-12-04 17:40:00,Synced via local peer mesh
+1077,gamma-node,active,98.12,1,2026-12-04 17:45:00,"Contains comma, quote 'single', and newline
+line2"
+1078,delta-node,active,95.77,1,2026-12-04 17:50:00,"Contains comma, quote 'single', and newline
+line2"
+1079,gamma-node,standby,126.83,1,2026-12-04 17:55:00,Nominal telemetry check
+1080,beta-node,standby,116.99,0,2026-12-04 18:00:00,Nominal telemetry check
+1081,alpha-node,standby,54.33,1,2026-12-04 18:05:00,Nominal telemetry check
+1082,delta-node,degraded,148.43,1,2026-12-04 18:10:00,
+1083,delta-node,standby,,1,2026-12-04 18:15:00,Synced via local peer mesh
+1084,alpha-node,active,3.47,1,2026-12-04 18:20:00,Synced via local peer mesh
+1085,gamma-node,degraded,43.22,0,2026-12-04 18:25:00,High latency spike observed
+1086,beta-node,maintenance,34.62,1,2026-12-04 18:30:00,
+1087,gamma-node,standby,86.11,1,2026-12-04 18:35:00,
+1088,alpha-node,degraded,75.97,1,2026-12-04 18:40:00,High latency spike observed
+1089,gamma-node,degraded,141.07,1,2026-12-04 18:45:00,
+1090,delta-node,standby,143.89,0,2026-12-04 18:50:00,High latency spike observed
+1091,delta-node,maintenance,143.17,1,2026-12-04 18:55:00,Synced via local peer mesh
+1092,delta-node,active,128.52,1,2026-12-04 19:00:00,High latency spike observed
+1093,beta-node,standby,11.18,1,2026-12-04 19:05:00,High latency spike observed
+1094,gamma-node,active,62.12,1,2026-12-04 19:10:00,High latency spike observed
+1095,alpha-node,maintenance,37.87,0,2026-12-04 19:15:00,High latency spike observed
+1096,beta-node,maintenance,12.43,1,2026-12-04 19:20:00,High latency spike observed
+1097,gamma-node,standby,53.42,1,2026-12-04 19:25:00,"Contains comma, quote 'single', and newline
+line2"
+1098,beta-node,standby,74.9,1,2026-12-04 19:30:00,"Contains comma, quote 'single', and newline
+line2"
+1099,beta-node,standby,130.1,1,2026-12-04 19:35:00,"Contains comma, quote 'single', and newline
+line2"
+1100,gamma-node,standby,124.52,0,2026-12-04 19:40:00,Nominal telemetry check
+1101,alpha-node,maintenance,18.91,1,2026-12-04 19:45:00,Synced via local peer mesh
+1102,alpha-node,active,,1,2026-12-04 19:50:00,
+1103,gamma-node,maintenance,56.03,1,2026-12-04 19:55:00,Synced via local peer mesh
+1104,delta-node,standby,129.52,1,2026-12-04 20:00:00,Synced via local peer mesh
+1105,beta-node,standby,42.6,0,2026-12-04 20:05:00,Nominal telemetry check
+1106,delta-node,maintenance,78.85,1,2026-12-04 20:10:00,Synced via local peer mesh
+1107,gamma-node,maintenance,6.01,1,2026-12-04 20:15:00,"Contains comma, quote 'single', and newline
+line2"
+1108,alpha-node,maintenance,68.73,1,2026-12-04 20:20:00,High latency spike observed
+1109,alpha-node,standby,103.0,1,2026-12-04 20:25:00,
+1110,gamma-node,degraded,87.01,0,2026-12-04 20:30:00,Synced via local peer mesh
+1111,beta-node,degraded,128.49,1,2026-12-04 20:35:00,"Contains comma, quote 'single', and newline
+line2"
+1112,gamma-node,degraded,40.99,1,2026-12-04 20:40:00,"Contains comma, quote 'single', and newline
+line2"
+1113,beta-node,maintenance,74.87,1,2026-12-04 20:45:00,High latency spike observed
+1114,delta-node,degraded,55.12,1,2026-12-04 20:50:00,
+1115,beta-node,standby,27.77,0,2026-12-04 20:55:00,Nominal telemetry check
+1116,beta-node,maintenance,107.66,1,2026-12-04 21:00:00,
+1117,beta-node,maintenance,30.16,1,2026-12-04 21:05:00,Nominal telemetry check
+1118,delta-node,standby,27.28,1,2026-12-04 21:10:00,Synced via local peer mesh
+1119,gamma-node,maintenance,80.07,1,2026-12-04 21:15:00,High latency spike observed
+1120,alpha-node,maintenance,38.27,0,2026-12-04 21:20:00,Nominal telemetry check
+1121,beta-node,active,,1,2026-12-04 21:25:00,"Contains comma, quote 'single', and newline
+line2"
+1122,delta-node,active,121.4,1,2026-12-04 21:30:00,
+1123,gamma-node,degraded,111.18,1,2026-12-04 21:35:00,High latency spike observed
+1124,gamma-node,degraded,83.96,1,2026-12-04 21:40:00,Nominal telemetry check
+1125,gamma-node,standby,62.02,0,2026-12-04 21:45:00,Synced via local peer mesh
+1126,beta-node,degraded,86.26,1,2026-12-04 21:50:00,High latency spike observed
+1127,delta-node,maintenance,49.22,1,2026-12-04 21:55:00,Nominal telemetry check
+1128,gamma-node,maintenance,57.48,1,2026-12-04 22:00:00,"Contains comma, quote 'single', and newline
+line2"
+1129,gamma-node,maintenance,129.44,1,2026-12-04 22:05:00,Synced via local peer mesh
+1130,alpha-node,active,85.63,0,2026-12-04 22:10:00,"Contains comma, quote 'single', and newline
+line2"
+1131,gamma-node,degraded,51.95,1,2026-12-04 22:15:00,High latency spike observed
+1132,delta-node,degraded,106.13,1,2026-12-04 22:20:00,
+1133,gamma-node,maintenance,116.55,1,2026-12-04 22:25:00,
+1134,alpha-node,standby,25.91,1,2026-12-04 22:30:00,"Contains comma, quote 'single', and newline
+line2"
+1135,alpha-node,standby,98.98,0,2026-12-04 22:35:00,"Contains comma, quote 'single', and newline
+line2"
+1136,alpha-node,active,59.84,1,2026-12-04 22:40:00,
+1137,alpha-node,maintenance,82.2,1,2026-12-04 22:45:00,Synced via local peer mesh
+1138,alpha-node,active,114.19,1,2026-12-04 22:50:00,High latency spike observed
+1139,alpha-node,maintenance,92.49,1,2026-12-04 22:55:00,High latency spike observed
+1140,beta-node,standby,,0,2026-12-04 23:00:00,High latency spike observed
+1141,beta-node,standby,66.65,1,2026-12-04 23:05:00,Synced via local peer mesh
+1142,alpha-node,active,125.05,1,2026-12-04 23:10:00,High latency spike observed
+1143,gamma-node,maintenance,128.28,1,2026-12-04 23:15:00,
+1144,gamma-node,maintenance,145.2,1,2026-12-04 23:20:00,"Contains comma, quote 'single', and newline
+line2"
+1145,beta-node,maintenance,144.4,0,2026-12-04 23:25:00,Synced via local peer mesh
+1146,gamma-node,degraded,65.45,1,2026-12-04 23:30:00,
+1147,alpha-node,maintenance,80.91,1,2026-12-04 23:35:00,High latency spike observed
+1148,gamma-node,standby,55.23,1,2026-12-04 23:40:00,High latency spike observed
+1149,beta-node,degraded,2.76,1,2026-12-04 23:45:00,High latency spike observed
+1150,alpha-node,maintenance,70.5,0,2026-12-04 23:50:00,
+1151,delta-node,degraded,45.45,1,2026-12-04 23:55:00,Synced via local peer mesh
+1152,alpha-node,degraded,35.35,1,2026-12-05 00:00:00,"Contains comma, quote 'single', and newline
+line2"
+1153,delta-node,maintenance,62.01,1,2026-12-05 00:05:00,"Contains comma, quote 'single', and newline
+line2"
+1154,delta-node,maintenance,25.31,1,2026-12-05 00:10:00,"Contains comma, quote 'single', and newline
+line2"
+1155,delta-node,standby,40.04,0,2026-12-05 00:15:00,Synced via local peer mesh
+1156,gamma-node,degraded,114.12,1,2026-12-05 00:20:00,Synced via local peer mesh
+1157,delta-node,standby,120.66,1,2026-12-05 00:25:00,Nominal telemetry check
+1158,gamma-node,active,28.14,1,2026-12-05 00:30:00,
+1159,delta-node,degraded,,1,2026-12-05 00:35:00,Synced via local peer mesh
+1160,gamma-node,active,73.87,0,2026-12-05 00:40:00,"Contains comma, quote 'single', and newline
+line2"
+1161,alpha-node,standby,8.53,1,2026-12-05 00:45:00,Nominal telemetry check
+1162,beta-node,maintenance,42.87,1,2026-12-05 00:50:00,Nominal telemetry check
+1163,beta-node,active,35.59,1,2026-12-05 00:55:00,
+1164,delta-node,degraded,33.28,1,2026-12-05 01:00:00,
+1165,delta-node,active,148.6,0,2026-12-05 01:05:00,High latency spike observed
+1166,beta-node,active,13.05,1,2026-12-05 01:10:00,High latency spike observed
+1167,alpha-node,maintenance,115.76,1,2026-12-05 01:15:00,"Contains comma, quote 'single', and newline
+line2"
+1168,gamma-node,maintenance,29.59,1,2026-12-05 01:20:00,Nominal telemetry check
+1169,beta-node,maintenance,19.21,1,2026-12-05 01:25:00,
+1170,alpha-node,standby,37.71,0,2026-12-05 01:30:00,
+1171,alpha-node,standby,109.81,1,2026-12-05 01:35:00,
+1172,gamma-node,degraded,58.67,1,2026-12-05 01:40:00,"Contains comma, quote 'single', and newline
+line2"
+1173,alpha-node,active,94.13,1,2026-12-05 01:45:00,High latency spike observed
+1174,gamma-node,standby,72.28,1,2026-12-05 01:50:00,High latency spike observed
+1175,beta-node,active,132.29,0,2026-12-05 01:55:00,"Contains comma, quote 'single', and newline
+line2"
+1176,gamma-node,active,94.68,1,2026-12-05 02:00:00,"Contains comma, quote 'single', and newline
+line2"
+1177,alpha-node,maintenance,118.53,1,2026-12-05 02:05:00,"Contains comma, quote 'single', and newline
+line2"
+1178,alpha-node,active,,1,2026-12-05 02:10:00,Synced via local peer mesh
+1179,delta-node,standby,116.92,1,2026-12-05 02:15:00,High latency spike observed
+1180,beta-node,standby,115.05,0,2026-12-05 02:20:00,
+1181,gamma-node,active,14.7,1,2026-12-05 02:25:00,Nominal telemetry check
+1182,beta-node,active,53.71,1,2026-12-05 02:30:00,"Contains comma, quote 'single', and newline
+line2"
+1183,gamma-node,degraded,73.25,1,2026-12-05 02:35:00,
+1184,alpha-node,maintenance,109.49,1,2026-12-05 02:40:00,High latency spike observed
+1185,gamma-node,active,108.19,0,2026-12-05 02:45:00,
+1186,gamma-node,maintenance,105.57,1,2026-12-05 02:50:00,"Contains comma, quote 'single', and newline
+line2"
+1187,gamma-node,degraded,84.9,1,2026-12-05 02:55:00,
+1188,beta-node,active,41.87,1,2026-12-05 03:00:00,Synced via local peer mesh
+1189,gamma-node,degraded,24.1,1,2026-12-05 03:05:00,Synced via local peer mesh
+1190,alpha-node,maintenance,55.42,0,2026-12-05 03:10:00,"Contains comma, quote 'single', and newline
+line2"
+1191,gamma-node,standby,131.61,1,2026-12-05 03:15:00,High latency spike observed
+1192,delta-node,standby,107.69,1,2026-12-05 03:20:00,Synced via local peer mesh
+1193,beta-node,degraded,102.11,1,2026-12-05 03:25:00,High latency spike observed
+1194,gamma-node,active,61.73,1,2026-12-05 03:30:00,Nominal telemetry check
+1195,alpha-node,active,78.48,0,2026-12-05 03:35:00,"Contains comma, quote 'single', and newline
+line2"
+1196,alpha-node,standby,27.58,1,2026-12-05 03:40:00,Nominal telemetry check
+1197,delta-node,standby,,1,2026-12-05 03:45:00,Nominal telemetry check
+1198,delta-node,maintenance,5.9,1,2026-12-05 03:50:00,Synced via local peer mesh
+1199,gamma-node,active,93.36,1,2026-12-05 03:55:00,High latency spike observed
+1200,alpha-node,active,33.8,0,2026-12-05 04:00:00,"Contains comma, quote 'single', and newline
+line2"
